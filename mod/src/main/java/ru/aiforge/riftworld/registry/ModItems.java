@@ -168,15 +168,11 @@ public final class ModItems {
     public static final RegistryObject<Item> SEA_SCALE = ITEMS.register("sea_scale",
             () -> new Item(new Item.Properties()));
 
-    /** v0.39.0: Морок — своё яйцо призыва (редкость UNCOMMON, как у хозяев чащи). */
-    public static final RegistryObject<Item> MOROK_EGG = ITEMS.register("morok_spawn_egg",
-            () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.MOROK, 0x15181C, 0xFF7A18,
-                    new Item.Properties()));
-    /** v0.49.0: Смотритель Пращи — яйцо призыва нового хоррор-моба Пади. */
+    /** v0.49.0: Смотритель Пращи — яйцо призыва хоррор-моба. */
     public static final RegistryObject<Item> HOLLOWWATCHER_EGG = airOrGroundEgg("hollowwatcher_spawn_egg",
             ModEntities.HOLLOWWATCHER, 0x1B1E22, 0x7FE8F0);
-    /** Трофей: раскалённый уголёк, который Морок носит вместо глаза. */
-    public static final RegistryObject<Item> MOROK_EYE = ITEMS.register("morok_ember",
+    /** Трофей: раскалённый уголёк, который Смотритель Пращи носит вместо глаза. */
+    public static final RegistryObject<Item> HOLLOWWATCHER_EMBER = ITEMS.register("hollowwatcher_ember",
             () -> new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant()));
 
     public static final RegistryObject<Item> BLOSSOM_STAG_EGG = ITEMS.register("blossom_stag_spawn_egg",

@@ -280,7 +280,7 @@ public final class ElisarGuardEntity extends PathfinderMob {
         int witnesses = ElisarWitness.countWitnesses(level, victim, criminal);
         if (witnesses > 0 && criminal instanceof ServerPlayer player) {
             ElisarLaw law = ElisarLaw.get(level);
-            law.reportCrime(level, player, witnesses, null);
+            law.reportCrime(level, player, witnesses);
             player.displayClientMessage(Component.literal(
                     "\u00a7cВас увидели. Вы в розыске — стражи города ищут убийцу."), true);
             raiseAlarm(level, player);
@@ -290,8 +290,8 @@ public final class ElisarGuardEntity extends PathfinderMob {
 
     /**
      * Страж погиб. Если убийцу видели другие горожане или стражи — начинается
-     * розыск: стражи переходят в погоню, а после смерти игрок окажется в
-     * городской тюрьме, а его вещи — в сундуке склада рядом с ней.
+     * розыск: стражи переходят в погоню. v0.57.0: тюрьма, камера и конфискация
+     * вещей удалены — после смерти игрок просто возрождается, розыск остаётся в силе.
      *
      * <p>В 1.20.1 Forge нет {@code LivingEntity.DeadEntityReport}: смерть приходит
      * событием {@link net.minecraftforge.event.entity.living.LivingDeathEvent},
@@ -308,7 +308,7 @@ public final class ElisarGuardEntity extends PathfinderMob {
         if (witnesses <= 0) return;
         if (killer instanceof ServerPlayer player) {
             ElisarLaw law = ElisarLaw.get(level);
-            law.reportCrime(level, player, witnesses, null);
+            law.reportCrime(level, player, witnesses);
             player.displayClientMessage(Component.literal(
                     "\u00a7cВас увидели. Вы в розыске — стражи города ищут убийцу."), true);
             // Тревога: соседние стражи бросаются в погоню за убийцей.

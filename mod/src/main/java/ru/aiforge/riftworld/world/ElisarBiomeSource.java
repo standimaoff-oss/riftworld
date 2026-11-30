@@ -27,16 +27,20 @@ public class ElisarBiomeSource extends BiomeSource {
             Biome.CODEC.fieldOf("reef").forGetter(s -> s.reef),
             Biome.CODEC.fieldOf("abyss").forGetter(s -> s.abyss),
             Biome.CODEC.fieldOf("crystal").forGetter(s -> s.crystal),
-            Biome.CODEC.fieldOf("morok").forGetter(s -> s.morok),
+            // v0.57.0: «Мороковая Падь» удалена. Поле осталось опциональным, чтобы старые
+            // сохранённые миры (где биом был прописан) продолжали читаться.
+            Biome.CODEC.optionalFieldOf("morok").forGetter(s -> s.morokSetting),
             // Old saved dimension codecs do not have this field: keep them readable.
             Biome.CODEC.optionalFieldOf("deep_ocean").forGetter(s -> s.deepOceanSetting)).apply(i, ElisarBiomeSource::new));
 
-    private final Holder<Biome> def, ashen, violet, sizo, gardens, mist, reef, abyss, crystal, morok, deepOcean;
+    private final Holder<Biome> def, ashen, violet, sizo, gardens, mist, reef, abyss, crystal, deepOcean;
+    /** v0.57.0: остаток удалённой «Мороковой Пади»; в новых мирах всегда пусто. */
+    private final Optional<Holder<Biome>> morokSetting;
     private final Optional<Holder<Biome>> deepOceanSetting;
 
     public ElisarBiomeSource(Holder<Biome> def, Holder<Biome> ashen, Holder<Biome> violet, Holder<Biome> sizo, Holder<Biome> gardens,
                              Holder<Biome> mist, Holder<Biome> reef, Holder<Biome> abyss, Holder<Biome> crystal,
-                             Holder<Biome> morok, Optional<Holder<Biome>> deepOcean) {
+                             Optional<Holder<Biome>> morok, Optional<Holder<Biome>> deepOcean) {
         this.def = def;
         this.ashen = ashen;
         this.violet = prosec(violet);
@@ -46,7 +50,7 @@ public class ElisarBiomeSource extends BiomeSource {
         this.reef = reef;
         this.abyss = abyss;
         this.crystal = crystal;
-        this.morok = morok;
+        this.morokSetting = morok;
         this.deepOceanSetting = deepOcean;
         this.deepOcean = deepOcean.orElse(abyss);
     }
@@ -65,7 +69,7 @@ public class ElisarBiomeSource extends BiomeSource {
 
     @Override
     protected Stream<Holder<Biome>> collectPossibleBiomes() {
-        return Stream.of(def, ashen, violet, sizo, gardens, mist, reef, abyss, crystal, morok, deepOcean).distinct();
+        return Stream.of(def, ashen, violet, sizo, gardens, mist, reef, abyss, crystal, deepOcean).distinct();
     }
 
     /**
@@ -115,12 +119,6 @@ public class ElisarBiomeSource extends BiomeSource {
         }
         CityPlan plan = CityPlan.get();
         CityPlan.Island at = plan.islandAt(x, z);
-        // v0.36.0: «Мороковая Падь» — сухопутный биом поверх диких островов (туман + бледный бор)
-        if (at != null && MorokHollow.inside(x, z)) {
-            cc.skyAbove70[slot] = cc.surf63to70[slot] = cc.mid39to62[slot] = cc.deepLe38[slot] = morok;
-            cc.keys[slot] = key;
-            return;
-        }
         if (at != null) {
             if (at.kind == WaterfallGardens.KIND && WaterfallGardens.landAt(x, z) != null) {
                 cc.skyAbove70[slot] = cc.surf63to70[slot] = cc.mid39to62[slot] = cc.deepLe38[slot] = gardens;

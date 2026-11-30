@@ -191,7 +191,7 @@ public final class ElisarVillagerEntity extends PathfinderMob implements Npc, Me
         if (witnesses <= 0) return;
         if (killer instanceof net.minecraft.server.level.ServerPlayer player) {
             ElisarLaw law = ElisarLaw.get(level);
-            law.reportCrime(level, player, witnesses, null);
+            law.reportCrime(level, player, witnesses);
             player.displayClientMessage(net.minecraft.network.chat.Component.literal(
                     "\u00a7cВас увидели. Вы в розыске — стражи города ищут убийцу."), true);
         }

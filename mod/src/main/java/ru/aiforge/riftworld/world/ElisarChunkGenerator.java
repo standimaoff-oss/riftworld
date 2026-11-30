@@ -43,7 +43,6 @@ import ru.aiforge.riftworld.block.ModelKind;
 import ru.aiforge.riftworld.registry.CastleBlocks;
 import ru.aiforge.riftworld.registry.ElisarBlocks;
 import ru.aiforge.riftworld.registry.ModBlocks;
-import ru.aiforge.riftworld.registry.MorokBlocks;
 import ru.aiforge.riftworld.registry.TempleBlocks;
 
 /**
@@ -1104,12 +1103,6 @@ public class ElisarChunkGenerator extends ChunkGenerator {
                 // ocean plane
                 double aw = AshenLands.weight(x + 0.5, z + 0.5);
                 boolean ashen = aw > 0 && aw > hash(x, z, 88);
-                // v0.36.0: «Мороковая Падь» — сухопутный биом поверх диких островов (мерзлота + бледный бор)
-                double mwk = MorokHollow.weight(x + 0.5, z + 0.5);
-                boolean morok = !ashen && mwk > 0 && mwk > hash(x, z, 87);
-                if (morok && c.isl != null && c.top > plan.ocean + 1) {
-                    MorokHollow.dressSurface(chunk, mp, x, z, c.top);
-                }
                 if (ashen) {
                     if (c.isl == null || c.bottom > plan.ocean + 1) AshenLands.column(chunk, mp, x, z, c.isl != null);
                 } else if (c.isl == null || c.bottom > plan.ocean + 1) {
@@ -1322,8 +1315,8 @@ public class ElisarChunkGenerator extends ChunkGenerator {
                                     s = ducatOre;
                                 }
                             }
-                            // Гнёзда рифт-кристалла (строго биом 3 из 4 — ТОЛЬКО Мороковая Падь, никогда в обычных островах/городе!).
-                            if (morok && s.is(stone.getBlock()) && y <= c.bottom + 9
+                            // Гнёзда рифт-кристалла в толще камня островов.
+                            if (s.is(stone.getBlock()) && y <= c.bottom + 9
                                     && vnoise(x * 0.38, z * 0.38 + y * 0.03, 907) > 0.962 && hash(x, y, z) < 0.14) {
                                 s = riftcrystalOre;
                             }
@@ -2126,208 +2119,6 @@ public class ElisarChunkGenerator extends ChunkGenerator {
     }
 
     // ================================================================== decoration: buildings + props
-    /**
-     * v0.38.0 — НАСТОЯЩИЙ бледный бор «Мороковой Пади».
-     *
-     * <p>До этого в биоме стояла только решётка одинаковых «палок с шапками»: 7x7, один тип
-     * дерева, без подлеска. Теперь декор строится слоями, как у ванильного таёжного бора:
-     * <ul>
-     *   <li><b>патриарх</b> (2x2 ствол, 15–22 блока, широкая рваная крона) — редкость ~6%;</li>
-     *   <li><b>обычная бледная сосна</b> (1x1, 9–17 блоков) — основная масса;</li>
-     *   <li><b>сухостой</b> — обломанный ствол без кроны, иногда с косой веткой;</li>
-     *   <li><b>поваленный ствол</b> — бревно на земле вдоль X или Z, 4–7 блоков;</li>
-     *   <li><b>гнилое дерево</b> — тёмный трухлявый ствол без кроны, у корня пень;</li>
-     *   <li><b>колючки</b> {@code bone_bramble} — 2–4 блока в высоту, растут кущами;</li>
-     *   <li><b>ледяные клыки</b> {@code ice_fang} — одиночные и группами до 3 блоков.</li>
-     * </ul>
-     * Всё рисуется только в колонках текущего чанка (кроны на границе обрезаются, как и в
-     * ванильном декоре) — иначе генератор писал бы в чужие чанки и ломал детерминизм.
-     */
-    private static void morokTrees(WorldGenLevel level, ChunkAccess chunk, int x0, int z0) {
-        BlockState log = MorokBlocks.MOROK_LOG.get().defaultBlockState();
-        // v0.55.0: часть деревьев в пади сгнила — тёмный трухлявый ствол.
-        BlockState rottenLog = MorokBlocks.ROTTEN_MOROK_LOG.get().defaultBlockState();
-        BlockState leaves = MorokBlocks.MOROK_LEAVES.get().defaultBlockState();
-        // v0.49.0: у Пади появились СВОИ деревья — гнилая роща и морозный
-        // терновник. Раньше весь бор был перекрашенной ванильной сосной, и лес
-        // читался как обычный берёзовый. Теперь видно три разных дерева.
-        BlockState rotLog = MorokBlocks.ROTWOOD_LOG.get().defaultBlockState();
-        BlockState rotLeaves = MorokBlocks.ROTWOOD_LEAVES.get().defaultBlockState();
-        BlockState briarLog = MorokBlocks.FROSTBRIAR_LOG.get().defaultBlockState();
-        BlockState briarLeaves = MorokBlocks.FROSTBRIAR_LEAVES.get().defaultBlockState();
-        BlockState bramble = MorokBlocks.BONE_BRAMBLE.get().defaultBlockState();
-        BlockState fang = MorokBlocks.ICE_FANG.get().defaultBlockState();
-        BlockState carpet = MorokBlocks.PALE_MOSS_CARPET.get().defaultBlockState();
-        BlockState moss = MorokBlocks.PALE_MOSS_BLOCK.get().defaultBlockState();
-        BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
-
-        for (int dx = 0; dx < 16; ++dx) {
-            for (int dz = 0; dz < 16; ++dz) {
-                int x = x0 + dx, z = z0 + dz;
-                double h = hash(x, z, 916);
-                boolean big = MorokHollow.treeHere(x, z) && h < 0.14;
-                boolean small = MorokHollow.treeHere(x, z) && !big;
-                boolean snag = !MorokHollow.treeHere(x, z) && h > 0.965 && MorokHollow.inside(x + 0.5, z + 0.5);
-                boolean fallen = !MorokHollow.treeHere(x, z) && h > 0.93 && h < 0.945
-                        && MorokHollow.inside(x + 0.5, z + 0.5);
-                // v0.39.1: полоса колючек была 2.5 % и почти всегда упиралась в склон —
-                // в отчёте за прогон #378 колючек 0 при гейте >= 3. Расширяем полосу.
-                // v0.55.0: гнилое дерево — тёмный трухлявый ствол без кроны.
-                boolean rotten = !MorokHollow.treeHere(x, z) && h > 0.90 && h < 0.945
-                        && MorokHollow.inside(x + 0.5, z + 0.5);
-                boolean brambles = h > 0.78 && h < 0.90 && MorokHollow.inside(x + 0.5, z + 0.5);
-                boolean fangs = Math.floorMod(x, 13) == 6 && Math.floorMod(z, 13) == 6
-                        && MorokHollow.inside(x + 0.5, z + 0.5);
-                if (!(big || small || snag || fallen || rotten || brambles || fangs)) continue;
-
-                int top = MorokHollow.groundOf(chunk, mp, x, z);
-                if (top == Integer.MIN_VALUE) continue;
-
-                int kind = MorokHollow.treeKind(x, z);
-                BlockState treeLog = kind == MorokHollow.TREE_ROTWOOD ? rotLog
-                        : kind == MorokHollow.TREE_FROSTBRIAR ? briarLog : log;
-                BlockState treeLeaves = kind == MorokHollow.TREE_ROTWOOD ? rotLeaves
-                        : kind == MorokHollow.TREE_FROSTBRIAR ? briarLeaves : leaves;
-                if (big) {
-                    // 2x2 патриарх: ствол из четырёх колонн, крона из четырёх ярусов
-                    int hh = MorokHollow.treeHeight(x, z) + 6;
-                    for (int tx = 0; tx <= 1; ++tx) {
-                        for (int tz = 0; tz <= 1; ++tz) {
-                            int cx = x + tx, cz = z + tz;
-                            if (cx > x0 + 15 || cz > z0 + 15) continue;
-                            for (int y = 1; y <= hh; ++y) chunk.setBlockState(mp.set(cx, top + y, cz), treeLog, false);
-                        }
-                    }
-                    // крона-конус: ярусы через 2 блока, радиус 4 -> 1, рваная кромка
-                    int[] radii = {4, 4, 3, 3, 2, 2, 1};
-                    for (int layer = 0; layer < radii.length; ++layer) {
-                        int r = radii[layer];
-                        int yy = top + hh - (radii.length - 1 - layer) * 2;
-                        for (int lx = -r; lx <= r; ++lx) {
-                            for (int lz = -r; lz <= r; ++lz) {
-                                if (lx * lx + lz * lz > r * r + r) continue;
-                                int cx = x + lx, cz = z + lz;
-                                if (cx < x0 || cx > x0 + 15 || cz < z0 || cz > z0 + 15) continue;
-                                if (hash(cx * 3, cz * 5, 917 + layer) < 0.18) continue;
-                                BlockPos p = mp.set(cx, yy, cz);
-                                if (chunk.getBlockState(p).isAir()) chunk.setBlockState(p, treeLeaves, false);
-                            }
-                        }
-                    }
-                    continue;
-                }
-                if (small) {
-                    int hh = MorokHollow.treeHeight(x, z);
-                    for (int y = 1; y <= hh; ++y) chunk.setBlockState(mp.set(x, top + y, z), treeLog, false);
-                    int base = top + hh;
-                    // крона-конус: ярусы через 2 блока, радиус 3 -> 1 (а не одна плоская плита)
-                    int[] radii = {3, 3, 2, 2, 1};
-                    for (int layer = 0; layer < radii.length; ++layer) {
-                        int r = radii[layer];
-                        int yy = base - (radii.length - 1 - layer) * 2;
-                        for (int lx = -r; lx <= r; ++lx) {
-                            for (int lz = -r; lz <= r; ++lz) {
-                                if (lx * lx + lz * lz > r * r + r) continue;
-                                int cx = x + lx, cz = z + lz;
-                                if (cx < x0 || cx > x0 + 15 || cz < z0 || cz > z0 + 15) continue;
-                                if (hash(cx, cz, 918 + layer) < 0.16) continue;
-                                BlockPos p = mp.set(cx, yy, cz);
-                                if (chunk.getBlockState(p).isAir()) chunk.setBlockState(p, treeLeaves, false);
-                            }
-                        }
-                    }
-                    chunk.setBlockState(mp.set(x, top + hh + 1, z), treeLeaves, false);   // макушка
-                    continue;
-                }
-                if (snag) {
-                    int hh = 4 + (int) Math.round(hash(x, z, 919) * 5);
-                    for (int y = 1; y <= hh; ++y) chunk.setBlockState(mp.set(x, top + y, z), rotLog, false);
-                    if (hash(x, z, 920) < 0.5) {
-                        int by = top + hh - 2;
-                        int sx = hash(x, z, 921) < 0.5 ? 1 : -1;
-                        int cx = x + sx;
-                        if (cx >= x0 && cx <= x0 + 15) {
-                            chunk.setBlockState(mp.set(cx, by, z), rotLog.setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS,
-                                    net.minecraft.core.Direction.Axis.X), false);
-                        }
-                    }
-                    continue;
-                }
-                if (rotten) {
-                    // Гнилый ствол: чуть выше сухостоя, тёмный, с мхом на стволе.
-                    int hh = 5 + (int) Math.round(hash(x, z, 925) * 4);
-                    for (int y = 1; y <= hh; ++y) {
-                        chunk.setBlockState(mp.set(x, top + y, z), rottenLog, false);
-                    }
-                    // Пень у корня и мох на нижних блоках — гниль съела низ.
-                    chunk.setBlockState(mp.set(x, top + 1, z), moss, false);
-                    if (hash(x, z, 926) < 0.45) {
-                        int by = top + hh - 1;
-                        int sx = hash(x, z, 927) < 0.5 ? 1 : -1;
-                        int cx = x + sx;
-                        if (cx >= x0 && cx <= x0 + 15) {
-                            chunk.setBlockState(mp.set(cx, by, z), rottenLog.setValue(
-                                    net.minecraft.world.level.block.RotatedPillarBlock.AXIS,
-                                    net.minecraft.core.Direction.Axis.X), false);
-                        }
-                    }
-                    continue;
-                }
-                if (fallen) {
-                    boolean alongX = hash(x, z, 922) < 0.5;
-                    int len = 4 + (int) Math.round(hash(x, z, 923) * 3);
-                    for (int i = 0; i < len; ++i) {
-                        int cx = alongX ? x + i : x;
-                        int cz = alongX ? z : z + i;
-                        if (cx > x0 + 15 || cz > z0 + 15) break;
-                        BlockPos p = mp.set(cx, top + 1, cz);
-                        if (!chunk.getBlockState(p).isAir()) continue;
-                        chunk.setBlockState(p, log.setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS,
-                                alongX ? net.minecraft.core.Direction.Axis.X : net.minecraft.core.Direction.Axis.Z), false);
-                        if (hash(cx, cz, 924) < 0.35) {
-                            BlockPos up = mp.set(cx, top + 2, cz);
-                            if (chunk.getBlockState(up).isAir()) chunk.setBlockState(up, moss, false);
-                        }
-                    }
-                    continue;
-                }
-                if (brambles) {
-                    // колючки — крестик-растение (как ванильный куст): только ПЛАСТОМ по земле,
-                    // ставить их друг на друга нельзя (canSurvive не разрешает грунт из колючек)
-                    int n = 6 + (int) Math.round(hash(x, z, 925) * 5);
-                    for (int i = 0; i < n; ++i) {
-                        int cx = x + ((i * 5) % 7) - 3;
-                        int cz = z + ((i * 7) % 7) - 3;
-                        if (cx < x0 || cx > x0 + 15 || cz < z0 || cz > z0 + 15) continue;
-                        int gt = MorokHollow.groundOf(chunk, mp, cx, cz);
-                        if (gt == Integer.MIN_VALUE) continue;
-                        BlockPos p = mp.set(cx, gt + 1, cz);
-                        if (chunk.getBlockState(p).isAir()) chunk.setBlockState(p, bramble, false);
-                    }
-                    continue;
-                }
-                if (fangs) {
-                    // ледяные клыки — тоже крестики: группа из 2–3 штук в линию, каждая на своём грунте
-                    int n = 2 + (int) Math.round(hash(x, z, 927) * 2);
-                    for (int i = 0; i < n; ++i) {
-                        int cx = x + i - 1;
-                        int cz = z + ((i * 2) % 3) - 1;
-                        if (cx < x0 || cx > x0 + 15 || cz < z0 || cz > z0 + 15) continue;
-                        int gt = MorokHollow.groundOf(chunk, mp, cx, cz);
-                        if (gt == Integer.MIN_VALUE) continue;
-                        BlockPos p = mp.set(cx, gt + 1, cz);
-                        if (chunk.getBlockState(p).isAir()) chunk.setBlockState(p, fang, false);
-                        if (hash(cx, cz, 929) < 0.35) {
-                            BlockPos cp = mp.set(cx + 1, gt + 1, cz);
-                            if (cx + 1 <= x0 + 15 && chunk.getBlockState(cp).isAir()) {
-                                chunk.setBlockState(cp, carpet, false);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
 
     private static void placeOceanWreck(ChunkAccess chunk, int x0, int z0, int sea) {
         DeepOcean.Region r = DeepOcean.regionAt(x0 + 8, z0 + 8);
@@ -2354,77 +2145,6 @@ public class ElisarChunkGenerator extends ChunkGenerator {
             }
     }
 
-    /**
-     * v0.55.0: заросшая засгона в Мороковой Пади.
-     *
-     * <p>В пади есть старые засгоны: сруб на четыре бревна, заколоченная
-     * дверь и колючки снаружи. Часть засгонов сгнила — стоят с гнилой
-     * дверью, часть заросла терновой. И то и другое нужно найти в мире,
-     * иначе новые блоки не попадут в игру.</p>
-     *
-     * <p>Ставится редко: одна засгона на ~300 колонок пади.</p>
-     */
-    private static void morokShelter(WorldGenLevel level, ChunkAccess chunk, int x0, int z0) {
-        BlockState rottenPlanks = MorokBlocks.ROTTEN_MOROK_PLANKS.get().defaultBlockState();
-        BlockState rottenLog = MorokBlocks.ROTTEN_MOROK_LOG.get().defaultBlockState();
-        BlockState fence = MorokBlocks.ROTTEN_MOROK_FENCE.get().defaultBlockState();
-        BlockState bramble = MorokBlocks.BONE_BRAMBLE.get().defaultBlockState();
-        BlockState moss = MorokBlocks.PALE_MOSS_BLOCK.get().defaultBlockState();
-        BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
-
-        for (int dx = 0; dx < 16; ++dx) {
-            for (int dz = 0; dz < 16; ++dz) {
-                int x = x0 + dx, z = z0 + dz;
-                if (!MorokHollow.inside(x + 0.5, z + 0.5)) continue;
-                // Засгона ставится только в центре колонки, чтобы сруб не разъезжался.
-                if (Math.floorMod(x, 8) != 4 || Math.floorMod(z, 8) != 4) continue;
-                if (hash(x, z, 941) > 0.0035) continue;   // ~одна засгона на 285 колонок
-
-                int top = MorokHollow.groundOf(chunk, mp, x, z);
-                if (top == Integer.MIN_VALUE) continue;
-                if (top + 4 > level.getMaxBuildHeight() - 2) continue;
-
-                // Пол: гнилые доски.
-                for (int fx = -1; fx <= 1; ++fx) {
-                    for (int fz = -1; fz <= 1; ++fz) {
-                        chunk.setBlockState(mp.set(x + fx, top + 1, z + fz), rottenPlanks, false);
-                    }
-                }
-                // Стены из гнилых брёвен по четырём углам.
-                for (int fx = -1; fx <= 1; fx += 2) {
-                    for (int fz = -1; fz <= 1; fz += 2) {
-                        for (int y = 2; y <= 3; ++y) {
-                            chunk.setBlockState(mp.set(x + fx, top + y, z + fz), rottenLog, false);
-                        }
-                    }
-                }
-                // Крыша — перекрытие брёвнами.
-                for (int fx = -1; fx <= 1; ++fx) {
-                    for (int fz = -1; fz <= 1; ++fz) {
-                        chunk.setBlockState(mp.set(x + fx, top + 4, z + fz), rottenLog, false);
-                    }
-                }
-                // Дверь: гнилая или терновая — пополам.
-                boolean thorn = hash(x, z, 942) < 0.5;
-                BlockState door = (thorn ? MorokBlocks.THORN_MOROK_DOOR : MorokBlocks.ROTTEN_MOROK_DOOR)
-                        .get().defaultBlockState()
-                        .setValue(net.minecraft.world.level.block.DoorBlock.FACING,
-                                net.minecraft.core.Direction.NORTH)
-                        .setValue(net.minecraft.world.level.block.DoorBlock.HALF,
-                                net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER);
-                BlockState doorTop = door.setValue(net.minecraft.world.level.block.DoorBlock.HALF,
-                        net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER);
-                chunk.setBlockState(mp.set(x, top + 2, z - 1), door, false);
-                chunk.setBlockState(mp.set(x, top + 3, z - 1), doorTop, false);
-                // Колючки снаружи — из них эта дверь и «терновая».
-                chunk.setBlockState(mp.set(x + 1, top + 2, z - 2), bramble, false);
-                chunk.setBlockState(mp.set(x - 1, top + 2, z - 2), bramble, false);
-                // Мох на полу и забор-обвалинкой вокруг.
-                chunk.setBlockState(mp.set(x + 2, top + 1, z), moss, false);
-                chunk.setBlockState(mp.set(x - 2, top + 1, z), fence, false);
-            }
-        }
-    }
 
     @Override
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager sm) {
@@ -2433,8 +2153,6 @@ public class ElisarChunkGenerator extends ChunkGenerator {
         if (DeepOcean.openCoreChunk(x0, z0)) return;
         placeOceanWreck(chunk, x0, z0, plan.ocean);
         BoundingBox box = new BoundingBox(x0, MIN_Y, z0, x0 + 15, MIN_Y + HEIGHT - 1, z0 + 15);
-        morokTrees(level, chunk, x0, z0);
-        morokShelter(level, chunk, x0, z0);
         StructureTemplateManager stm = level.getLevel().getServer().getStructureManager();
         RandomSource rnd = RandomSource.create(chunk.getPos().toLong());
         java.util.Set<CityPlan.Plot> plots = new java.util.LinkedHashSet<>();

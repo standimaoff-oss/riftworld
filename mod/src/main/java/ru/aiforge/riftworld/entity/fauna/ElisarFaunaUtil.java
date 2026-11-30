@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import ru.aiforge.riftworld.registry.CastleBlocks;
 import ru.aiforge.riftworld.registry.ElisarBlocks;
-import ru.aiforge.riftworld.registry.MorokBlocks;
 
 /**
  * Shared ecological helpers for Riftworld v0.47.0 Elisar fauna:
@@ -107,7 +106,6 @@ public final class ElisarFaunaUtil {
         return state.is(ElisarBlocks.LANTERN.get())
                 || state.is(ElisarBlocks.CAGE_LANTERN.get())
                 || state.is(ElisarBlocks.PEARL_PRISM_LANTERN.get())
-                || state.is(MorokBlocks.FOG_LANTERN.get())
                 || state.is(CastleBlocks.CARVED_BASALT_RUNES.get())
                 || state.is(Blocks.LANTERN)
                 || state.is(Blocks.SOUL_LANTERN)

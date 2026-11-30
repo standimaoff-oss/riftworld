@@ -1,6 +1,5 @@
 package ru.aiforge.riftworld.entity.fauna;
 
-import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -28,21 +27,17 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import ru.aiforge.riftworld.entity.MorokEntity;
 import ru.aiforge.riftworld.registry.ModItems;
 
 /**
- * 11. Костяной ворон ({@code bone_raven}) — падальщик-разведчик Мороковой Пади.
+ * 11. Костяной ворон ({@code bone_raven}) — падальщик-разведчик диких островов Элисара.
  *
  * <p>Строго пикирующий противник (КД 8 с, 4.5 урона, никакого непрерывного «зависания с уроном»!).
- * Если рядом ({@code <= 24} блоков) за игроком уже охотится {@link MorokEntity},
- * ворон держится высоко в небе и зловеще каркает, не мешая дуэли с хозяевами Пади!
+ * v0.57.0: убрано уклонение от «хозяев Пади» — Морок удалён, ворон снова пикирует сам.
  */
 public class BoneRavenEntity extends net.minecraft.world.entity.PathfinderMob {
     private static final EntityDataAccessor<Integer> DATA_DIVE_TICKS =
             SynchedEntityData.defineId(BoneRavenEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Boolean> DATA_DEFERRING =
-            SynchedEntityData.defineId(BoneRavenEntity.class, EntityDataSerializers.BOOLEAN);
 
     private int diveCooldown = 80;
     private boolean dealtDiveHit = false;
@@ -59,7 +54,6 @@ public class BoneRavenEntity extends net.minecraft.world.entity.PathfinderMob {
     private double anchorX = 0.0D;
     private double anchorY = 0.0D;
     private double anchorZ = 0.0D;
-    private int apexCheckTimer = 0;
 
     public BoneRavenEntity(EntityType<? extends BoneRavenEntity> type, Level level) {
         super(type, level);
@@ -89,7 +83,6 @@ public class BoneRavenEntity extends net.minecraft.world.entity.PathfinderMob {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(DATA_DIVE_TICKS, 0);
-        this.entityData.define(DATA_DEFERRING, false);
     }
 
     @Override
@@ -141,9 +134,6 @@ public class BoneRavenEntity extends net.minecraft.world.entity.PathfinderMob {
         return this.frozen;
     }
 
-    public boolean isDeferringToApex() {
-        return this.entityData.get(DATA_DEFERRING);
-    }
 
     @Override
     public void tick() {
@@ -175,22 +165,7 @@ public class BoneRavenEntity extends net.minecraft.world.entity.PathfinderMob {
 
         LivingEntity target = this.getTarget();
         if (target != null && target.isAlive()) {
-            if (--this.apexCheckTimer <= 0) {
-                this.apexCheckTimer = 12;
-                this.entityData.set(DATA_DEFERRING, isApexPredatorEngaged(target));
-            }
-
-            boolean defer = this.isDeferringToApex();
-            if (defer) {
-                this.entityData.set(DATA_DIVE_TICKS, 0);
-                double angle = (this.tickCount * 0.055D) + (this.getId() * 1.7D);
-                Vec3 highOrbit = target.position().add(
-                        Math.cos(angle) * 7.5D, 8.5D + Math.sin(angle * 1.3D) * 1.2D, Math.sin(angle) * 7.5D);
-                steerToward(highOrbit, 0.065D);
-                if (this.tickCount % 70 == 0) {
-                    this.playSound(SoundEvents.PARROT_IMITATE_PHANTOM, 0.9F, 0.6F);
-                }
-            } else if (dive > 0) {
+            if (dive > 0) {
                 Vec3 aim = target.position().add(0.0D, target.getBbHeight() * 0.65D, 0.0D);
                 steerToward(aim, 0.145D);
                 if (!this.dealtDiveHit && this.distanceToSqr(target) <= 5.2D) {
@@ -232,13 +207,6 @@ public class BoneRavenEntity extends net.minecraft.world.entity.PathfinderMob {
         }
         this.move(MoverType.SELF, vel);
         this.setDeltaMovement(this.getDeltaMovement().scale(0.87D));
-    }
-
-    private boolean isApexPredatorEngaged(LivingEntity target) {
-        List<MorokEntity> moroks = this.level().getEntitiesOfClass(
-                MorokEntity.class, target.getBoundingBox().inflate(24.0D), m -> m.isAlive() && m.getTarget() != null);
-        if (!moroks.isEmpty()) return true;
-        return false;
     }
 
     private void steerToward(Vec3 goal, double accel) {

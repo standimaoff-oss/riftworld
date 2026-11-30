@@ -212,7 +212,7 @@ public class HollowwatcherEntity extends Monster {
     @Override
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
         super.dropCustomDeathLoot(source, looting, recentlyHit);
-        this.spawnAtLocation(new ItemStack(ru.aiforge.riftworld.registry.ModItems.MOROK_EYE.get()));
+        this.spawnAtLocation(new ItemStack(ru.aiforge.riftworld.registry.ModItems.HOLLOWWATCHER_EMBER.get()));
         this.spawnAtLocation(new ItemStack(net.minecraft.world.item.Items.AMETHYST_SHARD, 1 + this.random.nextInt(3)));
     }
 

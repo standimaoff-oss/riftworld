@@ -13,7 +13,7 @@
 4. `models/item/<id>.json` существует — иначе в инвентаре будет
    фиолетовый квадрат.
 5. Ни одна текстура не «переименована в двух словах» (частая ошибка:
-   в модели `morok_planks`, а на диске `morok_plank`).
+   в модели `some_planks`, а на диске `some_plank`).
 
 Запуск:
     python tools/rift/validate_block_assets.py
@@ -37,7 +37,6 @@ JAVA_ROOT = ROOT / "mod/src/main/java/ru/aiforge/riftworld"
 # Файлы, в которых регистрируются блоки.
 REGISTRY_FILES = [
     JAVA_ROOT / "registry/ElisarBlocks.java",
-    JAVA_ROOT / "registry/MorokBlocks.java",
     JAVA_ROOT / "registry/ModBlocks.java",
     JAVA_ROOT / "registry/CastleBlocks.java",
     JAVA_ROOT / "registry/BlacktideBlocks.java",

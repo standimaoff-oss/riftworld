@@ -84,7 +84,7 @@ jobs:
       - name: Install the packages the headless client needs
         shell: bash
         run: bash tools/ci/install_client_packages.sh
-      - name: Verify patrols, the non-lethal warning and the jail warehouse
+      - name: Verify patrols, the non-lethal warning and the wanted system (no jail)
         run: bash tools/ci/elisar_law_probe.sh
       - name: Save server diagnostics
         if: always()

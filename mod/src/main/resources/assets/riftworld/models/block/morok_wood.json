@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "riftworld:block/morok_log",
-    "side": "riftworld:block/morok_log"
-  }
-}

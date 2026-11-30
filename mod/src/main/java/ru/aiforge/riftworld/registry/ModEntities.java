@@ -121,13 +121,6 @@ public final class ModEntities {
                     .sized(0.95F, 3.40F).clientTrackingRange(64)
                     .build("riftworld:hollowwatcher"));
 
-    public static final RegistryObject<EntityType<ru.aiforge.riftworld.entity.MorokEntity>> MOROK =
-            TYPES.register("morok", () -> EntityType.Builder
-                    .<ru.aiforge.riftworld.entity.MorokEntity>of(ru.aiforge.riftworld.entity.MorokEntity::new,
-                            MobCategory.MONSTER)
-                    .sized(0.85F, 2.45F).clientTrackingRange(64)
-                    .build("riftworld:morok"));
-
     // ==========================================================================================
     // v0.47.0 «Фауна биомов Элисара» — 15 существ Hytale/Blockbench с многокостными анимациями:
     // ==========================================================================================
@@ -243,7 +236,6 @@ public final class ModEntities {
         e.put(ELISAR_VILLAGER.get(), ru.aiforge.riftworld.entity.ElisarVillagerEntity.attributes().build());
         e.put(ELISAR_GUARD.get(), ru.aiforge.riftworld.entity.ElisarGuardEntity.attributes().build());
         e.put(ELISAR_ARCHER.get(), ru.aiforge.riftworld.entity.ElisarArcherEntity.attributes().build());
-        e.put(MOROK.get(), ru.aiforge.riftworld.entity.MorokEntity.attributes().build());
         e.put(HOLLOWWATCHER.get(), ru.aiforge.riftworld.entity.HollowwatcherEntity.attributes().build());
 
         e.put(PORCELAIN_CRANE.get(), ru.aiforge.riftworld.entity.fauna.PorcelainCraneEntity.attributes().build());

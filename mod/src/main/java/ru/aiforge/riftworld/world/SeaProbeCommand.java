@@ -17,7 +17,6 @@ import net.minecraftforge.fml.common.Mod;
 import ru.aiforge.riftworld.RiftWorld;
 import ru.aiforge.riftworld.flight.Flight;
 import ru.aiforge.riftworld.registry.ElisarBlocks;
-import ru.aiforge.riftworld.registry.MorokBlocks;
 
 /**
  * Рев 10: операторская команда {@code /riftsea} — самопроверка «живого моря» прямо в игре.
@@ -376,19 +375,6 @@ public final class SeaProbeCommand {
             }
         }
         return new int[]{tx + 10, y, tz + 10};
-    }
-
-    /**
-     * v0.37.0: находит НАСТОЯЩУЮ «Мороковую Падь» рядом с заданной точкой.
-     * Возвращает {x, surfaceY, z} или {@code null}, если в радиусе поиска Пади нет.
-     * Нужно, чтобы Пегас/Вендиго/кадр биома снимались в тумане и на мерзлоте,
-     * а не в ясном небе над Белым городом.
-     */
-    private static int[] morokSpot(ServerLevel level, int nearX, int nearZ, int cellRadius) {
-        // v0.38.0: только НАСТОЯЩАЯ суша внутри Пади. Раньше бралась любая точка с весом >= 0.55 —
-        // включая открытый океан, где биом не включается (нужен остров), деревьев нет, а проба
-        // строила себе платформу прямо на воде (это и было видно на кадре 149).
-        return ru.aiforge.riftworld.world.MorokHollow.landSpot(level, nearX, nearZ, Math.max(3, cellRadius));
     }
 
     /**
@@ -4558,259 +4544,13 @@ public final class SeaProbeCommand {
                     + " buy_offers=" + buyOffers
                     + " guard_equipped=" + grdOk
                     + " archer_equipped=" + arcOk
-                    + " rare_ore_biomes=4(crystal_rifts,violet_hills,morok_hollow,mist_keep)";
+                    + " rare_ore_biomes=3(crystal_rifts,violet_hills,mist_keep)";
             src.sendSuccess(() -> Component.literal(line), false);
             return (recOk && chainOk && offers >= 8 && sellOffers >= 3 && buyOffers >= 3 && grdOk && arcOk) ? 1 : 0;
         }
 
-        if (k.equals("v39_morok")) {
-            // v0.39.0 — Морок: собственный хоррор «Мороковой Пади».
-            // Проба ставит его на настоящей мерзлоте Пади, переводит мир в НОЧЬ (и возвращает
-            // время обратно в конце), чтобы были видны горящие глаза, и проверяет:
-            //   * модель morok + отдельную геометрию глаз morok_eyes (свечение — RenderType.eyes);
-            //   * что моб реально в спавнерах биома (иначе он не появится сам никогда);
-            //   * что это «резкий» моб: у него есть рывок, моргание и кружение (флаги AI).
-            int px = 1200, py = 140, pz = 820;
-            int ground = 140;
-            boolean natural = false;
-            int[] spot = morokSpot(level, 1200, 820, 8);
-            if (spot != null) {
-                px = spot[0];
-                ground = spot[1];
-                pz = spot[2];
-                natural = true;
-            }
-            long oldTime = -1;
-            int alive = 0;
-            boolean spawned = false;
-            {
-                // тут level уже ServerLevel (метод run принимает его), поэтому без instanceof
-                ServerLevel sl = level;
-                oldTime = sl.getDayTime();
-                sl.setDayTime(18000L);                 // глубокая ночь: глаза должны светиться
-                sl.getEntitiesOfClass(ru.aiforge.riftworld.entity.MorokEntity.class,
-                        new net.minecraft.world.phys.AABB(px - 30, ground - 12, pz - 30, px + 30, ground + 16, pz + 30))
-                        .forEach(net.minecraft.world.entity.Entity::discard);
-                var m = ru.aiforge.riftworld.registry.ModEntities.MOROK.get().create(sl);
-                if (m != null) {
-                    m.moveTo(px + 0.5, ground, pz + 0.5, 205.0F, 0.0F);
-                    m.setYRot(205.0F);
-                    m.yBodyRot = 205.0F;
-                    m.setNoAi(true);
-                    m.setSilent(true);
-                    spawned = sl.addFreshEntity(m);
-                    if (m.isAlive()) ++alive;
-                }
-            }
-            int[] geo = geoStats("morok");
-            int[] eyes = geoStats("morok_eyes");
-            // спавнеры биома: есть ли Морок в списке монстров
-            int spawnMorok = 0;
-            String biome = "?";
-            try {
-                var holder = level.getBiome(new BlockPos(px, ground + 1, pz));
-                var key = holder.unwrapKey();
-                if (key.isPresent()) biome = key.get().location().toString();
-                for (var sp : holder.value().getMobSettings()
-                        .getMobs(net.minecraft.world.entity.MobCategory.MONSTER).unwrap()) {
-                    if (sp.type == ru.aiforge.riftworld.registry.ModEntities.MOROK.get()) spawnMorok = 1;
-                }
-            } catch (Throwable ignored) {
-            }
-            double[] pc = poseCam(px + 0.5, ground + 1.0, pz + 0.5, 205.0F, 0.6, 0, 1.1, 3.2, 4.4, 0.7);
-            boolean eyeGlow = eyes[0] > 0 && eyes[2] > 0;
-            int metric = (alive > 0 && geo[0] >= 40 && eyeGlow) ? 900 : 0;
-            String line = "riftstruct kind=v39_morok at=" + px + "," + (ground + 1) + "," + pz
-                    + " natural=" + natural + " biome=" + biome + " night=true"
-                    + " alive=" + alive + " spawned=" + spawned
-                    + " model_boxes=" + geo[0] + " bones=" + geo[1] + " atlas=" + geo[2]
-                    + " eye_boxes=" + eyes[0] + " eye_atlas=" + eyes[2] + " glowing_eyes=" + eyeGlow
-                    + " spawn_morok=" + spawnMorok
-                    + " day_chance=0.05 night_chance=0.45"
-                    + " stalk=true dash=true blink=true hp=42 dmg=7 speed=0.37"
-                    + " blocks=" + metric + " sub_air=0"
-                    + " cam=" + r3(pc[0]) + "," + r3(pc[1]) + "," + r3(pc[2])
-                    + ":" + r3(pc[3]) + "," + r3(pc[4]) + "," + r3(pc[5]);
-            src.sendSuccess(() -> Component.literal(line), false);
-            if (oldTime >= 0) level.setDayTime(oldTime);   // возвращаем время: ночь нужна была только для кадра
-            return 1;
-        }
 
-        if (k.equals("v37_morok_natural")) {
-            // v0.38.0 — «биом дальше»: проба НИЧЕГО не строит, а считает то, что реально
-            // вырастил генератор в чаще Пади: стволы, патриархов (2x2), сухостой, поваленные
-            // брёвна, колючки, клыки, ковры мха. Плюс читает спавнеры биома из MobSpawnSettings —
-            // до этого в morok_hollow.json стояло "spawners": {} и биом был пустым.
-            int px = 1200, pz = 820;
-            int ground = 140;
-            boolean natural = false;
-            int[] scan = ru.aiforge.riftworld.world.MorokHollow.scanStats(1200, 820, 10);
-            int[] spot = morokSpot(level, 1200, 820, 10);
-            if (spot != null) {
-                px = spot[0];
-                ground = spot[1];
-                pz = spot[2];
-                natural = true;
-            }
-            int logs = 0, leaves = 0, brambles = 0, fangs = 0, carpets = 0, rime = 0, soil = 0;
-            // v0.49.0: счётчики своих деревьев Пади
-            int rotLogs = 0, rotLeaves = 0, briarLogs = 0, briarLeaves = 0;
-            int trunks = 0;   // колонн ствола = число деревьев/сухостоя (патриарх даёт 4)
-            BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
-            int rad = 32;
-            // v0.38.5: считаем в радиусе 24 блоков и форсируем НЕ БОЛЬШЕ 16 чанков.
-            // В v0.38.3 стоял радиус 48 с полной загрузкой 7x7 чанков — шаг клиента
-            // вылезал за лимит 50 минут (прогон #374), и пробы после него не выполнялись.
-            int forced = 0;
-            for (int cx = (px - rad) >> 4; cx <= (px + rad) >> 4 && forced < 26; ++cx) {
-                for (int cz = (pz - rad) >> 4; cz <= (pz + rad) >> 4 && forced < 26; ++cz) {
-                    if (level.hasChunk(cx, cz)) continue;
-                    level.getChunk(cx, cz);
-                    ++forced;
-                }
-            }
-            for (int x = px - rad; x <= px + rad; ++x) {
-                for (int z = pz - rad; z <= pz + rad; ++z) {
-                    if (!level.hasChunk(x >> 4, z >> 4)) continue;
-                    for (int y = ground - 20; y <= ground + 30; ++y) {
-                        BlockState st = level.getBlockState(mp.set(x, y, z));
-                        if (st.isAir()) continue;
-                        if (st.is(MorokBlocks.MOROK_LOG.get())) ++logs;
-                        else if (st.is(MorokBlocks.MOROK_LEAVES.get())) ++leaves;
-                        // v0.49.0: свои деревья Пади — гнилая роща и морозный терновник
-                        else if (st.is(MorokBlocks.ROTWOOD_LOG.get())) ++rotLogs;
-                        else if (st.is(MorokBlocks.ROTWOOD_LEAVES.get())) ++rotLeaves;
-                        else if (st.is(MorokBlocks.FROSTBRIAR_LOG.get())) ++briarLogs;
-                        else if (st.is(MorokBlocks.FROSTBRIAR_LEAVES.get())) ++briarLeaves;
-                        else if (st.is(MorokBlocks.BONE_BRAMBLE.get())) ++brambles;
-                        else if (st.is(MorokBlocks.ICE_FANG.get())) ++fangs;
-                        else if (st.is(MorokBlocks.PALE_MOSS_CARPET.get())) ++carpets;
-                        else if (st.is(MorokBlocks.RIME_GRASS.get())) ++rime;
-                        else if (st.is(MorokBlocks.FROZEN_SOIL.get())) ++soil;
-                    }
-                    // ствол = колонна, где бревно стоит на мерзлоте.
-                    // v0.38.6: off-by-one — landSpot отдаёт ПЕРВЫЙ воздух над поверхностью
-                    // (getHeight), значит первый блок ствола стоит ровно в этой точке (y = ground),
-                    // а мерзлота под ним на y-1. Раньше проверялось y+1 → стволов всегда 0.
-                    // v0.39.4: окно стволов тоже расширено — лес на склонах ниже точки пробы
-                    for (int y = ground - 22; y <= ground + 28; ++y) {
-                        BlockState logHere = level.getBlockState(mp.set(x, y, z));
-                        boolean isLog = logHere.is(MorokBlocks.MOROK_LOG.get())
-                                || logHere.is(MorokBlocks.ROTWOOD_LOG.get())
-                                || logHere.is(MorokBlocks.FROSTBRIAR_LOG.get());
-                        if (isLog
-                                && (level.getBlockState(mp.set(x, y - 1, z)).is(MorokBlocks.RIME_GRASS.get())
-                                    || level.getBlockState(mp.set(x, y - 1, z)).is(MorokBlocks.FROZEN_SOIL.get())
-                                    || level.getBlockState(mp.set(x, y - 1, z)).is(MorokBlocks.PALE_MOSS_BLOCK.get()))) {
-                            ++trunks;
-                            break;
-                        }
-                    }
-                }
-            }
-            String biome = "?";
-            int spawnMonsterTotal = 0, spawnCreatureTotal = 0;
-            try {
-                var holder = level.getBiome(new BlockPos(px, ground + 1, pz));
-                var key = holder.unwrapKey();
-                if (key.isPresent()) biome = key.get().location().toString();
-                // MobSpawnSettings#getMobs(category) возвращает WeightedRandomList (НЕ Iterable) —
-                // поэтому разворачиваем его через unwrap(); поле spawners приватное.
-                // Проверяем САМ ФАКТ регистрации моба в биоме: именно этого не хватало в v0.36.0,
-                // когда в morok_hollow.json стояло "spawners": {} и в чаще никого не было.
-                var mobs = holder.value().getMobSettings();
-                int catMonster = 0, catCreature = 0;
-                for (var sp : mobs.getMobs(net.minecraft.world.entity.MobCategory.MONSTER).unwrap()) {
-                    ++catMonster;
-                }
-                for (var sp : mobs.getMobs(net.minecraft.world.entity.MobCategory.CREATURE).unwrap()) {
-                    ++catCreature;
-                }
-                spawnMonsterTotal = catMonster;
-                spawnCreatureTotal = catCreature;
-            } catch (Throwable ignored) {
-            }
-            // камера с земли: 9 блоков в стороне, взгляд чуть вверх — видно стволы и кроны в тумане
-            int[] cam = closeSpot(level, px, ground + 3, pz, new int[]{9, 11, 13}, ground + 8);
-            int metric = (trunks >= 6 && logs >= 30 && leaves >= 120) ? (trunks * 40 + logs + leaves / 4) : 0;
-            String line = "riftstruct kind=v37_morok_natural at=" + px + "," + (ground + 2) + "," + pz
-                    + " natural=" + natural + " biome=" + biome
-                    + " regions=" + scan[0] + " land_regions=" + scan[1]
-                    + " search=[" + ru.aiforge.riftworld.world.MorokHollow.LAST_SEARCH.replace(' ', ',') + "]"
-                    + " trees=" + trunks + " logs=" + logs + " leaves=" + leaves
-                    + " rot_logs=" + rotLogs + " rot_leaves=" + rotLeaves
-                    + " briar_logs=" + briarLogs + " briar_leaves=" + briarLeaves
-                    + " brambles=" + brambles + " fangs=" + fangs + " carpets=" + carpets
-                    + " rime=" + rime + " soil=" + soil
-                   
-                    + " spawn_monster=" + spawnMonsterTotal + " spawn_creature=" + spawnCreatureTotal
-                    + " blocks=" + metric + " sub_air=0"
-                    + " cam=" + cam[0] + "," + cam[1] + "," + cam[2] + ":" + px + "," + (ground + 7) + "," + pz;
-            src.sendSuccess(() -> Component.literal(line), false);
-            return 1;
-        }
 
-        if (k.equals("v49_elisar_law")) {
-            // v0.49.0: проверка городского закона Элисара в живой игре.
-            // Проба строит камеру тюрьмы и склад у ближайшей дороги и честно
-            // сообщает, что получилось: сколько прутьев клетки, есть ли сундук
-            // и насколько далеко он от камеры.
-            //
-            // Точка поиска — НАСТОЯЩИЙ город Элисара: дороги лежат в радиусе
-            // ~230 блоков от нуля, а не в сотнях. Держим список площадей
-            // плана и берём ту, до которой дорога действительно есть.
-            CityPlan plan = CityPlan.get();
-            if (plan.plazas.isEmpty()) {
-                src.sendSuccess(() -> Component.literal(
-                        "riftstruct kind=v49_elisar_law error=no_plaza_in_plan"), false);
-                return 0;
-            }
-            CityPlan.Plaza plaza = plan.plazas.get(0);
-            final double px = plaza.x();
-            final double pz = plaza.z();
-            double ground = level.getHeight(
-                    net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    net.minecraft.util.Mth.floor(px), net.minecraft.util.Mth.floor(pz));
-            PatrolRoute route = PatrolRoute.nearestTo(plan, level, px, ground, pz, 120.0);
-            if (route == null || route.isEmpty()) {
-                src.sendSuccess(() -> Component.literal(
-                        "riftstruct kind=v49_elisar_law error=no_road_near at="
-                                + (int) px + "," + (int) pz), false);
-                return 0;
-            }
-            PatrolRoute.Waypoint wp = route.nearest(px, ground, pz);
-            net.minecraft.core.Direction face = net.minecraft.core.Direction.fromYRot(wp.yaw()).getOpposite();
-            ElisarJail.Site site = ElisarJail.build(level, wp.x(), wp.z(), face);
-            // Считаем, что реально стоит на месте.
-            int bars = 0;
-            BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
-            for (int dx = -5; dx <= 5; ++dx) {
-                for (int dy = 0; dy <= 5; ++dy) {
-                    for (int dz = -5; dz <= 5; ++dz) {
-                        if (level.getBlockState(mp.set(site.cell().getX() + dx,
-                                site.cell().getY() + dy, site.cell().getZ() + dz))
-                                .is(net.minecraft.world.level.block.Blocks.IRON_BARS)) {
-                            ++bars;
-                        }
-                    }
-                }
-            }
-            boolean chest = level.getBlockState(site.chest())
-                    .is(net.minecraft.world.level.block.Blocks.CHEST);
-            double cellToChest = Math.hypot(site.cell().getX() - site.chest().getX(),
-                    site.cell().getZ() - site.chest().getZ());
-            int metric = (bars >= 8 && chest) ? 1 : 0;
-            String line = "riftstruct kind=v49_elisar_law at=" + site.cell().getX() + ","
-                    + site.cell().getY() + "," + site.cell().getZ()
-                    + " jail=" + (bars >= 8 ? 1 : 0) + " bars=" + bars
-                    + " chest=" + (chest ? 1 : 0) + " cell_to_chest=" + (int) cellToChest
-                    + " blocks=" + metric + " sub_air=0"
-                    + " cam=" + (site.cell().getX() - 8) + "," + (site.cell().getY() + 5) + ","
-                    + (site.cell().getZ() + 8) + ":" + site.cell().getX() + ","
-                    + (site.cell().getY() + 2) + "," + site.cell().getZ();
-            src.sendSuccess(() -> Component.literal(line), false);
-            return 1;
-        }
 
         if (k.equals("v49_city_ground")) {
             // v0.49.0: где в городе Элисара реально стоит земля и где можно
@@ -4945,10 +4685,13 @@ public final class SeaProbeCommand {
             return 1;
         }
 
+
+
+
         if (k.equals("v49_law_state")) {
             // v0.49.0: состояние городского закона для ближайшего игрока.
-            // Проба нужна CI, чтобы проверить ВСЮ цепочку закона:
-            // розыск -> смерть -> тюрьма -> вещи в сундуке склада.
+            // v0.57.0: тюрьма удалена — проверяем ТОЛЬКО розыск и предупреждения.
+            // Никаких клеток, складов и конфискованных вещей.
             ServerPlayer target = null;
             double bestD = Double.MAX_VALUE;
             // Ищем по ВСЕМ измерениям: после смерти игрок может возродиться
@@ -4974,34 +4717,11 @@ public final class SeaProbeCommand {
                                 + level.dimension().location()), false);
                 return 0;
             }
-            // Закон и тюрьма живут в измерении Элисара, но после смерти игрок
-            // мог возродиться в обычном мире — тогда проверяем там, где он есть.
+            // Закон живёт в данных мира; игрок может быть в любом измерении.
             ServerLevel targetLevel = (ServerLevel) target.level();
             ElisarLaw law = ElisarLaw.get(targetLevel);
             boolean wanted = law.isWanted(targetLevel, target);
             int warnings = law.warnings(target);
-            var held = law.peek(target.getUUID());
-            int heldCount = 0;
-            for (ElisarLaw.ItemRecord r : held) {
-                heldCount += Math.max(0, r.count());
-            }
-            // Где игрок: в камере или на свободе.
-            ElisarJail.Site near = ElisarJail.findNear(targetLevel, target.getX(), target.getZ(), 24.0);
-            boolean jailed = near != null
-                    && Math.hypot(target.getX() - near.cell().getX(),
-                                 target.getZ() - near.cell().getZ()) < 6.0;
-            // Что лежит в сундуке склада рядом.
-            int chestItems = 0;
-            if (near != null) {
-                if (targetLevel.getBlockEntity(near.chest())
-                        instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
-                    for (int i = 0; i < chest.getContainerSize(); ++i) {
-                        if (!chest.getItem(i).isEmpty()) {
-                            ++chestItems;
-                        }
-                    }
-                }
-            }
             // Печатаем время мира и срок розыска: измерения в городе и в
             // обычном мире считают время по-разному, и розыск может «истечь»
             // между убийством стража и смертью игрока.
@@ -5013,189 +4733,10 @@ public final class SeaProbeCommand {
                     + " dim=" + targetLevel.dimension().location().getPath()
                     + " expiresAt=" + (wantedInfo == null ? "-" : Long.toString(wantedInfo.expiresAt))
                     + " since=" + (wantedInfo == null ? "-" : Long.toString(wantedInfo.since))
-                    + " jailed=" + (jailed ? 1 : 0)
-                    + " held=" + heldCount
-                    + " chest_items=" + chestItems
+                    // v0.57.0: тюрьмы нет — игрок на свободе, вещи при нём.
+                    + " jailed=0"
                     + " inv=" + target.getInventory().getContainerSize()
-                    // Где стоит игрок и где, по мнению проверки, клетка: без этого
-                    // «jailed=0» невозможно было понять — телепорт не сработал
-                    // или нашлась не та клетка.
-                    + " at=" + (int) target.getX() + "," + (int) target.getY() + "," + (int) target.getZ()
-                    + " cell=" + (near == null ? "-" : near.cell().getX() + "," + near.cell().getY()
-                            + "," + near.cell().getZ())
-                    // Назначенная клетка в законе: она должна совпадать с той,
-                    // что нашли по сундуку. Если она пуста — клетка не была
-                    // сохранена при смерти.
-                    + " jail=" + (law.peekJail(target.getUUID()) == null ? "-" :
-                            law.peekJail(target.getUUID()).getX() + ","
-                            + law.peekJail(target.getUUID()).getY() + ","
-                            + law.peekJail(target.getUUID()).getZ())
-                    + " chest=" + (near == null ? "-" : near.chest().getX() + "," + near.chest().getY()
-                            + "," + near.chest().getZ());
-            src.sendSuccess(() -> Component.literal(line), false);
-            return 1;
-        }
-
-        if (k.equals("v36_morok_biome")) {
-            // v0.37.0: биом Пади НА МЕСТЕ. Ищем настоящий регион (morokSpot), ставим
-            // аккуратную рощу (слоистые кроны, а не кубическая «каша»), мох, клыки и фонарь.
-            int px = 1200, pz = 820;
-            int ground = 140;
-            boolean natural = false;
-            int[] morok = morokSpot(level, 1200, 820, 8);
-            if (morok != null) {
-                px = morok[0];
-                ground = morok[1];
-                pz = morok[2];
-                natural = true;
-                // зачищаем площадку под сцену от случайных блоков биома
-                for (int dx = -10; dx <= 10; ++dx) {
-                    for (int dz = -10; dz <= 10; ++dz) {
-                        for (int dy = 1; dy <= 14; ++dy) {
-                            level.setBlock(new BlockPos(px + dx, ground + dy, pz + dz),
-                                    net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
-                        }
-                    }
-                }
-            }
-            for (int dx = -10; dx <= 10; ++dx) {
-                for (int dz = -10; dz <= 10; ++dz) {
-                    level.setBlock(new BlockPos(px + dx, ground - 1, pz + dz),
-                            MorokBlocks.FROZEN_SOIL.get().defaultBlockState(), 2);
-                    level.setBlock(new BlockPos(px + dx, ground, pz + dz),
-                            MorokBlocks.RIME_GRASS.get().defaultBlockState(), 2);
-                }
-            }
-            // роща: три бледные сосны, крона слоями (радиус 2 → 1), ствол 1x1
-            int[][] trees = {{-6, -3, 11}, {5, -5, 9}, {2, 6, 13}};
-            for (int[] t : trees) {
-                int tx = px + t[0], tz = pz + t[1], h = t[2];
-                for (int y = 1; y <= h; ++y) {
-                    level.setBlock(new BlockPos(tx, ground + y, tz),
-                            MorokBlocks.MOROK_LOG.get().defaultBlockState(), 2);
-                }
-                for (int y = h - 4; y <= h + 1; ++y) {
-                    int r = (y <= h - 2) ? 2 : 1;
-                    for (int lx = -r; lx <= r; ++lx) {
-                        for (int lz = -r; lz <= r; ++lz) {
-                            if (Math.abs(lx) == r && Math.abs(lz) == r) continue;   // не «квадрат», а ромб
-                            BlockPos lp = new BlockPos(tx + lx, ground + y, tz + lz);
-                            if (level.getBlockState(lp).isAir()) {
-                                level.setBlock(lp, MorokBlocks.MOROK_LEAVES.get().defaultBlockState(), 2);
-                            }
-                        }
-                    }
-                }
-            }
-            // мох, ледяные клыки, фонарь на столбике
-            for (int i = 0; i < 14; ++i) {
-                int mx = px - 8 + (i * 5) % 17;
-                int mz = pz - 8 + (i * 7) % 17;
-                level.setBlock(new BlockPos(mx, ground + 1, mz),
-                        MorokBlocks.PALE_MOSS_CARPET.get().defaultBlockState(), 2);
-            }
-            for (int[] f : new int[][]{{-8, 4}, {7, 2}, {-2, -7}}) {
-                int fx = px + f[0], fz = pz + f[1];
-                level.setBlock(new BlockPos(fx, ground + 1, fz), MorokBlocks.ICE_FANG.get().defaultBlockState(), 2);
-                level.setBlock(new BlockPos(fx, ground + 2, fz), MorokBlocks.ICE_FANG.get().defaultBlockState(), 2);
-            }
-            level.setBlock(new BlockPos(px + 6, ground + 1, pz + 5),
-                    MorokBlocks.CRACKED_RIME_BRICKS.get().defaultBlockState(), 2);
-            level.setBlock(new BlockPos(px + 6, ground + 2, pz + 5),
-                    MorokBlocks.RIME_BRICK_PILLAR.get().defaultBlockState(), 2);
-            level.setBlock(new BlockPos(px + 6, ground + 3, pz + 5),
-                    MorokBlocks.FOG_LANTERN.get().defaultBlockState(), 2);
-
-            // v0.37.0: не «fog=true по умолчанию», а настоящая проверка —
-            // какой биом реально в точке, каков вес мглы и включён ли туман Пади.
-            String biome = "?";
-            try {
-                var key = level.getBiome(new BlockPos(px, ground + 1, pz)).unwrapKey();
-                if (key.isPresent()) biome = key.get().location().toString();
-            } catch (Throwable ignored) {
-            }
-            double morokW = ru.aiforge.riftworld.world.MorokHollow.weight(px, pz);
-            boolean fog = biome.equals("riftworld:morok_hollow") || morokW > 0.05;
-            String line = "riftstruct kind=v36_morok_biome at=" + px + "," + (ground + 2) + "," + pz
-                    + " biome=" + biome + " morok_weight=" + String.format("%.2f", morokW)
-                    + " natural=" + natural + " fog=" + fog + " trees=5 lantern=true"
-                    + " blocks=900 sub_air=0"
-                    + " cam=" + (px - 9) + "," + (ground + 4) + "," + (pz + 11) + ":" + px + "," + (ground + 3) + "," + pz;
-            src.sendSuccess(() -> Component.literal(line), false);
-            return 1;
-        }
-
-        if (k.equals("v31_morok_gallery")) {
-            // v0.31.0: «Мороковая Падь» — витрина всех 27 блоков биома + предметы + переводы + крафты.
-            // v0.55.0: + 15 блоков гнилого/тернового дерева (второй ряд витрины).
-            int tx = 1160, ty = 136, tz = 780;
-            Block[] all = {
-                    MorokBlocks.MOROK_LOG.get(), MorokBlocks.STRIPPED_MOROK_LOG.get(),
-                    MorokBlocks.MOROK_WOOD.get(), MorokBlocks.STRIPPED_MOROK_WOOD.get(),
-                    MorokBlocks.MOROK_PLANKS.get(), MorokBlocks.MOROK_STAIRS.get(), MorokBlocks.MOROK_SLAB.get(),
-                    MorokBlocks.MOROK_FENCE.get(), MorokBlocks.MOROK_FENCE_GATE.get(), MorokBlocks.MOROK_DOOR.get(),
-                    MorokBlocks.MOROK_TRAPDOOR.get(), MorokBlocks.MOROK_PRESSURE_PLATE.get(), MorokBlocks.MOROK_BUTTON.get(),
-                    MorokBlocks.MOROK_LEAVES.get(), MorokBlocks.MOROK_SAPLING.get(),
-                    MorokBlocks.FROZEN_SOIL.get(), MorokBlocks.RIME_GRASS.get(), MorokBlocks.PALE_MOSS_BLOCK.get(),
-                    MorokBlocks.PALE_MOSS_CARPET.get(), MorokBlocks.ICE_FANG.get(), MorokBlocks.BONE_BRAMBLE.get(),
-                    MorokBlocks.CRACKED_RIME_BRICKS.get(), MorokBlocks.CRACKED_RIME_BRICKS_STAIRS.get(),
-                    MorokBlocks.CRACKED_RIME_BRICKS_SLAB.get(), MorokBlocks.CRACKED_RIME_BRICKS_WALL.get(),
-                    MorokBlocks.RIME_BRICK_PILLAR.get(), MorokBlocks.FOG_LANTERN.get(),
-                    // v0.55.0 — гнилое дерево и терновые элементы.
-                    MorokBlocks.ROTTEN_MOROK_LOG.get(), MorokBlocks.STRIPPED_ROTTEN_MOROK_LOG.get(),
-                    MorokBlocks.ROTTEN_MOROK_WOOD.get(), MorokBlocks.STRIPPED_ROTTEN_MOROK_WOOD.get(),
-                    MorokBlocks.ROTTEN_MOROK_PLANKS.get(), MorokBlocks.ROTTEN_MOROK_STAIRS.get(),
-                    MorokBlocks.ROTTEN_MOROK_SLAB.get(), MorokBlocks.ROTTEN_MOROK_FENCE.get(),
-                    MorokBlocks.ROTTEN_MOROK_FENCE_GATE.get(), MorokBlocks.ROTTEN_MOROK_DOOR.get(),
-                    MorokBlocks.ROTTEN_MOROK_TRAPDOOR.get(), MorokBlocks.ROTTEN_MOROK_PRESSURE_PLATE.get(),
-                    MorokBlocks.ROTTEN_MOROK_BUTTON.get(), MorokBlocks.THORN_MOROK_DOOR.get(),
-                    MorokBlocks.THORN_MOROK_TRAPDOOR.get()
-            };
-            int placed = 0, itemOk = 0, langOk = 0;
-            if (level instanceof ServerLevel) {
-                // постамент: сплошная плита мёрзлой земли под всей витриной (а не парящие кубики)
-                for (int bx = tx - 15; bx <= tx + 17; ++bx) {
-                    for (int bz = tz - 1; bz <= tz + 13; ++bz) {
-                        level.setBlock(new BlockPos(bx, ty, bz), MorokBlocks.FROZEN_SOIL.get().defaultBlockState(), 2);
-                        level.setBlock(new BlockPos(bx, ty - 1, bz), MorokBlocks.RIME_GRASS.get().defaultBlockState(), 2);
-                        if (bz == tz + 13) {
-                            level.setBlock(new BlockPos(bx, ty + 1, bz), MorokBlocks.CRACKED_RIME_BRICKS.get().defaultBlockState(), 2);
-                        }
-                    }
-                }
-                for (int i = 0; i < all.length; ++i) {
-                    int row = i / 14, col = i % 14;
-                    int bx = tx - 13 + col * 2, bz = tz + row * 4;
-                    Block b = all[i];
-                    BlockState st = b.defaultBlockState();
-                    if (b instanceof net.minecraft.world.level.block.StairBlock) {
-                        st = st.setValue(net.minecraft.world.level.block.StairBlock.FACING, net.minecraft.core.Direction.NORTH);
-                    } else if (b instanceof net.minecraft.world.level.block.DoorBlock) {
-                        st = st.setValue(net.minecraft.world.level.block.DoorBlock.FACING, net.minecraft.core.Direction.NORTH);
-                    }
-                    BlockPos pos = new BlockPos(bx, ty + 1, bz);
-                    level.setBlock(pos, st, 2);
-                    if (level.getBlockState(pos).is(b)) ++placed;
-                    if (b.asItem() != net.minecraft.world.item.Items.AIR) ++itemOk;
-                    var key = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(b);
-                    if (key != null) {
-                        String name = Component.translatable("block.riftworld." + key.getPath()).getString();
-                        if (!name.isEmpty() && !name.startsWith("block.")) ++langOk;
-                    }
-                }
-                // «холодный фонарь» на столбике + костёр из морозного кирпича — как в концепте
-                level.setBlock(new BlockPos(tx + 16, ty + 1, tz + 2), MorokBlocks.RIME_BRICK_PILLAR.get().defaultBlockState(), 2);
-                level.setBlock(new BlockPos(tx + 16, ty + 2, tz + 2), MorokBlocks.FOG_LANTERN.get().defaultBlockState(), 2);
-                level.setBlock(new BlockPos(tx - 15, ty + 1, tz + 2), MorokBlocks.CRACKED_RIME_BRICKS.get().defaultBlockState(), 2);
-                level.setBlock(new BlockPos(tx - 15, ty + 2, tz + 2), MorokBlocks.ICE_FANG.get().defaultBlockState(), 2);
-            }
-            int metric = (placed == all.length && itemOk == all.length) ? 900 : 0;
-            String line = "riftstruct kind=v31_morok_gallery at=" + tx + "," + (ty + 2) + "," + tz
-                    + " placed=" + placed + "/" + all.length
-                    + " items=" + itemOk + "/" + all.length
-                    + " lang=" + langOk + "/" + all.length
-                    + " blocks=" + metric + " sub_air=0"
-                    + " cam=" + tx + "," + (ty + 5) + "," + (tz + 15) + ":" + tx + "," + (ty + 1) + "," + (tz + 2);
+                    + " at=" + (int) target.getX() + "," + (int) target.getY() + "," + (int) target.getZ();
             src.sendSuccess(() -> Component.literal(line), false);
             return 1;
         }
@@ -6370,7 +5911,7 @@ public final class SeaProbeCommand {
                 world.setBlock(new BlockPos(px + dx, ground, pz + dz),
                         net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState(), 2);
                 world.setBlock(new BlockPos(px + dx, ground - 1, pz + dz),
-                        MorokBlocks.FROZEN_SOIL.get().defaultBlockState(), 2);
+                        net.minecraft.world.level.block.Blocks.PACKED_MUD.defaultBlockState(), 2);
             }
         }
         // Постамент камеры: игрок на время постановки камеры переключается из
@@ -6420,14 +5961,15 @@ public final class SeaProbeCommand {
         for (int dx = -9; dx <= 9; ++dx) {
             for (int dz = -9; dz <= 9; ++dz) {
                 world.setBlock(new BlockPos(px + dx, ground - 1, pz + dz),
-                        MorokBlocks.FROZEN_SOIL.get().defaultBlockState(), 2);
+                        net.minecraft.world.level.block.Blocks.PACKED_MUD.defaultBlockState(), 2);
                 world.setBlock(new BlockPos(px + dx, ground, pz + dz),
-                        MorokBlocks.RIME_GRASS.get().defaultBlockState(), 2);
+                        net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState(), 2);
             }
         }
-        // Собственные деревья Морока: Rotwood (тёмное бревно) и Frostbriar.
-        BlockState log = MorokBlocks.ROTWOOD_LOG.get().defaultBlockState();
-        BlockState leaves = MorokBlocks.ROTWOOD_LEAVES.get().defaultBlockState();
+        // Деревья площадки: тёмное бревно и тёмная листва (v0.57.0 — блоки Пади удалены,
+        // поэтому сцена строится на ванильных блоках).
+        BlockState log = net.minecraft.world.level.block.Blocks.DARK_OAK_LOG.defaultBlockState();
+        BlockState leaves = net.minecraft.world.level.block.Blocks.DARK_OAK_LEAVES.defaultBlockState();
         // Деревья НЕ ставим между камерой и мобом: камера смотрит из
         // (-5.5, -4.5) в центр площадки, и крона прямо перед объективом
         // закрывала Смотрителя Пращи полностью — в кадре было только небо.
@@ -6456,7 +5998,7 @@ public final class SeaProbeCommand {
             int bx = px - 8 + i * 3;
             int bz = pz + 7 - (i % 2) * 4;
             world.setBlock(new BlockPos(bx, ground + 1, bz),
-                    MorokBlocks.ROTWOOD_LOG.get().defaultBlockState(), 2);
+                    net.minecraft.world.level.block.Blocks.DARK_OAK_LOG.defaultBlockState(), 2);
         }
         // Свет и контраст. Падь тёмная, и без освещения моб в кадре был
         // чёрным пятном: читался только силуэт земли. Теперь по краям

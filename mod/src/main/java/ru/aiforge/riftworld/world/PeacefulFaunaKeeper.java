@@ -48,35 +48,18 @@ public final class PeacefulFaunaKeeper {
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     SkyDartFishEntity::checkSkyDartSpawnRules,
                     SpawnPlacementRegisterEvent.Operation.REPLACE);
-            // v0.38.0: без регистрации плейсмента ванильный NaturalSpawner НИКОГДА не берёт
-            // моба из spawners биома — поэтому «Мороковая Падь» до этого была пустой: в JSON
-            // не было ни списка спавна, ни правил постановки на блок.
-            // v0.39.0: Морок — хозяин чащи. Ставится только на мерзлоту Пади и только в темноте,
-            // поэтому днём его почти не видно, а ночью он появляется сам, без всяких скриптов.
-            event.register(ModEntities.MOROK.get(),
-                    SpawnPlacements.Type.ON_GROUND,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    (type, level, spawnType, pos, random) -> {
-                        if (spawnType == MobSpawnType.SPAWN_EGG || spawnType == MobSpawnType.COMMAND) return true;
-                        BlockState below = level.getBlockState(pos.below());
-                        return (below.is(ru.aiforge.riftworld.registry.MorokBlocks.RIME_GRASS.get())
-                                || below.is(ru.aiforge.riftworld.registry.MorokBlocks.PALE_MOSS_BLOCK.get())
-                                || below.is(ru.aiforge.riftworld.registry.MorokBlocks.FROZEN_SOIL.get()))
-                                && level.getRawBrightness(pos, 0) <= 6;
-                    },
-                    SpawnPlacementRegisterEvent.Operation.REPLACE);
-            // v0.49.0: Смотритель Пращи — новый хоррор Пади. Ставится так же, как
-            // Морок: на мерзлоту, только в темноте. Без регистрации плейсмента
-            // ванильный NaturalSpawner не берёт моба из spawners биома.
+            // v0.57.0: «Мороковая Падь» и её хозяин Морок удалены полностью.
+            // Смотритель Пращи остался в игре, но теперь живёт в Пепельных землях:
+            // ставится на выжженную землю/пепел и только в темноте. Без регистрации
+            // плейсмента ванильный NaturalSpawner не берёт моба из spawners биома.
             event.register(ModEntities.HOLLOWWATCHER.get(),
                     SpawnPlacements.Type.ON_GROUND,
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     (type, level, spawnType, pos, random) -> {
                         if (spawnType == MobSpawnType.SPAWN_EGG || spawnType == MobSpawnType.COMMAND) return true;
                         BlockState below = level.getBlockState(pos.below());
-                        return (below.is(ru.aiforge.riftworld.registry.MorokBlocks.RIME_GRASS.get())
-                                || below.is(ru.aiforge.riftworld.registry.MorokBlocks.PALE_MOSS_BLOCK.get())
-                                || below.is(ru.aiforge.riftworld.registry.MorokBlocks.FROZEN_SOIL.get()))
+                        return (below.is(ru.aiforge.riftworld.registry.CastleBlocks.BURNT_SOIL.get())
+                                || below.is(ru.aiforge.riftworld.registry.CastleBlocks.ASH.get()))
                                 && level.getRawBrightness(pos, 0) <= 4;
                     },
                     SpawnPlacementRegisterEvent.Operation.REPLACE);
