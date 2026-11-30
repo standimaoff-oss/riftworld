@@ -103,7 +103,6 @@ COLOURS: dict[str, tuple[int, int, int]] = {
     "gloom_fish": (54, 42, 70),
     "gold_fish": (233, 194, 90),
     "jelly_fish": (198, 132, 208),
-    "morok": (96, 132, 108),
     "hollowwatcher": (127, 232, 240),
     "ray_fish": (128, 118, 108),
     "silver_fish": (176, 186, 196),

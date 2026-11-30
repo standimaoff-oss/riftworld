@@ -77,7 +77,9 @@ def main():
     # Вместо них проверяем новый хоррор-моб Пади — Смотрителя Пращи.
     # Смотритель — тонкая, высокая фигура: кубов намеренно меньше, чем у Лиоплевродона.
     check_model('hollowwatcher', {'root','shroud','neck','head','arm_l','arm_r','leg_l','leg_r'}, min_cubes=40)
-    for name in ('liopleurodon_tooth','sea_scale','morok_ember'):
+    # v0.57.0: «morok_ember» переименован в «hollowwatcher_ember» (Морок удалён,
+    # трофей остался за Смотрителем Пращи).
+    for name in ('liopleurodon_tooth','sea_scale','hollowwatcher_ember'):
         check_item(name)
     for name in ('liopleurodon','hollowwatcher'):
         item = json.loads((ASSET/'models/item'/f'{name}_spawn_egg.json').read_text())

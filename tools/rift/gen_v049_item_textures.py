@@ -214,7 +214,7 @@ JOBS = [
     ("riftcrystal_dust", "gunpowder.png", RIFT, None),
     ("shadowsteel_ingot", "netherite_ingot.png", SHADOW, None),
     # --- еда/материалы
-    ("morok_ember", "blaze_powder.png", [(0.0, "#2A0C04"), (0.45, "#8C2A08"), (0.8, "#E05A18"), (1.0, "#FFC46A")], None),
+    ("hollowwatcher_ember", "blaze_powder.png", [(0.0, "#2A0C04"), (0.45, "#8C2A08"), (0.8, "#E05A18"), (1.0, "#FFC46A")], None),
     ("sea_scale", "prismarine_shard.png", [(0.0, "#16303A"), (0.45, "#2E6070"), (0.8, "#6FB2BE"), (1.0, "#CFF2F6")], None),
     ("abyssal_ink_sac", "ink_sac.png", [(0.0, "#080A12"), (0.45, "#161A2A"), (0.8, "#2A3048"), (1.0, "#5A6490")], None),
     ("basalt_scute", "netherite_scrap.png", [(0.0, "#1A1A1E"), (0.45, "#3A3A42"), (0.8, "#5E5E68"), (1.0, "#8E8E9A")], None),

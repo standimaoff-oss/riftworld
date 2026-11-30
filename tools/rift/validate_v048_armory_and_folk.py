@@ -592,7 +592,11 @@ def main() -> None:
     cg_src = (JAVA / "world/ElisarChunkGenerator.java").read_text(encoding="utf-8")
     rc_assigns = re.findall(r"=\s*riftcrystalOre\s*;", cg_src)
     assert len(rc_assigns) == 4, f"Expected strictly 4 biome placements of riftcrystalOre, found {len(rc_assigns)}"
-    assert "if (morok && s.is(stone.getBlock())" in cg_src, "3rd riftcrystalOre placement must be gated strictly on morok"
+    # v0.57.0: «Мороковая Падь» удалена, её гнездо рифт-кристалла больше не
+    # привязано к биому — теперь гнёзда лежат в толще камня любых островов.
+    assert "morok" not in cg_src, "riftcrystalOre must not be gated on the removed Morok Hollow"
+    assert "if (s.is(stone.getBlock()) && y <= c.bottom + 9" in cg_src, \
+        "island riftcrystalOre placement must be gated on stone below the island floor"
     assert "ElisarSettlementKeeper.populateChunkRegion(region)" in cg_src
 
     # 8. v0.49.0 Maja island-devouring rules
