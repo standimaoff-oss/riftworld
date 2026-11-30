@@ -250,7 +250,6 @@ public class BoneRavenModel extends FaunaBaseModel<BoneRavenEntity> {
 	                      float ageInTicks, float netHeadYaw, float headPitch) {
 		resetToBindPose();
 		boolean diving = entity.getDiveTicks() > 0;
-		boolean deferring = entity.isDeferringToApex();
 
 		if (diving) {
 			// Teardrop raptor stoop: wings swept back, nose pitched sharply down
@@ -264,9 +263,11 @@ public class BoneRavenModel extends FaunaBaseModel<BoneRavenEntity> {
 			addBbDeg(this.tail, 10.0F, 0.0F, 0.0F);
 		} else {
 			// Slow ominous corvid wingbeats alternating with high circling glides
-			float speed = deferring ? 0.34F : 0.48F;
+			// v0.57.0: уклонение от хозяев Пади удалено вместе с Мороком —
+			// ворон всегда машет крыльями в обычном темпе.
+			float speed = 0.48F;
 			float phase = ageInTicks * speed + entity.getId();
-			float flap = Mth.sin(phase) * (deferring ? 24.0F : 38.0F);
+			float flap = Mth.sin(phase) * 38.0F;
 			addBbPos(this.body, 0.0F, Mth.cos(phase) * 1.1F, 0.0F);
 			addBbDeg(this.body, 10.0F, 0.0F, Mth.sin(ageInTicks * 0.06F) * 4.5F);
 			addBbDeg(this.neck, Mth.sin(phase) * 3.5F, Mth.clamp(netHeadYaw, -40.0F, 40.0F) * 0.35F, 0.0F);
