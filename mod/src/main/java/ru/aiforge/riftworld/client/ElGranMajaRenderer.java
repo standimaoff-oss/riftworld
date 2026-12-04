@@ -50,6 +50,18 @@ public final class ElGranMajaRenderer extends EntityRenderer<ElGranMajaEntity> {
     private static final float HEAD_LEAD = 0.34F;
     /** Уход хвоста вглубь при выпрыгивании, градусов (нос поднимает MajaMotion). */
     private static final float BREACH_ARCH = 4.0F;
+    /**
+     * v0.58.0: подъём хвоста при «хвосте из воды», градусов суммарно.
+     * Кончик поднимается на ~7 блоков — внутри проверенного контура
+     * (хвост_6 покрыт до +8.92 плюс запас 1.25), наружу ничего не выходит.
+     */
+    private static final float TAIL_ARCH = 5.5F;
+    /** Доля подъёма на сустав: гнётся только хвост, шея и корпус прямые (сумма = 1). */
+    private static final float[] TAIL_W = {
+            0.00F, 0.00F, 0.00F, 0.00F, 0.00F, 0.10F, 0.13F, 0.16F, 0.19F, 0.20F, 0.22F
+    };
+    /** v0.58.0: голова медленно осматривается — зверь живой (радиан). */
+    private static final float HEAD_SCAN = 0.05F;
     /** Крейсерская скорость зверя, блоков за тик — для нормировки «насколько быстро плывёт». */
     private static final float CRUISE = 0.42F;
 

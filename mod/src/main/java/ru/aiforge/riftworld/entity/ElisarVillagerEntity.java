@@ -64,12 +64,32 @@ import ru.aiforge.riftworld.world.ElisarWitness;
  */
 @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = ru.aiforge.riftworld.RiftWorld.MODID)
 public final class ElisarVillagerEntity extends PathfinderMob implements Npc, Merchant {
+    /**
+     * v0.58.0 — видимое состояние жителя: сидит за прилавком, спит дома,
+     * молится у храма. Синхронизируется на клиент (там это читает модель)
+     * и сохраняется в NBT (там это читают пробы через {@code data get}).
+     */
+    private static final EntityDataAccessor<Boolean> SITTING =
+            SynchedEntityData.defineId(ElisarVillagerEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> SLEEPING =
+            SynchedEntityData.defineId(ElisarVillagerEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> PRAYING =
+            SynchedEntityData.defineId(ElisarVillagerEntity.class, EntityDataSerializers.BOOLEAN);
+
     @Nullable
     private Player tradingPlayer;
     @Nullable
     private MerchantOffers offers;
     /** Профессия жителя — определяет внешний вид, товары и рабочее место. */
     private ElisarProfession profession;
+    /**
+     * v0.58.0 — прилавок торговца: клетка, на которой он стоит, и сторона,
+     * куда смотрят покупатели. Ставит {@code ElisarMarketKeeper} при
+     * развёртывании рынка. У обычных жителей — null (у них нет прилавка).
+     */
+    @Nullable
+    private BlockPos stallPos;
+    private Direction stallFacing = Direction.NORTH;
     /** Тик последнего предупреждения (чтобы не кричать каждый тик). */
     private int lastWarnTick = -100;
     /**
