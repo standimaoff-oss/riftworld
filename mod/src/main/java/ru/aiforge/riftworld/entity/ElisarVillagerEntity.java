@@ -791,6 +791,16 @@ public final class ElisarVillagerEntity extends PathfinderMob implements Npc, Me
         }
 
         @Override
+        public boolean canContinueToUse() {
+            // v0.58.0: без этого цель стартовала и тут же останавливалась
+            // каждый тик (canUse требует workplace == null) — мастер никогда
+            // не доходил до места и молот кузнеца молчал.
+            return this.villager.getTradingPlayer() == null
+                    && this.villager.level().isDay()
+                    && this.workplace != null;
+        }
+
+        @Override
         public void tick() {
             if (this.workplace == null) {
                 return;
@@ -835,6 +845,11 @@ public final class ElisarVillagerEntity extends PathfinderMob implements Npc, Me
 
     /**
      * v0.49.0: «Тревога» — при преступлении жители стекаются к месту.
+     *
+     * <p>v0.58.0: точка тревоги перепроверяется каждый тик. Раньше она
+     * запоминалась один раз и никогда не сбрасывалась: после первой же
+     * тревоги жители вечно шли к старой точке и блокировали весь распорядок
+     * дня (сон, рынок, храм). Теперь тревога кончилась — все расходятся.</p>
      */
     public static final class AlarmGoal extends Goal {
         private final ElisarVillagerEntity villager;
@@ -846,22 +861,34 @@ public final class ElisarVillagerEntity extends PathfinderMob implements Npc, Me
             this.setFlags(java.util.EnumSet.of(Goal.Flag.MOVE));
         }
 
-        @Override
-        public boolean canUse() {
-            if (this.villager.getTarget() != null) {
-                return false;
-            }
-            // Ищем стражей, которые подняли тревогу.
-            if (this.alarmPoint == null) {
-                var area = this.villager.getBoundingBox().inflate(40.0, 16.0, 40.0);
-                for (ElisarGuardEntity guard :
-                        this.villager.level().getEntitiesOfClass(ElisarGuardEntity.class, area)) {
-                    if (guard.alarm()) {
-                        this.alarmPoint = guard.blockPosition();
-                        break;
-                    }
+        /** Текущая точка тревоги: ближайший страж с поднятой тревогой. */
+        @Nullable
+        private net.minecraft.core.BlockPos findAlarm() {
+            var area = this.villager.getBoundingBox().inflate(40.0, 16.0, 40.0);
+            for (ElisarGuardEntity guard :
+                    this.villager.level().getEntitiesOfClass(ElisarGuardEntity.class, area)) {
+                if (guard.alarm()) {
+                    return guard.blockPosition();
                 }
             }
+            return null;
+        }
+
+        @Override
+        public boolean canUse() {
+            if (this.villager.getTradingPlayer() != null) {
+                return false;
+            }
+            this.alarmPoint = this.findAlarm();
+            return this.alarmPoint != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            if (this.villager.getTradingPlayer() != null) {
+                return false;
+            }
+            this.alarmPoint = this.findAlarm();
             return this.alarmPoint != null;
         }
 
