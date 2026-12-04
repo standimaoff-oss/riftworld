@@ -4,7 +4,26 @@ set -euo pipefail
 mkdir -p ci-out
 rq() { python3 tools/rcon.py --password "${RCON_PW:-riftci}" --log '' --timeout 240 "$@"; }
 report=ci-out/deep-ocean.txt
-rq execute in riftworld:elisar run forceload add 1645 1956 1785 2296 | tee "$report"
+selector='@e[type=riftworld:el_gran_maja,tag=deep_test,limit=1]'
+# v0.58.1: титан 322 блока длиной и 131 шириной, крейсерская 0.6 блока/тик.
+# Без присмотра он за секунды упирается головой в незагруженные чанки
+# (для коллизии это стена) и встаёт; data merge следом сбрасывает READY
+# через load() и замораживает рысканье — проверки глубины падают вслепую.
+# Поэтому зверь ПРИБИТ к центру телепортами: tp не дёргает load()/READY,
+# "~" держит ТЕКУЩУЮ высоту (exec as/at!), рысканье 0 держит широкую тушу
+# вдоль Z внутри форсированных чанков. Вертикаль и фазы идут своим ходом.
+# Кавычки вокруг "~" обязательны: голую тильду bash раскроет в $HOME.
+pin_maja() {
+  rq execute in riftworld:elisar as "$selector" at @s run tp @s 1715 "~" 2126 0 0 >/dev/null
+}
+hold_center() {
+  local end=$((SECONDS + $1))
+  while [ "$SECONDS" -lt "$end" ]; do
+    sleep 2
+    pin_maja || true
+  done
+}
+rq execute in riftworld:elisar run forceload add 1600 1900 1830 2350 | tee "$report"
 # Wait for actual full chunks, not just the forceload ticket.
 # Сервер только что поднялся, и иногда генератор не успевает за отведённое
 # время: колонка остаётся пустой, и проба падала вслепую. Поэтому ждём дольше
@@ -12,7 +31,7 @@ rq execute in riftworld:elisar run forceload add 1645 1956 1785 2296 | tee "$rep
 for _ in $(seq 1 180); do
   result=$(rq execute in riftworld:elisar if block 1715 -64 2126 minecraft:bedrock run time query gametime 2>&1 || true)
   [[ "$result" == *'The time is'* ]] && break
-  rq execute in riftworld:elisar run forceload add 1645 1956 1785 2296 >/dev/null 2>&1 || true
+  rq execute in riftworld:elisar run forceload add 1600 1900 1830 2350 >/dev/null 2>&1 || true
   sleep 2
 done
 [[ "$result" == *'The time is'* ]] || { echo '::error::Deep ocean chunk did not load'; exit 1; }
@@ -29,10 +48,24 @@ for point in '1715 2126' '1680 2090' '1750 2160'; do
   [[ "$result" == *'The time is'* ]] || { echo "::error::Missing seabed at $point y=-58"; exit 1; }
   echo "$point: 120 water blocks y=-57..62, seabed y=-58" | tee -a "$report"
 done
-rq execute in riftworld:elisar run summon riftworld:el_gran_maja 1715 30 2126 '{Tags:["deep_test"],majaMotionTick:600}' | tee -a "$report"
-sleep 22
-selector='@e[type=riftworld:el_gran_maja,tag=deep_test,limit=1]'
+rq execute in riftworld:elisar run summon riftworld:el_gran_maja 1715 30 2126 '{Tags:["deep_scout"],Rotation:[0f,0f],NoAI:1b,majaMotionTick:600}' | tee -a "$report"
+# READY=1 означает, что ВЕСЬ конверт титана в загруженных чанках и чистой
+# воде: это и есть ожидание генерации океана. NoAI-разведчик никуда не
+# уплывает — проверка READY в тике идёт раньше ветки NoAI.
+scout='@e[type=riftworld:el_gran_maja,tag=deep_scout,limit=1]'
+ready_result=''
+for _ in $(seq 1 150); do
+  ready_result=$(rq execute in riftworld:elisar run data get entity "$scout" majaReady 2>&1 || true)
+  [[ "$ready_result" == *'1b'* ]] && break
+  sleep 2
+done
+[[ "$ready_result" == *'1b'* ]] || { echo '::error::Maja never became collision-ready (deep ocean did not generate?)'; exit 1; }
+rq execute in riftworld:elisar run kill "$scout" | tee -a "$report"
+# Свежий зверь для фазовых проверок: точный тик 600 и точная позиция.
+rq execute in riftworld:elisar run summon riftworld:el_gran_maja 1715 30 2126 '{Tags:["deep_test"],Rotation:[0f,0f],majaMotionTick:600}' | tee -a "$report"
+sleep 3
 rq execute in riftworld:elisar run data get entity "$selector" | tee -a "$report" | grep -q 'majaReady: 1b' || { echo '::error::Submerged Maja is not collision-ready'; exit 1; }
+hold_center 19
 get_y() {
   rq execute in riftworld:elisar run data get entity "$selector" Pos | tee -a "$report" | python3 -c "
 import re,sys
@@ -59,9 +92,10 @@ PY
 # Опускаемся: прыгаем в фазу глубокой воды (тик 1900, цель ~24) и ждём —
 # зверь должен уйти вниз. Фаза задана слиянием, а не ожиданием, поэтому
 # проверка не зависит от скорости тиков сервера.
+pin_maja || true
 rq execute in riftworld:elisar run data merge entity "$selector" '{majaMotionTick:1900}' | tee -a "$report"
-sleep 20
-Y2=$(get_y)
+hold_center 20
+Y2=$(get_y) || { echo '::error::Cannot read Maja position (dive check)'; exit 1; }
 echo "cruise depth after dive: y=$Y2" | tee -a "$report"
 rq execute in riftworld:elisar if entity '@e[type=riftworld:el_gran_maja,tag=deep_test,y=20,dy=12,x=1600,dx=230,z=1900,dz=400]' run time query gametime | grep -q 'The time is' || { echo '::error::Maja did not settle at the deep cruising depth'; exit 1; }
 python3 - "$Y1" "$Y2" <<'PY' || { echo '::error::Maja did not swim lower (depth wander is dead)'; exit 1; }
@@ -72,8 +106,9 @@ if y2 > y1 - 1.0: raise SystemExit('no dive')
 PY
 # v0.58.0: «хвост из воды» — прыгаем в окно хвоста (тик 1500, пик 1600):
 # голова идёт к поверхности, фаза хвоста высокая.
+pin_maja || true
 rq execute in riftworld:elisar run data merge entity "$selector" '{majaMotionTick:1500}' | tee -a "$report"
-sleep 8
+hold_center 8
 TAIL=$(rq execute in riftworld:elisar positioned 1715 40 2126 run riftstruct v58_maja_state 2>&1 | tr '\r\n' '  ' || true)
 echo "tail phase: $TAIL" | tee -a "$report"
 python3 - "$TAIL" <<'PY' || { echo '::error::Maja tail-breach phase did not engage'; exit 1; }
