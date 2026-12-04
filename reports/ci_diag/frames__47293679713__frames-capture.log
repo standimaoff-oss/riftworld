@@ -109,9 +109,8 @@ captured frame-liopleurodon-head
 No entity was found
 
 ::warning title=In-game frames::rcon attempt 2 failed (rc=4), retrying
-No entity was found
-
-::warning title=In-game frames::rcon attempt 3 failed (rc=4), retrying
+<unreachable: connection closed>
+::warning title=In-game frames::rcon attempt 3 failed (rc=2), retrying
 No entity was found
 
 ::warning title=In-game frames::rcon attempt 4 failed (rc=4), retrying
@@ -178,32 +177,32 @@ captured frame-v053-items-dropped-tools
 ::warning title=In-game frames::кадр frame-v049-elisar-folk слишком тёмный, переснимаем (3/3)
 captured frame-v049-elisar-folk
 captured 27 in-game frames
-total 16612
--rw-r--r-- 1 runner runner  309923 Dec  4 07:49 frame-bone-raven-head.png
--rw-r--r-- 1 runner runner  335040 Dec  4 07:48 frame-bone-raven-side.png
--rw-r--r-- 1 runner runner  321269 Dec  4 07:47 frame-bone-raven-three-quarter.png
--rw-r--r-- 1 runner runner  897472 Dec  4 08:10 frame-hollowwatcher-daylight.png
--rw-r--r-- 1 runner runner  647913 Dec  4 08:06 frame-hollowwatcher-face.png
--rw-r--r-- 1 runner runner  953021 Dec  4 08:11 frame-hollowwatcher-night.png
--rw-r--r-- 1 runner runner  706469 Dec  4 08:08 frame-hollowwatcher-tall.png
--rw-r--r-- 1 runner runner  844455 Dec  4 08:04 frame-hollowwatcher-three-quarter.png
--rw-r--r-- 1 runner runner  557242 Dec  4 08:01 frame-liopleurodon-head.png
--rw-r--r-- 1 runner runner  590744 Dec  4 08:00 frame-liopleurodon-side.png
--rw-r--r-- 1 runner runner  686603 Dec  4 08:00 frame-liopleurodon-swim.png
--rw-r--r-- 1 runner runner  146175 Dec  4 08:14 frame-maja-body.png
--rw-r--r-- 1 runner runner  156804 Dec  4 08:16 frame-maja-head.png
--rw-r--r-- 1 runner runner  866609 Dec  4 07:53 frame-paper-dragon-far-a.png
--rw-r--r-- 1 runner runner  860031 Dec  4 07:58 frame-paper-dragon-far-b.png
--rw-r--r-- 1 runner runner  926477 Dec  4 07:55 frame-paper-dragon-far-close.png
--rw-r--r-- 1 runner runner 1023536 Dec  4 07:46 frame-paper-dragon-head.png
--rw-r--r-- 1 runner runner 1310828 Dec  4 07:44 frame-paper-dragon-side.png
--rw-r--r-- 1 runner runner 1255055 Dec  4 07:43 frame-paper-dragon-three-quarter.png
--rw-r--r-- 1 runner runner  303440 Dec  4 08:19 frame-v049-elisar-folk.png
--rw-r--r-- 1 runner runner  591419 Dec  4 08:17 frame-v049-riftcrystal-night-glow.png
--rw-r--r-- 1 runner runner  384263 Dec  4 08:17 frame-v051-gear-closeup.png
--rw-r--r-- 1 runner runner  447113 Dec  4 07:38 frame-v052-armor-riftcrystal-front.png
--rw-r--r-- 1 runner runner  544486 Dec  4 07:41 frame-v052-armor-riftcrystal-side.png
--rw-r--r-- 1 runner runner  466543 Dec  4 07:39 frame-v052-armor-riftcrystal-three-quarter.png
--rw-r--r-- 1 runner runner  485131 Dec  4 08:19 frame-v053-items-dropped-tools.png
--rw-r--r-- 1 runner runner  334983 Dec  4 08:18 frame-v053-tools-closeup.png
+total 20508
+-rw-r--r-- 1 runner runner  312118 Dec  4 08:37 frame-bone-raven-head.png
+-rw-r--r-- 1 runner runner  334077 Dec  4 08:36 frame-bone-raven-side.png
+-rw-r--r-- 1 runner runner  319254 Dec  4 08:34 frame-bone-raven-three-quarter.png
+-rw-r--r-- 1 runner runner  896525 Dec  4 08:57 frame-hollowwatcher-daylight.png
+-rw-r--r-- 1 runner runner  647896 Dec  4 08:53 frame-hollowwatcher-face.png
+-rw-r--r-- 1 runner runner 1346033 Dec  4 08:59 frame-hollowwatcher-night.png
+-rw-r--r-- 1 runner runner  709715 Dec  4 08:55 frame-hollowwatcher-tall.png
+-rw-r--r-- 1 runner runner  844265 Dec  4 08:52 frame-hollowwatcher-three-quarter.png
+-rw-r--r-- 1 runner runner  557831 Dec  4 08:48 frame-liopleurodon-head.png
+-rw-r--r-- 1 runner runner  542294 Dec  4 08:48 frame-liopleurodon-side.png
+-rw-r--r-- 1 runner runner  664259 Dec  4 08:47 frame-liopleurodon-swim.png
+-rw-r--r-- 1 runner runner  717573 Dec  4 09:01 frame-maja-body.png
+-rw-r--r-- 1 runner runner  786732 Dec  4 09:03 frame-maja-head.png
+-rw-r--r-- 1 runner runner  828356 Dec  4 08:41 frame-paper-dragon-far-a.png
+-rw-r--r-- 1 runner runner  848162 Dec  4 08:46 frame-paper-dragon-far-b.png
+-rw-r--r-- 1 runner runner  950442 Dec  4 08:42 frame-paper-dragon-far-close.png
+-rw-r--r-- 1 runner runner 1061093 Dec  4 08:33 frame-paper-dragon-head.png
+-rw-r--r-- 1 runner runner 1319877 Dec  4 08:32 frame-paper-dragon-side.png
+-rw-r--r-- 1 runner runner 1258386 Dec  4 08:30 frame-paper-dragon-three-quarter.png
+-rw-r--r-- 1 runner runner  869043 Dec  4 09:07 frame-v049-elisar-folk.png
+-rw-r--r-- 1 runner runner  593270 Dec  4 09:05 frame-v049-riftcrystal-night-glow.png
+-rw-r--r-- 1 runner runner  958854 Dec  4 09:04 frame-v051-gear-closeup.png
+-rw-r--r-- 1 runner runner  465734 Dec  4 08:25 frame-v052-armor-riftcrystal-front.png
+-rw-r--r-- 1 runner runner  546690 Dec  4 08:28 frame-v052-armor-riftcrystal-side.png
+-rw-r--r-- 1 runner runner  484694 Dec  4 08:27 frame-v052-armor-riftcrystal-three-quarter.png
+-rw-r--r-- 1 runner runner 1075174 Dec  4 09:06 frame-v053-items-dropped-tools.png
+-rw-r--r-- 1 runner runner  989764 Dec  4 09:05 frame-v053-tools-closeup.png
 OK: real client frames saved to ci-out/frames
