@@ -4846,14 +4846,14 @@ public final class SeaProbeCommand {
             }
             majas.sort(java.util.Comparator.comparingDouble(g -> g.distanceToSqr(src.getPosition())));
             var m = majas.get(0);
-            int sea = CityPlan.get().ocean;
+            int majaSea = CityPlan.get().ocean;
             String majaLine = "riftstruct kind=v58_maja_state"
                     + " pos=" + (int) m.getX() + "," + (int) m.getY() + "," + (int) m.getZ()
-                    + " sea=" + sea
+                    + " sea=" + majaSea
                     + " motionTick=" + m.motionTick()
                     + " breach=" + String.format(java.util.Locale.ROOT, "%.2f", m.breachNow())
                     + " tail=" + String.format(java.util.Locale.ROOT, "%.2f", m.tailBreachNow())
-                    + " targetY=" + String.format(java.util.Locale.ROOT, "%.1f", m.targetYNow(sea))
+                    + " targetY=" + String.format(java.util.Locale.ROOT, "%.1f", m.targetYNow(majaSea))
                     + " jaw=" + String.format(java.util.Locale.ROOT, "%.2f", m.jawNow())
                     + " ready=" + (m.isReadyToRender() ? 1 : 0);
             src.sendSuccess(() -> Component.literal(majaLine), false);
