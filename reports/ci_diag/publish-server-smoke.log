@@ -1,52 +1,52 @@
-run 46486325788 / job server-smoke / ветвь arena/037a840e-riftworld
+run 47298253066 / job server-smoke / ветвь arena/037a840e-riftworld
 == содержимое ci-out ==
-total 11584
-drwxr-xr-x  2 runner runner    4096 Nov 30 18:53 .
-drwxr-xr-x 14 runner runner    4096 Nov 30 18:41 ..
--rw-r--r--  1 runner runner   14976 Nov 30 18:53 client-commands.log
--rw-r--r--  1 runner runner    1572 Nov 30 18:42 deep-ocean.txt
--rw-r--r--  1 runner runner     134 Nov 30 18:41 done.txt
--rw-r--r--  1 runner runner    3637 Nov 30 18:54 elisar-law-probe.txt
--rw-r--r--  1 runner runner       0 Nov 30 18:41 errors.txt
--rw-r--r--  1 runner runner  142741 Nov 30 18:45 fauna-liopleurodon-motion.png
--rw-r--r--  1 runner runner   74745 Nov 30 18:46 fauna-liopleurodon-side.png
--rw-r--r--  1 runner runner  136399 Nov 30 18:45 fauna-liopleurodon.png
--rw-r--r--  1 runner runner   19845 Nov 30 18:46 fauna-paper-dragon-motion.png
--rw-r--r--  1 runner runner   22086 Nov 30 18:46 fauna-paper-dragon-side.png
--rw-r--r--  1 runner runner   19845 Nov 30 18:46 fauna-paper-dragon.png
--rw-r--r--  1 runner runner    2751 Nov 30 18:41 fauna-server-probes.txt
--rw-r--r--  1 runner runner   85953 Nov 30 18:46 fauna-trophy-held.png
--rw-r--r--  1 runner runner  109639 Nov 30 18:46 fauna-trophy-inventory.png
--rw-r--r--  1 runner runner  539080 Nov 30 18:52 gear-armour-row.png
--rw-r--r--  1 runner runner  532944 Nov 30 18:53 gear-closeup.png
--rw-r--r--  1 runner runner 1259654 Nov 30 18:49 gear-dropped-tools.png
--rw-r--r--  1 runner runner  486082 Nov 30 18:53 gear-elisar-folk.png
--rw-r--r--  1 runner runner  541476 Nov 30 18:53 gear-riftcrystal-night.png
--rw-r--r--  1 runner runner  478706 Nov 30 18:50 gear-stands-armour.png
--rw-r--r--  1 runner runner  475623 Nov 30 18:52 gear-stands-naked.png
--rw-r--r--  1 runner runner  475900 Nov 30 18:51 gear-stands-nohands.png
--rw-r--r--  1 runner runner  456476 Nov 30 18:50 gear-stands-tools.png
--rw-r--r--  1 runner runner 1194779 Nov 30 18:41 installer.log
--rw-r--r--  1 runner runner   11199 Nov 30 18:41 latest.log
--rw-r--r--  1 runner runner  664360 Nov 30 18:45 maja-breach-rise.png
--rw-r--r--  1 runner runner  445049 Nov 30 18:45 maja-breach-start.png
--rw-r--r--  1 runner runner  312596 Nov 30 18:45 maja-client-front.png
--rw-r--r--  1 runner runner     458 Nov 30 18:53 maja-client-steps.txt
--rw-r--r--  1 runner runner  278173 Nov 30 18:45 maja-client-swim-motion.png
--rw-r--r--  1 runner runner  627492 Nov 30 18:54 maja-client.log
--rw-r--r--  1 runner runner  405788 Nov 30 18:48 maja-deep-ocean-swim.png
--rw-r--r--  1 runner runner  612975 Nov 30 18:47 maja-deep-ocean.png
--rw-r--r--  1 runner runner     255 Nov 30 18:47 maja-natural-diagnostic.txt
--rw-r--r--  1 runner runner      85 Nov 30 18:43 maja-openbox.log
--rw-r--r--  1 runner runner    1617 Nov 30 18:41 maja-probes.txt
--rw-r--r--  1 runner runner       0 Nov 30 18:43 maja-xvfb.log
--rw-r--r--  1 runner runner     222 Nov 30 18:41 mods.txt
--rw-r--r--  1 runner runner  816196 Nov 30 18:48 ocean-wreck-bow.png
--rw-r--r--  1 runner runner  501399 Nov 30 18:48 ocean-wreck-overview.png
--rw-r--r--  1 runner runner     210 Nov 30 18:41 ocean-wreck.txt
--rw-r--r--  1 runner runner      62 Nov 30 18:46 predator-test.txt
--rw-r--r--  1 runner runner    1343 Nov 30 18:41 report_server.md
--rw-r--r--  1 runner runner     491 Nov 30 18:41 tps.txt
+total 11412
+drwxr-xr-x  2 runner runner    4096 Dec  4 08:48 .
+drwxr-xr-x 14 runner runner    4096 Dec  4 08:34 ..
+-rw-r--r--  1 runner runner   16245 Dec  4 08:48 client-commands.log
+-rw-r--r--  1 runner runner    2236 Dec  4 08:36 deep-ocean.txt
+-rw-r--r--  1 runner runner     134 Dec  4 08:35 done.txt
+-rw-r--r--  1 runner runner   10663 Dec  4 08:53 elisar-law-probe.txt
+-rw-r--r--  1 runner runner       0 Dec  4 08:35 errors.txt
+-rw-r--r--  1 runner runner  141092 Dec  4 08:40 fauna-liopleurodon-motion.png
+-rw-r--r--  1 runner runner   75924 Dec  4 08:41 fauna-liopleurodon-side.png
+-rw-r--r--  1 runner runner  135775 Dec  4 08:40 fauna-liopleurodon.png
+-rw-r--r--  1 runner runner   19845 Dec  4 08:41 fauna-paper-dragon-motion.png
+-rw-r--r--  1 runner runner   22086 Dec  4 08:41 fauna-paper-dragon-side.png
+-rw-r--r--  1 runner runner   19845 Dec  4 08:41 fauna-paper-dragon.png
+-rw-r--r--  1 runner runner    2752 Dec  4 08:35 fauna-server-probes.txt
+-rw-r--r--  1 runner runner   86352 Dec  4 08:41 fauna-trophy-held.png
+-rw-r--r--  1 runner runner  109734 Dec  4 08:41 fauna-trophy-inventory.png
+-rw-r--r--  1 runner runner  535788 Dec  4 08:47 gear-armour-row.png
+-rw-r--r--  1 runner runner  541439 Dec  4 08:48 gear-closeup.png
+-rw-r--r--  1 runner runner 1269023 Dec  4 08:44 gear-dropped-tools.png
+-rw-r--r--  1 runner runner  482066 Dec  4 08:48 gear-elisar-folk.png
+-rw-r--r--  1 runner runner  537134 Dec  4 08:48 gear-riftcrystal-night.png
+-rw-r--r--  1 runner runner  476404 Dec  4 08:45 gear-stands-armour.png
+-rw-r--r--  1 runner runner  474410 Dec  4 08:47 gear-stands-naked.png
+-rw-r--r--  1 runner runner  474867 Dec  4 08:46 gear-stands-nohands.png
+-rw-r--r--  1 runner runner  455082 Dec  4 08:45 gear-stands-tools.png
+-rw-r--r--  1 runner runner 1194931 Dec  4 08:34 installer.log
+-rw-r--r--  1 runner runner   11340 Dec  4 08:35 latest.log
+-rw-r--r--  1 runner runner  530275 Dec  4 08:40 maja-breach-rise.png
+-rw-r--r--  1 runner runner  321527 Dec  4 08:40 maja-breach-start.png
+-rw-r--r--  1 runner runner  303172 Dec  4 08:40 maja-client-front.png
+-rw-r--r--  1 runner runner     458 Dec  4 08:48 maja-client-steps.txt
+-rw-r--r--  1 runner runner  267807 Dec  4 08:40 maja-client-swim-motion.png
+-rw-r--r--  1 runner runner  627661 Dec  4 08:43 maja-client.log
+-rw-r--r--  1 runner runner  321555 Dec  4 08:43 maja-deep-ocean-swim.png
+-rw-r--r--  1 runner runner  731016 Dec  4 08:42 maja-deep-ocean.png
+-rw-r--r--  1 runner runner     255 Dec  4 08:42 maja-natural-diagnostic.txt
+-rw-r--r--  1 runner runner      83 Dec  4 08:37 maja-openbox.log
+-rw-r--r--  1 runner runner    1618 Dec  4 08:35 maja-probes.txt
+-rw-r--r--  1 runner runner       0 Dec  4 08:37 maja-xvfb.log
+-rw-r--r--  1 runner runner     222 Dec  4 08:35 mods.txt
+-rw-r--r--  1 runner runner  872091 Dec  4 08:43 ocean-wreck-bow.png
+-rw-r--r--  1 runner runner  505192 Dec  4 08:43 ocean-wreck-overview.png
+-rw-r--r--  1 runner runner     210 Dec  4 08:35 ocean-wreck.txt
+-rw-r--r--  1 runner runner      62 Dec  4 08:41 predator-test.txt
+-rw-r--r--  1 runner runner    1343 Dec  4 08:35 report_server.md
+-rw-r--r--  1 runner runner     491 Dec  4 08:35 tps.txt
 попытка 1: To https://github.com/standimaoff-oss/riftworld
  ! [rejected]        HEAD -> arena/037a840e-riftworld (fetch first)
 error: failed to push some refs to 'https://github.com/standimaoff-oss/riftworld'
@@ -57,4 +57,4 @@ hint: 'git pull' before pushing again.
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 From https://github.com/standimaoff-oss/riftworld
  * branch            arena/037a840e-riftworld -> FETCH_HEAD
-   7cdfc70..b37bcf0  arena/037a840e-riftworld -> origin/arena/037a840e-riftworld
+   2f553fe..0b58982  arena/037a840e-riftworld -> origin/arena/037a840e-riftworld
