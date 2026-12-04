@@ -86,16 +86,46 @@ public final class ElisarFolkModels {
         @Override
         public void setupAnim(ElisarVillagerEntity entity, float limbSwing, float limbSwingAmount,
                               float ageInTicks, float netHeadYaw, float headPitch) {
+            // v0.58.0 — позы распорядка дня. Все значения АБСОЛЮТНЫЕ: ModelPart
+            // помнит прошлый кадр, поэтому стоя заново обнуляем то, что
+            // меняли сидя или лёжа. Иначе вставший торговец останется кривым.
+            if (entity.sleeping()) {
+                // Лежим на спине лицом вверх: тело горизонтально, голова прямо.
+                this.root.xRot = -1.55F;
+                this.root.y = 19.0F;
+                this.head.xRot = 0.0F;
+                this.head.yRot = 0.0F;
+                this.head.zRot = 0.0F;
+                this.arms.xRot = -0.75F;
+                this.rightLeg.xRot = 0.0F;
+                this.leftLeg.xRot = 0.0F;
+                return;
+            }
+            this.root.xRot = 0.0F;
+            if (entity.sitting()) {
+                // Сидим за прилавком: ноги вперёд, тело опущено к земле.
+                this.root.y = 10.0F;
+                this.rightLeg.xRot = -1.40F;
+                this.leftLeg.xRot = -1.40F;
+            } else {
+                this.root.y = 0.0F;
+                this.rightLeg.xRot = Mth.cos(limbSwing * 0.6662F) * 1.2F * limbSwingAmount * 0.5F;
+                this.leftLeg.xRot = Mth.cos(limbSwing * 0.6662F + Mth.PI) * 1.2F * limbSwingAmount * 0.5F;
+            }
             this.head.yRot = netHeadYaw * Mth.DEG_TO_RAD;
             this.head.xRot = headPitch * Mth.DEG_TO_RAD;
+            if (entity.praying()) {
+                // Молитва: голова склонена, лёгкое покачивание. Руки у жителя
+                // и так скрещены — поза молящегося получается сама.
+                this.head.xRot = 0.45F + 0.06F * Mth.sin(ageInTicks * 0.08F);
+                this.head.yRot = 0.0F;
+            }
             if (entity.getUnhappyCounter() > 0) {
                 this.head.zRot = 0.22F * Mth.sin(0.45F * ageInTicks);
             } else {
                 this.head.zRot = 0.0F;
             }
             this.arms.xRot = -0.75F + 0.03F * Mth.sin(ageInTicks * 0.06F);
-            this.rightLeg.xRot = Mth.cos(limbSwing * 0.6662F) * 1.2F * limbSwingAmount * 0.5F;
-            this.leftLeg.xRot = Mth.cos(limbSwing * 0.6662F + Mth.PI) * 1.2F * limbSwingAmount * 0.5F;
         }
     }
 

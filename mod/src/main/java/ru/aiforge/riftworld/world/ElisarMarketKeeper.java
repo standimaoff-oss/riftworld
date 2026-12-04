@@ -125,6 +125,9 @@ public final class ElisarMarketKeeper {
         villager.moveTo(vx + 0.5D, y, vz + 0.5D, facing.toYRot(), 0.0F);
         villager.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null, null);
         villager.setProfession(profession);
+        // v0.58.0: торговец помнит свою стойку — днём он возвращается
+        // за прилавок и продаёт, ночью уходит спать, утром — к храму.
+        villager.setStall(new BlockPos(vx, y, vz), facing);
         villager.restrictTo(pos, 24);
         if (level.addFreshEntity(villager)) {
             villager.setPersistenceRequired();

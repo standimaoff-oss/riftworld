@@ -40,9 +40,11 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import ru.aiforge.riftworld.registry.ElisarBlocks;
 import ru.aiforge.riftworld.registry.ModItems;
+import ru.aiforge.riftworld.world.CityPlan;
 import ru.aiforge.riftworld.world.ElisarEconomy;
 import ru.aiforge.riftworld.world.ElisarLaw;
 import ru.aiforge.riftworld.world.ElisarProfession;
@@ -105,6 +107,89 @@ public final class ElisarVillagerEntity extends PathfinderMob implements Npc, Me
         this.profession = profession;
         this.offers = null;
         this.applyProfession();
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(SITTING, Boolean.FALSE);
+        this.entityData.define(SLEEPING, Boolean.FALSE);
+        this.entityData.define(PRAYING, Boolean.FALSE);
+    }
+
+    /** Сидит ли житель за прилавком (день, торговля). */
+    public boolean sitting() {
+        return this.entityData.get(SITTING);
+    }
+
+    public void setSitting(boolean value) {
+        this.entityData.set(SITTING, value);
+    }
+
+    /** Спит ли житель дома (ночь). */
+    public boolean sleeping() {
+        return this.entityData.get(SLEEPING);
+    }
+
+    public void setSleeping(boolean value) {
+        this.entityData.set(SLEEPING, value);
+    }
+
+    /** Молится ли житель у храма (утро). */
+    public boolean praying() {
+        return this.entityData.get(PRAYING);
+    }
+
+    public void setPraying(boolean value) {
+        this.entityData.set(PRAYING, value);
+    }
+
+    /** Привязать торговца к прилавку (клетка стойки + сторона покупателей). */
+    public void setStall(BlockPos pos, Direction facing) {
+        this.stallPos = pos.immutable();
+        this.stallFacing = facing;
+    }
+
+    /** Клетка прилавка или null, если житель — не торговец с местом. */
+    @Nullable
+    public BlockPos stallPos() {
+        return this.stallPos;
+    }
+
+    /** Сторона прилавка, куда смотрят покупатели. */
+    public Direction stallFacing() {
+        return this.stallFacing;
+    }
+
+    // ------------------------------------------------------------------
+    // v0.58.0 — распорядок дня города.
+    //
+    // Время суток 0..23999: 0 — рассвет, 6000 — полдень, 12000 — закат,
+    // 18000 — полночь. Окна не пересекаются, между ними — свободные часы
+    // (прогулки и работа), чтобы жители успевали дойти до места.
+    // ------------------------------------------------------------------
+
+    /** Время суток 0..23999. */
+    public static long dayTime(Level level) {
+        return level.getDayTime() % 24000L;
+    }
+
+    /** Утро [0, 2000): жители идут к храмам и молятся. */
+    public static boolean isTempleTime(Level level) {
+        long t = dayTime(level);
+        return t >= 0 && t < 2000;
+    }
+
+    /** День [2000, 11000): торговцы сидят за прилавками и продают. */
+    public static boolean isMarketTime(Level level) {
+        long t = dayTime(level);
+        return t >= 2000 && t < 11000;
+    }
+
+    /** Ночь [13000, 23000): все уходят по домам и спят. */
+    public static boolean isSleepTime(Level level) {
+        long t = dayTime(level);
+        return t >= 13000 && t < 23000;
     }
 
     public static AttributeSupplier.Builder attributes() {
@@ -524,6 +609,14 @@ public final class ElisarVillagerEntity extends PathfinderMob implements Npc, Me
             tag.put("Offers", this.offers.createTag());
         }
         tag.putString("Profession", this.profession.name());
+        // v0.58.0: видимое состояние и прилавок — их читают пробы через data get.
+        tag.putBoolean("Sitting", this.sitting());
+        tag.putBoolean("Sleeping", this.sleeping());
+        tag.putBoolean("Praying", this.praying());
+        if (this.stallPos != null) {
+            tag.putIntArray("Stall", new int[]{this.stallPos.getX(), this.stallPos.getY(), this.stallPos.getZ()});
+            tag.putString("StallFacing", this.stallFacing.getName());
+        }
         // v0.54.0: плавающие цены и счётчики сделок переживают перезапуск мира.
         tag.putFloat("BuyFactor", this.buyFactor);
         tag.putFloat("SellFactor", this.sellFactor);
@@ -755,6 +848,356 @@ public final class ElisarVillagerEntity extends PathfinderMob implements Npc, Me
         public void stop() {
             this.villager.getNavigation().stop();
             this.alarmPoint = null;
+        }
+    }
+
+    /**
+     * v0.58.0: «Ночь» — житель уходит домой и спит до утра.
+     *
+     * <p>Дом — ближайший дом из плана города (не дальше 48 клеток от якоря);
+     * если домов рядом нет (дикая деревня), спит у своего якоря. Дошёл или
+     * застрял (дверь, забор, край острова) — ложится и спит: флаг
+     * {@code sleeping} видит и модель (лежит), и пробы через NBT.</p>
+     */
+    public static final class SleepGoal extends Goal {
+        private final ElisarVillagerEntity villager;
+        @Nullable
+        private BlockPos home;
+        private long homeNight = -1;
+        private double lastX;
+        private double lastZ;
+        private int stillTicks;
+
+        public SleepGoal(ElisarVillagerEntity villager) {
+            this.villager = villager;
+            this.setFlags(java.util.EnumSet.of(Goal.Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (this.villager.level().isClientSide) {
+                return false;
+            }
+            if (this.villager.getTradingPlayer() != null) {
+                return false;
+            }
+            if (!ElisarVillagerEntity.isSleepTime(this.villager.level())) {
+                return false;
+            }
+            long night = this.villager.level().getDayTime() / 24000L;
+            if (this.homeNight != night) {
+                this.findHome();
+            }
+            return this.home != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !this.villager.level().isClientSide
+                    && this.villager.getTradingPlayer() == null
+                    && ElisarVillagerEntity.isSleepTime(this.villager.level())
+                    && this.home != null;
+        }
+
+        private void findHome() {
+            ServerLevel level = (ServerLevel) this.villager.level();
+            BlockPos center = this.villager.hasRestriction()
+                    ? this.villager.getRestrictCenter() : this.villager.blockPosition();
+            double best = 48.0 * 48.0;
+            BlockPos bestPos = null;
+            for (CityPlan.Plot plot : CityPlan.get().plots) {
+                if (!plot.template().startsWith("house")) {
+                    continue;
+                }
+                double dx = (plot.x0() + plot.w() / 2.0) - center.getX();
+                double dz = (plot.z0() + plot.d() / 2.0) - center.getZ();
+                double d2 = dx * dx + dz * dz;
+                if (d2 < best) {
+                    best = d2;
+                    int hx = plot.x0() + plot.w() / 2;
+                    int hz = plot.z0() + plot.d() / 2;
+                    int hy = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, hx, hz);
+                    bestPos = new BlockPos(hx, hy, hz);
+                }
+            }
+            if (bestPos == null) {
+                // Домов из плана рядом нет — спим у якоря, где стоим.
+                int hy = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                        center.getX(), center.getZ());
+                bestPos = new BlockPos(center.getX(), hy, center.getZ());
+            }
+            this.home = bestPos;
+            this.homeNight = level.getDayTime() / 24000L;
+        }
+
+        @Override
+        public void start() {
+            this.lastX = this.villager.getX();
+            this.lastZ = this.villager.getZ();
+            this.stillTicks = 0;
+        }
+
+        @Override
+        public void tick() {
+            if (this.home == null) {
+                return;
+            }
+            if (this.villager.sleeping()) {
+                this.villager.getNavigation().stop();
+                return;
+            }
+            double dSq = this.villager.distanceToSqr(
+                    this.home.getX() + 0.5, this.home.getY(), this.home.getZ() + 0.5);
+            if (dSq > 12.0) {
+                this.villager.getNavigation().moveTo(
+                        this.home.getX() + 0.5, this.home.getY(), this.home.getZ() + 0.5, 1.0);
+                // Застрял (дверь не открылась, край острова) — спим где стоим,
+                // а не топчемся до утра.
+                double movedSq = (this.villager.getX() - this.lastX) * (this.villager.getX() - this.lastX)
+                        + (this.villager.getZ() - this.lastZ) * (this.villager.getZ() - this.lastZ);
+                if (movedSq < 0.0025) {
+                    this.stillTicks++;
+                } else {
+                    this.stillTicks = 0;
+                    this.lastX = this.villager.getX();
+                    this.lastZ = this.villager.getZ();
+                }
+                if (this.stillTicks < 100) {
+                    return;
+                }
+            }
+            // Дома (или не дойти) — ложимся спать.
+            this.villager.getNavigation().stop();
+            this.villager.setSleeping(true);
+        }
+
+        @Override
+        public void stop() {
+            this.villager.getNavigation().stop();
+            this.villager.setSleeping(false);
+        }
+    }
+
+    /**
+     * v0.58.0: «Торговый день» — торговец сидит за своим прилавком и продаёт.
+     *
+     * <p>Днём (окно рынка) торговец возвращается на стойку, садится лицом к
+     * покупателям, следит взглядом за ближайшим игроком и время от времени
+     * звонко зазывает: звук торговли и сердечки над прилавком. Подошёл
+     * покупатель — торговец встаёт его обслужить (цель торговли важнее и
+     * снимает флаг сидения), отошёл — снова садится.</p>
+     */
+    public static final class StallGoal extends Goal {
+        private final ElisarVillagerEntity villager;
+
+        public StallGoal(ElisarVillagerEntity villager) {
+            this.villager = villager;
+            this.setFlags(java.util.EnumSet.of(Goal.Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (this.villager.level().isClientSide) {
+                return false;
+            }
+            if (this.villager.getTradingPlayer() != null) {
+                return false;
+            }
+            return this.villager.stallPos() != null
+                    && ElisarVillagerEntity.isMarketTime(this.villager.level());
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            if (this.villager.level().isClientSide) {
+                return false;
+            }
+            if (this.villager.getTradingPlayer() != null) {
+                return false;
+            }
+            return this.villager.stallPos() != null
+                    && ElisarVillagerEntity.isMarketTime(this.villager.level());
+        }
+
+        @Override
+        public void tick() {
+            BlockPos stand = this.villager.stallPos();
+            if (stand == null) {
+                return;
+            }
+            double dSq = this.villager.distanceToSqr(
+                    stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5);
+            if (dSq > 6.25) {
+                // Идём к прилавку пешком, а не «сидя».
+                this.villager.setSitting(false);
+                this.villager.getNavigation().moveTo(
+                        stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, 1.0);
+                return;
+            }
+            this.villager.getNavigation().stop();
+            this.villager.setSitting(true);
+            // Лицом к покупателям: через прилавок наружу. Если рядом игрок —
+            // следим взглядом за ним, как настоящий зазывала.
+            Player customer = this.villager.level().getNearestPlayer(
+                    this.villager.getX(), this.villager.getY(), this.villager.getZ(), 6.0D, null);
+            if (customer != null) {
+                this.villager.getLookControl().setLookAt(
+                        customer.getX(), customer.getY() + 1.5D, customer.getZ());
+            } else {
+                Direction facing = this.villager.stallFacing();
+                this.villager.getLookControl().setLookAt(
+                        stand.getX() + 0.5 + facing.getStepX() * 2.5,
+                        stand.getY() + 1.5,
+                        stand.getZ() + 0.5 + facing.getStepZ() * 2.5);
+            }
+            // Зазываем не чаще раза в 9 секунд — иначе рынок оглушает.
+            if (this.villager.tickCount % 180 == 0 && this.villager.level() instanceof ServerLevel level) {
+                Direction facing = this.villager.stallFacing();
+                double sx = stand.getX() + 0.5 + facing.getStepX();
+                double sy = stand.getY() + 2.0;
+                double sz = stand.getZ() + 0.5 + facing.getStepZ();
+                level.sendParticles(ParticleTypes.HAPPY_VILLAGER, sx, sy, sz, 3, 0.6, 0.4, 0.6, 0.05);
+                level.playSound(null, sx, sy, sz, SoundEvents.VILLAGER_TRADE,
+                        SoundSource.NEUTRAL, 0.5F,
+                        0.92F + this.villager.getRandom().nextFloat() * 0.16F);
+            }
+        }
+
+        @Override
+        public void stop() {
+            this.villager.getNavigation().stop();
+            this.villager.setSitting(false);
+        }
+    }
+
+    /**
+     * v0.58.0: «Утренняя молитва» — жители собираются у храмов.
+     *
+     * <p>Рано утром жители идут к ближайшему храму (вход по плану города)
+     * или к святыне (алтарный камень, идол, священные шесты), встают рядом
+     * и молятся лицом к святыне: руки у жителя и так скрещены, голова
+     * склоняется (см. модель). Дальше 64 клеток никто не ходит — у каждой
+     * святыни собираются свои, ближние люди.</p>
+     */
+    public static final class TempleGoal extends Goal {
+        private final ElisarVillagerEntity villager;
+        @Nullable
+        private BlockPos gather;
+        @Nullable
+        private BlockPos shrine;
+        private long gatherDay = -1;
+
+        public TempleGoal(ElisarVillagerEntity villager) {
+            this.villager = villager;
+            this.setFlags(java.util.EnumSet.of(Goal.Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (this.villager.level().isClientSide) {
+                return false;
+            }
+            if (this.villager.getTradingPlayer() != null) {
+                return false;
+            }
+            if (!ElisarVillagerEntity.isTempleTime(this.villager.level())) {
+                return false;
+            }
+            long day = this.villager.level().getDayTime() / 24000L;
+            if (this.gatherDay != day) {
+                this.findGather();
+            }
+            return this.gather != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return !this.villager.level().isClientSide
+                    && this.villager.getTradingPlayer() == null
+                    && ElisarVillagerEntity.isTempleTime(this.villager.level())
+                    && this.gather != null;
+        }
+
+        private void findGather() {
+            ServerLevel level = (ServerLevel) this.villager.level();
+            this.gatherDay = level.getDayTime() / 24000L;
+            this.gather = null;
+            this.shrine = null;
+            double vx = this.villager.getX();
+            double vz = this.villager.getZ();
+            double best = 64.0 * 64.0;
+            CityPlan plan = CityPlan.get();
+            // Храмы города: встаём перед входом, смотрим вглубь.
+            for (CityPlan.Plot plot : plan.plots) {
+                if (!plot.template().equals("temple") && !plot.template().equals("temple_great")) {
+                    continue;
+                }
+                BlockPos front = templeFront(plot);
+                double dx = front.getX() - vx;
+                double dz = front.getZ() - vz;
+                double d2 = dx * dx + dz * dz;
+                if (d2 < best) {
+                    best = d2;
+                    int hy = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                            front.getX(), front.getZ());
+                    this.gather = new BlockPos(front.getX(), hy, front.getZ());
+                    this.shrine = new BlockPos(plot.x0() + plot.w() / 2, hy + 1, plot.z0() + plot.d() / 2);
+                }
+            }
+            // Святыни: алтарный камень, идол, священные шесты.
+            for (CityPlan.Prop prop : plan.props) {
+                String kind = prop.kind();
+                if (!kind.equals("altar_stone") && !kind.equals("idol") && !kind.equals("sacred_poles")) {
+                    continue;
+                }
+                double dx = prop.x() - vx;
+                double dz = prop.z() - vz;
+                double d2 = dx * dx + dz * dz;
+                if (d2 < best) {
+                    best = d2;
+                    int hy = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, prop.x() + 2, prop.z());
+                    this.gather = new BlockPos(prop.x() + 2, hy, prop.z());
+                    this.shrine = new BlockPos(prop.x(), hy + 1, prop.z());
+                }
+            }
+        }
+
+        /** Клетка перед входом в храм по его развороту в плане. */
+        private static BlockPos templeFront(CityPlan.Plot plot) {
+            int cx = plot.x0() + plot.w() / 2;
+            int cz = plot.z0() + plot.d() / 2;
+            return switch (plot.facing()) {
+                case "north" -> new BlockPos(cx, 0, plot.z0() - 3);
+                case "south" -> new BlockPos(cx, 0, plot.z0() + plot.d() + 3);
+                case "west" -> new BlockPos(plot.x0() - 3, 0, cz);
+                case "east" -> new BlockPos(plot.x0() + plot.w() + 3, 0, cz);
+                default -> new BlockPos(cx, 0, cz);
+            };
+        }
+
+        @Override
+        public void tick() {
+            if (this.gather == null || this.shrine == null) {
+                return;
+            }
+            double dSq = this.villager.distanceToSqr(
+                    this.gather.getX() + 0.5, this.gather.getY(), this.gather.getZ() + 0.5);
+            if (dSq > 16.0) {
+                this.villager.setPraying(false);
+                this.villager.getNavigation().moveTo(
+                        this.gather.getX() + 0.5, this.gather.getY(), this.gather.getZ() + 0.5, 1.0);
+                return;
+            }
+            this.villager.getNavigation().stop();
+            this.villager.setPraying(true);
+            this.villager.getLookControl().setLookAt(
+                    this.shrine.getX() + 0.5, this.shrine.getY(), this.shrine.getZ() + 0.5);
+        }
+
+        @Override
+        public void stop() {
+            this.villager.getNavigation().stop();
+            this.villager.setPraying(false);
         }
     }
 }

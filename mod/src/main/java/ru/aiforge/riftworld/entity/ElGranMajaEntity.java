@@ -70,6 +70,19 @@ public final class ElGranMajaEntity extends Mob {
     public float swimSpeed(float partial) { return Mth.lerp(partial, swimSpeedPrevious, swimSpeed); }
     /** Насколько зверь поднялся из воды: 0 — в глубине, 1 — верхняя точка выпрыгивания. */
     public float breachAmount(float partial) { return Mth.lerp(partial, breachPrevious, breachAmount); }
+    /** v0.58.0: насколько поднят хвост: 0 — плывёт ровно, 1 — пик «хвоста из воды». */
+    public float tailAmount(float partial) { return Mth.lerp(partial, tailPrevious, tailAmount); }
+
+    /** Текущий тик расписания движения (сервер; −1 до первого тика). */
+    public int motionTick() { return motionTick; }
+    /** Текущая фаза выпрыгивания 0..1 (для проб и отладки). */
+    public double breachNow() { return MajaMotion.breach(motionTick); }
+    /** Текущая фаза «хвоста из воды» 0..1 (для проб и отладки). */
+    public double tailBreachNow() { return MajaMotion.tailBreach(motionTick); }
+    /** Целевая глубина головы по расписанию (для проб и отладки). */
+    public double targetYNow(int sea) { return MajaMotion.targetY(sea, motionTick); }
+    /** Текущее открытие челюсти 0..1 (для проб и отладки). */
+    public float jawNow() { return entityData.get(JAW); }
 
     /** Do not let normal Mob navigation move the small vanilla anchor hitbox. */
     @Override
@@ -191,7 +204,13 @@ public final class ElGranMajaEntity extends Mob {
         }
         if (tickCount % 2 == 0) {
             float breathing = 0.12F + 0.12F * (1.0F + Mth.sin(tickCount * 0.026F));
-            entityData.set(JAW, Mth.clamp(breach > 0.12 ? (float) (0.35 + breach * 0.55) : breathing, 0.0F, 1.0F));
+            float jawTarget = Mth.clamp(breach > 0.12 ? (float) (0.35 + breach * 0.55) : breathing, 0.0F, 1.0F);
+            // v0.58.0: раз в ~24 секунды зверь щёлкает челюстью — живой,
+            // а не статуя. 0.85 внутри проверенного диапазона челюсти.
+            if (tickCount % 480 < 24) {
+                jawTarget = 0.85F;
+            }
+            entityData.set(JAW, jawTarget);
         }
         if (tickCount % 700 == 0) {
             server.playSound(null, blockPosition(), SoundEvents.ELDER_GUARDIAN_AMBIENT, SoundSource.AMBIENT, 2.8F, 0.42F);

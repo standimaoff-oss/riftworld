@@ -110,7 +110,7 @@ public final class ElisarSettlementKeeper {
                     + level.getEntitiesOfClass(ElisarGuardEntity.class, checkBox).size()
                     + level.getEntitiesOfClass(ElisarArcherEntity.class, checkBox).size();
             if (existing == 0) {
-                spawnSquad(level, anchorX, anchorZ, 2, 1, 1, MobSpawnType.STRUCTURE);
+                spawnSquad(level, anchorX, anchorZ, 2, 2, 1, MobSpawnType.STRUCTURE);
             }
             // v0.55.0: рынок. Прилавки с торговцами строятся один раз на площадь
             // и помечаются, чтобы не ставить их заново каждый тик.

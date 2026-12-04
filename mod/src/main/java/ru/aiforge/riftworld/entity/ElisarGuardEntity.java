@@ -488,7 +488,47 @@ public final class ElisarGuardEntity extends PathfinderMob {
     }
 
     /**
-     * Патруль по дорогам и мостам города.
+     * Ближайший страж-напарник в радиусе 30 клеток (или null).
+     * Пару ищет только сервер: клиенту напарник не нужен.
+     */
+    @Nullable
+    public ElisarGuardEntity findPartner() {
+        if (!(this.level() instanceof ServerLevel level)) {
+            return null;
+        }
+        ElisarGuardEntity best = null;
+        double bestD = 30.0 * 30.0;
+        var area = this.getBoundingBox().inflate(30.0, 12.0, 30.0);
+        for (ElisarGuardEntity other : level.getEntitiesOfClass(ElisarGuardEntity.class, area)) {
+            if (other == this || !other.isAlive()) {
+                continue;
+            }
+            double d = this.distanceToSqr(other);
+            if (d < bestD) {
+                bestD = d;
+                best = other;
+            }
+        }
+        return best;
+    }
+
+    /**
+     * v0.58.0 — страж идёт в паре: true, если рядом (до 10 клеток) есть
+     * живой напарник, который тоже на патруле. Это читает проба v58.
+     */
+    public boolean paired() {
+        ElisarGuardEntity partner = findPartner();
+        return partner != null && partner.onPatrol()
+                && this.distanceToSqr(partner) <= 100.0;
+    }
+
+    /**
+     * Патруль по дорогам и мостам города — парами.
+     *
+     * <p>v0.58.0: стражи проверяют территории по двое. Старший пары (меньший
+     * UUID — устойчиво и одинаково с обеих сторон) идёт по маршруту как
+     * раньше, а ведомый держится рядом с ним (сбоку-сзади) и смотрит туда
+     * же. Пару видно и в пробе: оба на патруле, дистанция — пара шагов.</p>
      */
     public static final class PatrolGoal extends net.minecraft.world.entity.ai.goal.Goal {
         private final ElisarGuardEntity guard;
@@ -522,6 +562,13 @@ public final class ElisarGuardEntity extends PathfinderMob {
 
         @Override
         public void tick() {
+            // v0.58.0: ведомый пары держится старшего, а не идёт по точкам сам.
+            ElisarGuardEntity partner = this.guard.findPartner();
+            if (partner != null && partner.onPatrol() && partner.getTarget() == null
+                    && this.guard.getUUID().compareTo(partner.getUUID()) > 0) {
+                this.followPartner(partner);
+                return;
+            }
             BlockPos target = this.guard.patrolTarget();
             if (target == null) {
                 this.guard.advanceRoute();
@@ -541,6 +588,38 @@ public final class ElisarGuardEntity extends PathfinderMob {
             }
             this.guard.getNavigation().moveTo(
                     target.getX() + 0.5, target.getY(), target.getZ() + 0.5, 1.0);
+        }
+
+        /**
+         * Ведомый: встать сбоку-сзади от старшего и смотреть туда же, куда он.
+         * Маршрут старшего перенимается, чтобы пара не разошлась по разным
+         * дорогам: если старший погибнет, ведомый продолжит его маршрут сам.
+         */
+        private void followPartner(ElisarGuardEntity partner) {
+            if (partner.route() != null) {
+                this.guard.route = partner.route();
+                this.guard.routeIndex = partner.routeIndex();
+                this.guard.patrolTarget = partner.patrolTarget();
+            }
+            // Точка сбоку-сзади от старшего (2.2 клетки вбок, 1.2 назад).
+            double yaw = Math.toRadians(partner.getYRot());
+            double sideX = Math.cos(yaw);
+            double sideZ = -Math.sin(yaw);
+            double backX = Math.sin(yaw);
+            double backZ = Math.cos(yaw);
+            double tx = partner.getX() + sideX * 2.2 + backX * 1.2;
+            double tz = partner.getZ() + sideZ * 2.2 + backZ * 1.2;
+            double dSq = this.guard.distanceToSqr(tx, partner.getY(), tz);
+            if (dSq > 1.2) {
+                this.guard.getNavigation().moveTo(tx, partner.getY(), tz, 1.05);
+            } else {
+                this.guard.getNavigation().stop();
+            }
+            // Смотрим туда же, куда старший: пара осматривает одну сторону.
+            this.guard.getLookControl().setLookAt(
+                    this.guard.getX() - Math.sin(yaw) * 8.0,
+                    this.guard.getY() + 1.5,
+                    this.guard.getZ() + Math.cos(yaw) * 8.0);
         }
 
         @Override

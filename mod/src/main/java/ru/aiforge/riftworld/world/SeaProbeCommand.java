@@ -4741,6 +4741,125 @@ public final class SeaProbeCommand {
             return 1;
         }
 
+        if (k.equals("v58_guard_pair")) {
+            // v0.58.0: стражи патрулируют парами — двое ближайших к точке
+            // пробы должны идти рядом по одному маршруту.
+            var guards = level.getEntitiesOfClass(
+                    ru.aiforge.riftworld.entity.ElisarGuardEntity.class,
+                    new net.minecraft.world.phys.AABB(
+                            src.getPosition().x - 48.0D, src.getPosition().y - 48.0D,
+                            src.getPosition().z - 48.0D,
+                            src.getPosition().x + 48.0D, src.getPosition().y + 48.0D,
+                            src.getPosition().z + 48.0D));
+            if (guards.size() < 2) {
+                src.sendSuccess(() -> Component.literal(
+                        "riftstruct kind=v58_guard_pair error=need_two found=" + guards.size()), false);
+                return 1;
+            }
+            guards.sort(java.util.Comparator.comparingDouble(g -> g.distanceToSqr(src.getPosition())));
+            var a = guards.get(0);
+            var b = guards.get(1);
+            double d = Math.sqrt(a.distanceToSqr(b));
+            boolean sameRoute = a.route() != null && b.route() != null
+                    && a.route().kind() == b.route().kind()
+                    && a.route().size() == b.route().size();
+            String pairLine = "riftstruct kind=v58_guard_pair"
+                    + " dist=" + String.format(java.util.Locale.ROOT, "%.1f", d)
+                    + " paired=" + ((d <= 10.0 && a.onPatrol() && b.onPatrol()) ? 1 : 0)
+                    + " a_patrol=" + (a.onPatrol() ? 1 : 0)
+                    + " b_patrol=" + (b.onPatrol() ? 1 : 0)
+                    + " sameRoute=" + (sameRoute ? 1 : 0)
+                    + " a=" + (int) a.getX() + "," + (int) a.getY() + "," + (int) a.getZ()
+                    + " b=" + (int) b.getX() + "," + (int) b.getY() + "," + (int) b.getZ();
+            src.sendSuccess(() -> Component.literal(pairLine), false);
+            return 1;
+        }
+
+        if (k.equals("v58_villager_state")) {
+            // v0.58.0: распорядок дня — сколько жителей рядом с точкой сидит
+            // за прилавками, спит дома и молится у храма.
+            var villagers = level.getEntitiesOfClass(
+                    ru.aiforge.riftworld.entity.ElisarVillagerEntity.class,
+                    new net.minecraft.world.phys.AABB(
+                            src.getPosition().x - 48.0D, src.getPosition().y - 48.0D,
+                            src.getPosition().z - 48.0D,
+                            src.getPosition().x + 48.0D, src.getPosition().y + 48.0D,
+                            src.getPosition().z + 48.0D));
+            int sitting = 0, sleeping = 0, praying = 0, atStall = 0, nearTemple = 0;
+            for (var v : villagers) {
+                if (v.sitting()) {
+                    sitting++;
+                }
+                if (v.sleeping()) {
+                    sleeping++;
+                }
+                if (v.praying()) {
+                    praying++;
+                }
+                var stall = v.stallPos();
+                if (stall != null && v.distanceToSqr(
+                        stall.getX() + 0.5, stall.getY(), stall.getZ() + 0.5) <= 16.0) {
+                    atStall++;
+                }
+                for (CityPlan.Plot plot : CityPlan.get().plots) {
+                    if (!plot.template().equals("temple") && !plot.template().equals("temple_great")) {
+                        continue;
+                    }
+                    double dx = v.getX() - (plot.x0() + plot.w() / 2.0);
+                    double dz = v.getZ() - (plot.z0() + plot.d() / 2.0);
+                    if (dx * dx + dz * dz <= 256.0) {
+                        nearTemple++;
+                        break;
+                    }
+                }
+            }
+            long dayTime = level.getDayTime() % 24000L;
+            String folkLine = "riftstruct kind=v58_villager_state"
+                    + " total=" + villagers.size()
+                    + " sitting=" + sitting
+                    + " sleeping=" + sleeping
+                    + " praying=" + praying
+                    + " atStall=" + atStall
+                    + " nearTemple=" + nearTemple
+                    + " dayTime=" + dayTime
+                    + " market=" + (ru.aiforge.riftworld.entity.ElisarVillagerEntity.isMarketTime(level) ? 1 : 0)
+                    + " night=" + (ru.aiforge.riftworld.entity.ElisarVillagerEntity.isSleepTime(level) ? 1 : 0)
+                    + " morning=" + (ru.aiforge.riftworld.entity.ElisarVillagerEntity.isTempleTime(level) ? 1 : 0);
+            src.sendSuccess(() -> Component.literal(folkLine), false);
+            return 1;
+        }
+
+        if (k.equals("v58_maja_state")) {
+            // v0.58.0: живая Майя — фазы анимации ближайшего зверя: выпрыгивание,
+            // «хвост из воды», целевая глубина и челюсть.
+            var majas = level.getEntitiesOfClass(
+                    ru.aiforge.riftworld.entity.ElGranMajaEntity.class,
+                    new net.minecraft.world.phys.AABB(
+                            src.getPosition().x - 400.0D, src.getPosition().y - 200.0D,
+                            src.getPosition().z - 400.0D,
+                            src.getPosition().x + 400.0D, src.getPosition().y + 200.0D,
+                            src.getPosition().z + 400.0D));
+            if (majas.isEmpty()) {
+                src.sendSuccess(() -> Component.literal(
+                        "riftstruct kind=v58_maja_state error=no_maja"), false);
+                return 1;
+            }
+            majas.sort(java.util.Comparator.comparingDouble(g -> g.distanceToSqr(src.getPosition())));
+            var m = majas.get(0);
+            int sea = CityPlan.get().ocean;
+            String majaLine = "riftstruct kind=v58_maja_state"
+                    + " pos=" + (int) m.getX() + "," + (int) m.getY() + "," + (int) m.getZ()
+                    + " sea=" + sea
+                    + " motionTick=" + m.motionTick()
+                    + " breach=" + String.format(java.util.Locale.ROOT, "%.2f", m.breachNow())
+                    + " tail=" + String.format(java.util.Locale.ROOT, "%.2f", m.tailBreachNow())
+                    + " targetY=" + String.format(java.util.Locale.ROOT, "%.1f", m.targetYNow(sea))
+                    + " jaw=" + String.format(java.util.Locale.ROOT, "%.2f", m.jawNow())
+                    + " ready=" + (m.isReadyToRender() ? 1 : 0);
+            src.sendSuccess(() -> Component.literal(majaLine), false);
+            return 1;
+        }
+
         if (k.equals("v28_elisar_perf_2chunks")) {
             // Замер реальной производительности Элисара (включая прорисовку 2 чанка и кэшированные islandAt / getNoiseBiome)!
             level.setDayTime(6000L);

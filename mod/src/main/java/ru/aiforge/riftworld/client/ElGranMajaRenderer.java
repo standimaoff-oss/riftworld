@@ -104,11 +104,18 @@ public final class ElGranMajaRenderer extends EntityRenderer<ElGranMajaEntity> {
         float yawRateDeg = Mth.wrapDegrees(e.getYRot() - e.yRotO);
         float swim = Mth.clamp(e.swimSpeed(partial) / CRUISE, 0.0F, 1.35F);
         float breach = Mth.clamp(e.breachAmount(partial), 0.0F, 1.0F);
+        float tail = Mth.clamp(e.tailAmount(partial), 0.0F, 1.0F);
         // Упёршись в берег зверь гасит скорость — вместе с ней гасим и изгиб,
         // чтобы хвост не выходил за консервативный контур столкновений.
         float bend = Mth.clamp(yawRateDeg * TURN_BEND * (0.30F + 0.70F * swim), -MAX_BEND, MAX_BEND);
         ModelPart head = model.bone("head");
-        if (head != null) head.yRot += (float) Math.toRadians(-bend * HEAD_LEAD);
+        if (head != null) {
+            head.yRot += (float) Math.toRadians(-bend * HEAD_LEAD);
+            // v0.58.0: голова медленно осматривается по сторонам и кивает —
+            // ±3° внутри огромного контура головы, наружу ничего не выходит.
+            head.yRot += HEAD_SCAN * Mth.sin(swimTime * 0.05F);
+            head.xRot += HEAD_SCAN * 0.6F * Mth.sin(swimTime * 0.037F + 1.0F);
+        }
         for (int i = 0; i < SPINE.length; ++i) {
             ModelPart part = model.bone(SPINE[i]);
             if (part == null) continue;
@@ -116,6 +123,10 @@ public final class ElGranMajaRenderer extends EntityRenderer<ElGranMajaEntity> {
             part.yRot += (float) Math.toRadians(-bend * BEND_W[i]);
             // Арка при выпрыгивании: нос уходит вверх, хвост остаётся в глубине.
             part.xRot += (float) Math.toRadians(-BREACH_ARCH * breach * ARCH_W[i]);
+            // v0.58.0: «хвост из воды» — обратный знак: голова идёт у самой
+            // поверхности, а хвост поднимается вверх и выходит из моря.
+            // Окно хвоста не пересекается с выпрыгиванием, арки не складываются.
+            part.xRot += (float) Math.toRadians(TAIL_ARCH * tail * TAIL_W[i]);
             // Небольшое скручивание вдоль тела, чтобы крен не выглядел плоским.
             part.zRot += (float) Math.toRadians(bank * BEND_W[i] * 0.55F);
         }
