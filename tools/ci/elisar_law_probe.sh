@@ -292,6 +292,15 @@ for i in 1 2 3; do
     "$CITY_X" "$CITY_Y" "$CITY_Z" '{PersistenceRequired:1b}' >/dev/null 2>&1 || true
   sleep 0.5
 done
+# v0.58.0: свои свидетели-жители. Обычные горожане теперь живут по распорядку
+# (уходят работать, спать, молиться), и полагаться на случайных прохожих
+# нельзя. Свежепоставленные жители первые 60 секунд никуда не уходят
+# (ворота WorkGoal по tickCount), срок проверки — около 10 секунд.
+for i in 1 2 3; do
+  rq execute in riftworld:elisar run summon riftworld:elisar_villager \
+    "$CITY_X" "$CITY_Y" "$CITY_Z" '{PersistenceRequired:1b}' >/dev/null 2>&1 || true
+  sleep 0.5
+done
 sleep 3
 # Убиваем ОДНОГО стража от руки игрока: остальные — свидетели.
 rq execute in riftworld:elisar run summon riftworld:elisar_guard \
