@@ -367,6 +367,15 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/arena/361da66e-riftworld' || github.ref == 'refs/heads/arena/b4294aa1-riftworld' || github.ref == 'refs/heads/arena/037a840e-riftworld'
         shell: bash
         run: bash tools/ci/elisar_law_probe.sh
+      - name: Save server diagnostics
+        # Хвост живого серверного лога: server_check копирует latest.log на
+        # старте, а смерть сервера видна лишь в конце — OOM, сторожевой таймер
+        # зависаний, краш-репорт. Маяки feeding-джобы уже так делают.
+        if: always()
+        run: |
+          tail -800 ci/server/logs/latest.log > ci-out/server-smoke-server-tail.log || true
+          tail -400 ci/server/console.log > ci-out/server-smoke-console-tail.log || true
+          ls -t ci/server/crash-reports/*.txt 2>/dev/null | head -1 | xargs -r -I{} cp {} ci-out/server-smoke-crash.txt || true
       - name: Stop the test server
         if: always()
         shell: bash

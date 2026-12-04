@@ -123,4 +123,8 @@ if tail < 0.5: raise SystemExit('tail phase too low')
 PY
 rq execute in riftworld:elisar if entity '@e[type=riftworld:el_gran_maja,tag=deep_test,y=40,dy=30,x=1600,dx=230,z=1900,dz=400]' run time query gametime | grep -q 'The time is' || { echo '::error::Maja did not rise for the tail breach'; exit 1; }
 rq execute in riftworld:elisar run kill "$selector" | tee -a "$report"
+# v0.58.1: океан больше не нужен — отпускаем 435 чанков ПЕРЕД тяжёлыми
+# клиентской и городской пробами (куча сервера всего 2.2 ГБ).
+rq execute in riftworld:elisar run forceload remove 1600 1900 1830 2126 | tee -a "$report" || true
+rq execute in riftworld:elisar run forceload remove 1600 2127 1830 2350 | tee -a "$report" || true
 echo 'OK: fresh deep-ocean columns, submerged collision-ready motion, depth wander and tail breach.' | tee -a "$report"
