@@ -23,7 +23,8 @@ hold_center() {
     pin_maja || true
   done
 }
-rq execute in riftworld:elisar run forceload add 1600 1900 1830 2350 | tee "$report"
+rq execute in riftworld:elisar run forceload add 1600 1900 1830 2126 | tee "$report"
+rq execute in riftworld:elisar run forceload add 1600 2127 1830 2350 | tee -a "$report"
 # Wait for actual full chunks, not just the forceload ticket.
 # Сервер только что поднялся, и иногда генератор не успевает за отведённое
 # время: колонка остаётся пустой, и проба падала вслепую. Поэтому ждём дольше
@@ -31,7 +32,8 @@ rq execute in riftworld:elisar run forceload add 1600 1900 1830 2350 | tee "$rep
 for _ in $(seq 1 180); do
   result=$(rq execute in riftworld:elisar if block 1715 -64 2126 minecraft:bedrock run time query gametime 2>&1 || true)
   [[ "$result" == *'The time is'* ]] && break
-  rq execute in riftworld:elisar run forceload add 1600 1900 1830 2350 >/dev/null 2>&1 || true
+  rq execute in riftworld:elisar run forceload add 1600 1900 1830 2126 >/dev/null 2>&1 || true
+  rq execute in riftworld:elisar run forceload add 1600 2127 1830 2350 >/dev/null 2>&1 || true
   sleep 2
 done
 [[ "$result" == *'The time is'* ]] || { echo '::error::Deep ocean chunk did not load'; exit 1; }
