@@ -40,9 +40,14 @@ public final class ElGranMajaEntity extends Mob {
     private float swimSpeedPrevious;
     private float breachAmount;
     private float breachPrevious;
+    /** v0.58.0: «хвост из воды» 0..1 (сглаженный, для рендера). */
+    private float tailAmount;
+    private float tailPrevious;
     private double lastX;
     private double lastZ;
     private int clientMotionTick = -1;
+    /** v0.58.0: был ли кончик хвоста над водой в прошлый тик (сервер, для брызг). */
+    private boolean tailWasOut;
     private final MajaIslandDevourer devourer = new MajaIslandDevourer();
 
     public ElGranMajaEntity(EntityType<? extends ElGranMajaEntity> type, Level level) {
@@ -101,12 +106,14 @@ public final class ElGranMajaEntity extends Mob {
             clientMotionTick = (clientMotionTick + 1) % MajaMotion.PERIOD;
             swimSpeedPrevious = swimSpeed;
             breachPrevious = breachAmount;
+            tailPrevious = tailAmount;
             // Страховка первого тика: lastX/lastZ ещё нулевые, «перемещение» было бы огромным.
             double moved = Math.min(2.0, Math.hypot(getX() - lastX, getZ() - lastZ));
             lastX = getX();
             lastZ = getZ();
             swimSpeed += ((float) moved - swimSpeed) * 0.10F;
             breachAmount += ((float) MajaMotion.breach(clientMotionTick) - breachAmount) * 0.20F;
+            tailAmount += ((float) MajaMotion.tailBreach(clientMotionTick) - tailAmount) * 0.20F;
         }
         if (level().isClientSide || !(level() instanceof ServerLevel server)) return;
         if (!isReadyToRender()) {
@@ -183,6 +190,22 @@ public final class ElGranMajaEntity extends Mob {
                 double hx = getX() - Math.sin(rad) * 145.0;
                 double hz = getZ() + Math.cos(rad) * 145.0;
                 server.sendParticles(ParticleTypes.SPLASH, hx, sea + 0.2, hz, 36, 12.0, 0.5, 6.0, 0.25);
+            }
+            // v0.58.0: «хвост из воды» — кончик хвоста (~160 блоков позади головы)
+            // поднимается над морем с фонтаном брызг. Подъём кончика повторяет
+            // арку рендера (~10 блоков на пике), поэтому брызги ложатся туда,
+            // где хвост виден. Только эффекты: физика и контуры не трогаются.
+            double tail = MajaMotion.tailBreach(motionTick);
+            double tipX = getX() + Math.sin(rad) * 160.0;
+            double tipZ = getZ() - Math.cos(rad) * 160.0;
+            double tipY = getY() + 10.0 * tail;
+            boolean tipOut = tipY > sea;
+            if (tipOut != tailWasOut) {
+                tailWasOut = tipOut;
+                server.sendParticles(ParticleTypes.SPLASH, tipX, sea + 0.3, tipZ, 48, 8.0, 1.0, 8.0, 0.30);
+                server.sendParticles(ParticleTypes.BUBBLE, tipX, sea - 1.0, tipZ, 24, 6.0, 1.5, 6.0, 0.10);
+                server.playSound(null, new BlockPos((int) Math.floor(tipX), sea, (int) Math.floor(tipZ)),
+                        SoundEvents.GENERIC_SPLASH, SoundSource.AMBIENT, 3.0F, 0.5F);
             }
         } else {
             setDeltaMovement(Vec3.ZERO);

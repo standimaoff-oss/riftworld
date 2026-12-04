@@ -4,9 +4,17 @@ import javax.annotation.Nullable;
 
 import java.util.List;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -205,6 +213,12 @@ public final class ElisarVillagerEntity extends PathfinderMob implements Npc, Me
         this.goalSelector.addGoal(1, new TradeWithPlayerGoal(this));
         this.goalSelector.addGoal(1, new PanicGoal(this, 1.38D));
         this.goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Monster.class, 8.0F, 1.15D, 1.30D));
+        // v0.58.0 — распорядок дня: ночью спать, днём торговать, утром молиться.
+        // Приоритет выше прогулок и ограничения, но ниже паники и торговли:
+        // спящего можно разбудить, а торгующего — отвлечь покупателем.
+        this.goalSelector.addGoal(2, new SleepGoal(this));
+        this.goalSelector.addGoal(3, new StallGoal(this));
+        this.goalSelector.addGoal(3, new TempleGoal(this));
         this.goalSelector.addGoal(3, new OpenDoorGoal(this, true));
         this.goalSelector.addGoal(4, new MoveTowardsRestrictionGoal(this, 0.95D));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.90D));

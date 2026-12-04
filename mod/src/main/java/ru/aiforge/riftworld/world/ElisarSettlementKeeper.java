@@ -44,7 +44,7 @@ public final class ElisarSettlementKeeper {
             int pcx = ((int) Math.floor(plaza.x())) >> 4;
             int pcz = ((int) Math.floor(plaza.z())) >> 4;
             if (pcx == cx && pcz == cz) {
-                spawnSquad(region, (int) Math.round(plaza.x()), (int) Math.round(plaza.z()), 2, 1, 1, MobSpawnType.CHUNK_GENERATION);
+                spawnSquad(region, (int) Math.round(plaza.x()), (int) Math.round(plaza.z()), 2, 2, 1, MobSpawnType.CHUNK_GENERATION);
                 return;
             }
         }
@@ -52,14 +52,14 @@ public final class ElisarSettlementKeeper {
         // 2. Белые деревни на диких островах (кроме сгоревших в Пепельных землях)
         WorldStructures.Village wv = WorldStructures.whiteVillageAt(midX, midZ, 14.0D);
         if (wv != null && !wv.burned && (wv.cx >> 4) == cx && (wv.cz >> 4) == cz) {
-            spawnSquad(region, wv.cx, wv.cz, 3, 1, 1, MobSpawnType.CHUNK_GENERATION);
+            spawnSquad(region, wv.cx, wv.cz, 3, 2, 1, MobSpawnType.CHUNK_GENERATION);
             return;
         }
 
         // 3. Надводные свайные деревни
         WorldStructures.StiltVillage sv = WorldStructures.stiltVillageNear(midX, midZ, 14.0D);
         if (sv != null && (sv.cx >> 4) == cx && (sv.cz >> 4) == cz) {
-            spawnSquad(region, sv.cx, sv.cz, 2, 1, 1, MobSpawnType.CHUNK_GENERATION);
+            spawnSquad(region, sv.cx, sv.cz, 2, 2, 1, MobSpawnType.CHUNK_GENERATION);
         }
     }
 
