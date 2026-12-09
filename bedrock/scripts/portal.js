@@ -37,7 +37,7 @@ export function enterRift(player, rift) {
   try {
     rift.remove();
   } catch { /* already gone */ }
-  // The End carries Elisar: a real separate dimension with a built White City.
+  // riftworld:elisar on 1.26.50+, the End as the carrier on older engines.
   travelToElisar(player);
 }
 

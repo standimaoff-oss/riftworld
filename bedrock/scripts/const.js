@@ -1,10 +1,13 @@
 // Riftworld Bedrock port - shared constants.
 export const NS = 'riftworld:';
 export const VERSION = '0.1.0';
-// Bedrock has no data-driven dimensions (checked against the 1.26.70.3 vanilla
-// samples). The End is a real, separate dimension, so Riftworld dedicates a
-// remote corner of it to Elisar: a built White City, its own fog, no overworld
-// weather and a return seal. See BEDROCK.md.
+// Since Minecraft 1.26.50 Bedrock supports data-driven custom dimensions
+// (behavior_packs/<pack>/dimensions/*.json, format_version 1.26.50). The modern
+// Riftworld build ships riftworld:elisar as a real void dimension with its own
+// height, biome and client biome; older engines (1.21 - 1.26.4x) fall back to a
+// remote corner of the End. See BEDROCK.md.
+export const CUSTOM_DIMENSION = 'riftworld:elisar';
+export const CUSTOM_ELISAR = { x: 0, y: 96, z: 0 };
 export const ELISAR = { x: 4000, y: 96, z: 4000 };
 export const RETURN_KEY = 'rw:return';
 export const RETURN_DIM_KEY = 'rw:return_dim';

@@ -1,4 +1,8 @@
-"""Build one installable, mobile-friendly Riftworld .mcaddon for Bedrock 1.21+."""
+"""Build two installable, mobile-friendly Riftworld .mcaddon files.
+
+* modern: Bedrock 1.26.50+, real data-driven dimension riftworld:elisar.
+* legacy: Bedrock 1.21 - 1.26.4x, Elisar carried by the End.
+"""
 import argparse
 import json
 import shutil
@@ -72,13 +76,31 @@ def clean(path):
     path.mkdir(parents=True)
 
 
-def manifest(bp, rp):
+PROFILES = {
+    'modern': {
+        'suffix': '',
+        'min_engine': [1, 26, 50],
+        'title': '§bRiftworld §7— Элисар / Bedrock port',
+        'header': 'Настоящее измерение riftworld:elisar (Bedrock 1.26.50+)',
+    },
+    'legacy': {
+        'suffix': '-legacy',
+        'min_engine': [1, 21, 0],
+        'title': '§bRiftworld §7— Элисар (Legacy) / Bedrock port',
+        'header': 'Элисар в измерении Края (Bedrock 1.21 – 1.26.4x)',
+    },
+}
+
+
+def manifest(bp, rp, profile):
+    spec = PROFILES[profile]
     write(bp / 'manifest.json', {
         'format_version': 2,
-        'header': {'name': '§bRiftworld §7— Элисар / Bedrock port', 'description':
-                   'Порт мода Riftworld 0.58.0: Элисар, флора и фауна, фракталы, затонувший галеон, ритуал разлома. '
-                   'Bedrock 1.21+. / Riftworld 0.58.0 for Bedrock 1.21+.',
-                   'uuid': BP_UUID, 'version': VERSION, 'min_engine_version': [1, 21, 0]},
+        'header': {
+            'name': spec['title'],
+            'description': 'Порт мода Riftworld 0.58.0: Элисар, флора и фауна, фракталы, затонувший галеон, '
+                           'ритуал разлома. ' + spec['header'] + ' / Riftworld 0.58.0 for Bedrock.',
+            'uuid': BP_UUID, 'version': VERSION, 'min_engine_version': spec['min_engine']},
         'modules': [
             {'type': 'data', 'uuid': str(uuid.uuid5(uuid.NAMESPACE_URL, 'riftworld/bp/data')), 'version': VERSION},
             {'type': 'script', 'language': 'javascript', 'uuid': MODULE_SCRIPT_UUID,
@@ -89,9 +111,10 @@ def manifest(bp, rp):
     })
     write(rp / 'manifest.json', {
         'format_version': 2,
-        'header': {'name': '§bRiftworld §7— ресурсы / resources', 'description':
-                   'Текстуры, модели, анимации и звуки порта Riftworld для Bedrock.',
-                   'uuid': RP_UUID, 'version': VERSION, 'min_engine_version': [1, 21, 0]},
+        'header': {
+            'name': '§bRiftworld §7— ресурсы / resources',
+            'description': 'Текстуры, модели, анимации и звуки порта Riftworld для Bedrock.',
+            'uuid': RP_UUID, 'version': VERSION, 'min_engine_version': spec['min_engine']},
         'modules': [{'type': 'resources', 'uuid': MODULE_RES_UUID, 'version': VERSION}],
         'dependencies': [{'uuid': BP_UUID, 'version': VERSION}],
         'metadata': {'authors': ['Riftworld Bedrock port'], 'product_type': 'addon'},
@@ -120,13 +143,15 @@ def sounds(rp):
 ASSETS_PORT = Path(__file__).parent / 'assets'
 
 
-def sky(rp):
-    """Elisar sky for the carrier dimension.
+def sky(rp, profile):
+    """Elisar sky, fog, atmosphere and ambience.
 
-    Bedrock add-ons cannot add dimensions, but a resource pack can override the
-    client biome of an existing dimension. The End therefore gets the pale,
-    warm Elisar sky, our fog, our ambient bed and no End music.
+    Modern builds give the custom dimension its own client biome, so the vanilla
+    End stays untouched. The legacy build has no custom dimension, so it
+    overrides the End client biome instead (the only place Elisar can live on
+    engines without data-driven dimensions).
     """
+    biome_id = 'riftworld:elisar' if profile == 'modern' else 'minecraft:the_end'
     write(rp / 'atmospherics/elisar_atmospherics.json', {
         'format_version': '1.21.40',
         'minecraft:atmosphere_settings': {
@@ -140,10 +165,10 @@ def sky(rp):
             'sun_glare_shape': {'0.0': 0.6, '1.0': 0.6},
         },
     })
-    write(rp / 'biomes/the_end.client_biome.json', {
+    write(rp / ('biomes/%s.client_biome.json' % biome_id.split(':')[1]), {
         'format_version': '1.21.40',
         'minecraft:client_biome': {
-            'description': {'identifier': 'minecraft:the_end'},
+            'description': {'identifier': biome_id},
             'components': {
                 'minecraft:sky_color': {'sky_color': '#f4ecdf'},
                 'minecraft:fog_appearance': {'fog_identifier': 'riftworld:elisar'},
@@ -152,6 +177,33 @@ def sky(rp):
                 'minecraft:water_appearance': {'surface_color': '#cfe3e6'},
                 'minecraft:ambient_sounds': {'loop': 'riftworld.elisar_ambient'},
                 'minecraft:biome_music': {'music_definition': ''},
+            },
+        },
+    })
+
+
+def dimension_files(bp, rp):
+    """Data-driven dimension + its server biome (Minecraft 1.26.50+)."""
+    write(bp / 'dimensions/elisar.json', {
+        'format_version': '1.26.50',
+        'minecraft:dimension': {
+            'description': {'identifier': 'riftworld:elisar'},
+            'components': {
+                # Custom dimensions are void-only: the White City is placed by
+                # scripts/structures, the biome supplies climate and visuals.
+                'minecraft:generation': {'generator_type': 'void'},
+                'minecraft:dimension_height': {'min_y': -64, 'height_range': 384},
+                'minecraft:default_biome': {'biome': 'riftworld:elisar'},
+            },
+        },
+    })
+    write(bp / 'biomes/elisar.biome.json', {
+        'format_version': '1.21.110',
+        'minecraft:biome': {
+            'description': {'identifier': 'riftworld:elisar'},
+            'components': {
+                'minecraft:climate': {'temperature': 0.8, 'downfall': 0.1, 'snow_accumulation': [0.0, 0.0]},
+                'minecraft:tags': {'tags': ['riftworld_elisar']},
             },
         },
     })
@@ -229,7 +281,7 @@ def icons(bp, rp):
     shutil.copyfile(bp / 'pack_icon.png', rp / 'pack_icon.png')
 
 
-def validate(bp, rp, catalog, blocks, items, entities, eggs, structures, skipped):
+def validate(bp, rp, profile, blocks, items, entities, eggs, structures, skipped):
     errors, warnings = [], []
     json_files = list(bp.rglob('*.json')) + list(rp.rglob('*.json'))
     for path in json_files:
@@ -318,7 +370,7 @@ def validate(bp, rp, catalog, blocks, items, entities, eggs, structures, skipped
         n = nbtlib.load(path, byteorder='little')
         for entry in n['structure']['palette']['default']['block_palette']:
             name = str(entry['name'])
-            if name.startswith(NS) and name[len(NS):] not in catalog:
+            if name.startswith(NS) and name[len(NS):] not in blocks:
                 errors.append('structure %s uses unknown custom block %s' % (path.stem, name))
     for name in skipped:
         warnings.append('structure skipped (too large / empty): ' + name)
@@ -334,13 +386,54 @@ def validate(bp, rp, catalog, blocks, items, entities, eggs, structures, skipped
         'structures': {'built': structures, 'skipped': skipped},
         'size_bytes': sum(p.stat().st_size for p in list(bp.rglob('*')) + list(rp.rglob('*')) if p.is_file()),
     }
-    write(BUILD / 'reports/validation.json', report)
+    # Dimension-specific invariants, checked against the published format.
+    if profile == 'modern':
+        dim_path = bp / 'dimensions/elisar.json'
+        if not dim_path.is_file():
+            errors.append('modern build is missing dimensions/elisar.json')
+        else:
+            dimension = read(dim_path).get('minecraft:dimension', {})
+            identifier = dimension.get('description', {}).get('identifier')
+            if identifier != 'riftworld:elisar':
+                errors.append('dimension identifier is %r, expected riftworld:elisar' % identifier)
+            components = dimension.get('components', {})
+            if components.get('minecraft:generation', {}).get('generator_type') != 'void':
+                errors.append('dimension generation must be void')
+            height = components.get('minecraft:dimension_height', {})
+            min_y, height_range = height.get('min_y'), height.get('height_range')
+            if not isinstance(min_y, int) or min_y % 16 or min_y < -512:
+                errors.append('dimension min_y %r must be a multiple of 16 and >= -512' % (min_y,))
+            if not isinstance(height_range, int) or height_range % 16 or not 16 <= height_range <= 1024:
+                errors.append('dimension height_range %r must be a multiple of 16 in 16..1024' % (height_range,))
+            if isinstance(min_y, int) and isinstance(height_range, int) and min_y + height_range > 512:
+                errors.append('dimension min_y + height_range exceeds 512')
+            biome = components.get('minecraft:default_biome', {}).get('biome')
+            biome_path = bp / 'biomes/elisar.biome.json'
+            if biome != 'riftworld:elisar':
+                errors.append('dimension default biome is %r, expected riftworld:elisar' % biome)
+            if not biome_path.is_file():
+                errors.append('modern build is missing biomes/elisar.biome.json')
+            client = rp / 'biomes/elisar.client_biome.json'
+            if not client.is_file():
+                errors.append('modern build is missing the Elisar client biome')
+            elif read(client)['minecraft:client_biome']['description']['identifier'] != 'riftworld:elisar':
+                errors.append('Elisar client biome has the wrong identifier')
+            if (rp / 'biomes/the_end.client_biome.json').is_file():
+                warnings.append('modern build should not override the vanilla End client biome')
+        report['dimension'] = 'custom'
+    else:
+        if (bp / 'dimensions').exists():
+            errors.append('legacy build must not ship dimensions/ (engine < 1.26.50 cannot load it)')
+        report['dimension'] = 'end-carrier'
+    report['profile'] = profile
+    report_path = BUILD / ('reports/validation%s.json' % ('' if profile == 'modern' else '-legacy'))
+    write(report_path, report)
     return report
 
 
-def package(bp, rp):
+def package(bp, rp, profile):
     DIST.mkdir(parents=True, exist_ok=True)
-    target = DIST / ('Riftworld-%s.mcaddon' % '.'.join(map(str, VERSION)))
+    target = DIST / ('Riftworld-%s%s.mcaddon' % ('.'.join(map(str, VERSION)), PROFILES[profile]['suffix']))
     if target.exists():
         target.unlink()
     with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
@@ -351,15 +444,11 @@ def package(bp, rp):
     return target
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--big-structures', action='store_true', help='include every Java structure (large pack)')
-    parser.add_argument('--no-end-sky', action='store_true', help='keep the vanilla End sky (skip the client biome override)')
-    args = parser.parse_args()
-    clean(BUILD)
-    bp, rp = BUILD / 'riftworld_BP', BUILD / 'riftworld_RP'
+def build(profile, args):
+    suffix = '' if profile == 'modern' else '_legacy'
+    bp, rp = BUILD / ('riftworld_BP' + suffix), BUILD / ('riftworld_RP' + suffix)
     bp.mkdir(parents=True); rp.mkdir(parents=True)
-    manifest(bp, rp)
+    manifest(bp, rp, profile)
     catalog, block_stats = build_blocks(bp, rp)
     entities, eggs = build_entities(bp, rp)
     items = build_items(bp, rp, catalog, eggs)
@@ -371,22 +460,44 @@ def main():
     copy_scripts(bp)
     sounds(rp)
     fog(rp)
-    if not args.no_end_sky:
-        sky(rp)
+    if profile == 'modern':
+        dimension_files(bp, rp)
+        sky(rp, profile)
+    elif not args.no_end_sky:
+        sky(rp, profile)
     texts(bp, rp, catalog, items, entities, eggs)
     icons(bp, rp)
-    report = validate(bp, rp, catalog, catalog, items, entities, eggs, structures, skipped)
+    report = validate(bp, rp, profile, catalog, items, entities, eggs, structures, skipped)
     report['blocks'] = block_stats
     report['recipes_skipped'] = skipped_recipes
-    write(BUILD / 'reports/validation.json', report)
     if report['errors']:
-        print('VALIDATION FAILED')
+        print('VALIDATION FAILED (%s)' % profile)
         for error in report['errors'][:40]:
             print(' -', error)
-        return 1
-    target = package(bp, rp)
-    print(json.dumps({'mcaddon': str(target), 'bytes': target.stat().st_size, 'report': report['counts'],
-                      'warnings': report['warnings']}, ensure_ascii=False, indent=2))
+        return None
+    return package(bp, rp, profile), report
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--big-structures', action='store_true', help='include every Java structure (large pack)')
+    parser.add_argument('--no-end-sky', action='store_true',
+                        help='legacy build: keep the vanilla End sky (skip the client biome override)')
+    parser.add_argument('--only', choices=['both', 'modern', 'legacy'], default='both',
+                        help='which build(s) to produce (default: both)')
+    args = parser.parse_args()
+    clean(BUILD)
+    profiles = ['modern', 'legacy'] if args.only == 'both' else [args.only]
+    results = {}
+    for profile in profiles:
+        built = build(profile, args)
+        if built is None:
+            return 1
+        target, report = built
+        results[profile] = {'mcaddon': str(target), 'bytes': target.stat().st_size,
+                            'counts': report['counts'], 'dimension': report['dimension'],
+                            'warnings': report['warnings']}
+    print(json.dumps(results, ensure_ascii=False, indent=2))
     return 0
 
 

@@ -156,16 +156,21 @@ def check_fog():
 
 
 def check_sky():
-    ends = RP / 'biomes/the_end.client_biome.json'
-    if not ends.is_file():
-        info['end_sky'] = 'disabled'
-        return
-    desc = read(ends)['minecraft:client_biome']
+    """The Elisar sky lives in the custom client biome, or on the End for the legacy build."""
+    client = RP / 'biomes/elisar.client_biome.json'
+    if not client.is_file():
+        ends = RP / 'biomes/the_end.client_biome.json'
+        if not ends.is_file():
+            info['elisar_sky'] = 'disabled'
+            return
+        client = ends
+    desc = read(client)['minecraft:client_biome']
     components = desc['components']
     fog_id = components['minecraft:fog_appearance']['fog_identifier']
     atmosphere_id = components['minecraft:atmosphere_identifier']['atmosphere_identifier']
     fogs = {read(p)['minecraft:fog_settings']['description']['identifier'] for p in (RP / 'fogs').glob('*.json')}
-    atmospheres = {read(p)['minecraft:atmosphere_settings']['description']['identifier'] for p in (RP / 'atmospherics').glob('*.json')}
+    atmospheres = {read(p)['minecraft:atmosphere_settings']['description']['identifier']
+                   for p in (RP / 'atmospherics').glob('*.json')}
     if fog_id not in fogs:
         problems.append('Elisar sky references missing fog ' + fog_id)
     if atmosphere_id not in atmospheres:
@@ -179,7 +184,51 @@ def check_sky():
             for sound in definitions[loop]['sounds']:
                 if not (RP / (sound['name'] + '.ogg')).is_file():
                     problems.append('missing ambient file ' + sound['name'])
-    info['end_sky'] = 'on'
+    info['elisar_sky'] = desc['description']['identifier']
+
+
+def check_dimension():
+    """Validate the data-driven dimension exactly as the 1.26.50 format requires."""
+    folder = BP / 'dimensions'
+    path = folder / 'elisar.json'
+    if not path.is_file():
+        if folder.exists():
+            problems.append('legacy build must not ship dimensions/')
+        info['dimension'] = 'end-carrier'
+        if (RP / 'biomes/elisar.client_biome.json').is_file():
+            problems.append('legacy build must not ship the custom client biome')
+        return
+    dimension = read(path).get('minecraft:dimension', {})
+    identifier = dimension.get('description', {}).get('identifier')
+    if identifier != 'riftworld:elisar':
+        problems.append('dimension identifier %r != riftworld:elisar' % (identifier,))
+    components = dimension.get('components', {})
+    if components.get('minecraft:generation', {}).get('generator_type') != 'void':
+        problems.append('custom dimension generation must be void')
+    height = components.get('minecraft:dimension_height', {})
+    min_y, height_range = height.get('min_y'), height.get('height_range')
+    if not isinstance(min_y, int) or min_y % 16 or min_y < -512:
+        problems.append('dimension min_y %r is invalid' % (min_y,))
+    if not isinstance(height_range, int) or height_range % 16 or not 16 <= height_range <= 1024:
+        problems.append('dimension height_range %r is invalid' % (height_range,))
+    if isinstance(min_y, int) and isinstance(height_range, int) and min_y + height_range > 512:
+        problems.append('dimension min_y + height_range > 512')
+    biome_id = components.get('minecraft:default_biome', {}).get('biome')
+    if biome_id != 'riftworld:elisar':
+        problems.append('dimension default biome %r != riftworld:elisar' % (biome_id,))
+    biome = BP / 'biomes/elisar.biome.json'
+    if not biome.is_file():
+        problems.append('missing server biome biomes/elisar.biome.json')
+    elif read(biome)['minecraft:biome']['description']['identifier'] != biome_id:
+        problems.append('server biome identifier does not match the dimension default biome')
+    client = RP / 'biomes/elisar.client_biome.json'
+    if not client.is_file():
+        problems.append('missing Elisar client biome')
+    elif read(client)['minecraft:client_biome']['description']['identifier'] != 'riftworld:elisar':
+        problems.append('Elisar client biome identifier mismatch')
+    if (RP / 'biomes/the_end.client_biome.json').is_file():
+        problems.append('modern build must not override the vanilla End client biome')
+    info['dimension'] = 'custom'
 
 
 def check_sounds():
@@ -191,7 +240,15 @@ def check_sounds():
     info['sounds'] = len(definitions)
 
 
-def main():
+def run(profile):
+    global BP, RP
+    suffix = '' if profile == 'modern' else '_legacy'
+    BP = ROOT / ('build/riftworld_BP' + suffix)
+    RP = ROOT / ('build/riftworld_RP' + suffix)
+    if not BP.is_dir() or not RP.is_dir():
+        return None
+    problems.clear()
+    info.clear()
     check_geometry()
     check_entities()
     check_behaviour_entities()
@@ -201,11 +258,27 @@ def main():
     check_sounds()
     check_fog()
     check_sky()
-    print(json.dumps(info, ensure_ascii=False))
-    if problems:
-        print('PROBLEMS %d' % len(problems))
-        for item in problems[:40]:
-            print(' -', item)
+    check_dimension()
+    return {'ok': not problems, 'info': dict(info), 'problems': list(problems)}
+
+
+def main():
+    results, failed = {}, False
+    for profile in ('modern', 'legacy'):
+        result = run(profile)
+        if result is None:
+            continue
+        results[profile] = result
+        if not result['ok']:
+            failed = True
+    print(json.dumps(results, ensure_ascii=False, indent=2))
+    if failed:
+        for profile, result in results.items():
+            if result['ok']:
+                continue
+            print('PROBLEMS (%s) %d' % (profile, len(result['problems'])))
+            for item in result['problems'][:40]:
+                print(' -', item)
         return 1
     print('QA OK')
     return 0

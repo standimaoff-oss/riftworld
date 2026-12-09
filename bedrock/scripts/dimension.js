@@ -1,14 +1,17 @@
 // Elisar as a real separate dimension.
 //
-// Bedrock has no data-driven dimensions (verified against the 1.26.70.3 vanilla
-// samples), therefore the End - a genuine dimension with its own sky, no
-// weather and no day cycle - is used as the carrier. This module builds a White
-// City in a remote corner of it and runs the portal, the return seal and fog.
+// Modern builds (1.26.50+) ship a data-driven void dimension, riftworld:elisar,
+// declared by behavior_packs/*/dimensions/elisar.json. Older engines have no
+// custom dimensions, so the same code falls back to the End, a genuine
+// dimension with its own sky, no weather and no day cycle, and builds the White
+// City in a remote corner of it. Both routes share the city builder, the portal,
+// the return seal and the fog.
 import { ItemStack, system, world } from '@minecraft/server';
-import { CITY_KEY, ELISAR, FOG_ID, FOG_TAG, RETURN_DIM_KEY, RETURN_KEY } from './const.js';
+import {
+  CITY_KEY, CUSTOM_DIMENSION, CUSTOM_ELISAR, ELISAR, FOG_ID, FOG_TAG, RETURN_DIM_KEY, RETURN_KEY,
+} from './const.js';
 import { actionBarKey, chance, distance, msg, safe } from './util.js';
 
-const ARRIVAL = { x: ELISAR.x + 0.5, y: ELISAR.y + 1, z: ELISAR.z + 26.5 };
 const SITE_RADIUS = 240;
 const TICKING_AREA = 'rw_elisar';
 // dx / dz are offsets of each structure's north-west corner from the plaza
@@ -42,9 +45,40 @@ export function endDimension() {
   return undefined;
 }
 
+// Present only when the behavior pack ships dimensions/elisar.json and the
+// engine is new enough to load it; otherwise getDimension throws.
+export function customDimension() {
+  try {
+    return world.getDimension(CUSTOM_DIMENSION);
+  } catch {
+    return undefined;
+  }
+}
+
+export function elisarDimension() {
+  return customDimension() || endDimension();
+}
+
+// Where the White City stands in the given dimension, or undefined when the
+// dimension is not an Elisar carrier.
+export function siteFor(dimension) {
+  if (!dimension) return undefined;
+  if (dimension.id === CUSTOM_DIMENSION) return CUSTOM_ELISAR;
+  if (dimension.id === 'minecraft:the_end') return ELISAR;
+  return undefined;
+}
+
+function cityKey(dimension) {
+  return dimension.id === CUSTOM_DIMENSION ? CITY_KEY + '_custom' : CITY_KEY;
+}
+
+function arrival(site) {
+  return { x: site.x + 0.5, y: site.y + 1, z: site.z + 26.5 };
+}
+
 export function inElisar(player) {
-  return player.dimension.id === 'minecraft:the_end'
-    && distance(player.location, { x: ELISAR.x, y: ELISAR.y, z: ELISAR.z }) < SITE_RADIUS;
+  const site = siteFor(player.dimension);
+  return !!site && distance(player.location, site) < SITE_RADIUS;
 }
 
 function command(dimension, text) {
@@ -85,17 +119,17 @@ function fillBlocks(dimension, x1, y1, z1, x2, y2, z2, block) {
   }, 1);
 }
 
-function platformLayer(dimension, half, y, block) {
-  const x1 = ELISAR.x - half, x2 = ELISAR.x + half - 1;
-  const z1 = ELISAR.z - half, z2 = ELISAR.z + half - 1;
+function platformLayer(dimension, site, half, y, block) {
+  const x1 = site.x - half, x2 = site.x + half - 1;
+  const z1 = site.z - half, z2 = site.z + half - 1;
   if (!fillCommand(dimension, x1, y, z1, x2, y, z2, block)) {
     fillBlocks(dimension, x1, y, z1, x2, y, z2, block);
   }
 }
 
-function rim(dimension, half, y, block) {
-  const x1 = ELISAR.x - half, x2 = ELISAR.x + half - 1;
-  const z1 = ELISAR.z - half, z2 = ELISAR.z + half - 1;
+function rim(dimension, site, half, y, block) {
+  const x1 = site.x - half, x2 = site.x + half - 1;
+  const z1 = site.z - half, z2 = site.z + half - 1;
   for (const [ax, ay, az, bx, by, bz] of [
     [x1, y, z1, x2, y, z1], [x1, y, z2, x2, y, z2],
     [x1, y, z1, x1, y, z2], [x2, y, z1, x2, y, z2],
@@ -106,10 +140,10 @@ function rim(dimension, half, y, block) {
   }
 }
 
-function supplies(dimension) {
+function supplies(dimension, site) {
   let chest;
   try {
-    chest = dimension.getBlock({ x: ELISAR.x + 8, y: ELISAR.y + 1, z: ELISAR.z + 26 })
+    chest = dimension.getBlock({ x: site.x + 8, y: site.y + 1, z: site.z + 26 })
       ?.getComponent('minecraft:inventory')?.container;
   } catch { chest = undefined; }
   if (!chest) return;
@@ -121,7 +155,7 @@ function supplies(dimension) {
   }
 }
 
-function spawnCitizens(dimension) {
+function spawnCitizens(dimension, site) {
   const citizens = [
     ['elisar_villager', 2, 4], ['elisar_villager', -3, 8], ['elisar_villager', 6, 2],
     ['elisar_guard', -7, 10], ['elisar_guard', 9, 12], ['elisar_archer', 0, 14],
@@ -129,48 +163,50 @@ function spawnCitizens(dimension) {
   ];
   for (const [type, dx, dz] of citizens) {
     try {
-      dimension.spawnEntity('riftworld:' + type, { x: ELISAR.x + dx, y: ELISAR.y + 2, z: ELISAR.z + dz });
+      dimension.spawnEntity('riftworld:' + type, { x: site.x + dx, y: site.y + 2, z: site.z + dz });
     } catch { /* no room, e.g. inside a building */ }
   }
 }
 
 export function buildCity(dimension, done) {
+  const site = siteFor(dimension) || ELISAR;
+  const key = cityKey(dimension);
   // Arrival pad first: the player may already be descending above the site.
-  platformLayer(dimension, 6, ELISAR.y, 'riftworld:temple_floor');
+  platformLayer(dimension, site, 6, site.y, 'riftworld:temple_floor');
   // A tapered root makes the plate read as a floating island, not a slab.
-  platformLayer(dimension, 44, ELISAR.y - 4, 'riftworld:gilded_ivory_marble');
-  platformLayer(dimension, 33, ELISAR.y - 6, 'riftworld:gilded_ivory_marble');
-  platformLayer(dimension, 22, ELISAR.y - 8, 'riftworld:elisar_bricks');
-  platformLayer(dimension, 11, ELISAR.y - 10, 'riftworld:elisar_bricks');
-  platformLayer(dimension, 48, ELISAR.y - 2, 'riftworld:gilded_ivory_marble');
-  platformLayer(dimension, 45, ELISAR.y - 1, 'riftworld:ivory_marble');
-  platformLayer(dimension, 40, ELISAR.y, 'riftworld:temple_floor');
-  rim(dimension, 40, ELISAR.y + 1, 'riftworld:elisar_bricks');
+  platformLayer(dimension, site, 44, site.y - 4, 'riftworld:gilded_ivory_marble');
+  platformLayer(dimension, site, 33, site.y - 6, 'riftworld:gilded_ivory_marble');
+  platformLayer(dimension, site, 22, site.y - 8, 'riftworld:elisar_bricks');
+  platformLayer(dimension, site, 11, site.y - 10, 'riftworld:elisar_bricks');
+  platformLayer(dimension, site, 48, site.y - 2, 'riftworld:gilded_ivory_marble');
+  platformLayer(dimension, site, 45, site.y - 1, 'riftworld:ivory_marble');
+  platformLayer(dimension, site, 40, site.y, 'riftworld:temple_floor');
+  rim(dimension, site, 40, site.y + 1, 'riftworld:elisar_bricks');
   let index = 0;
   const pending = BUILDINGS.map(([name, dx, dz]) => () => {
     try {
       world.structureManager.place('riftworld:' + name, dimension,
-        { x: ELISAR.x + dx, y: ELISAR.y + 1, z: ELISAR.z + dz }, { includeEntities: false });
+        { x: site.x + dx, y: site.y + 1, z: site.z + dz }, { includeEntities: false });
     } catch (error) {
       console.warn('[riftworld:city] ' + name + ': ' + error);
     }
   });
   pending.push(() => {
     try {
-      dimension.getBlock({ x: ELISAR.x, y: ELISAR.y + 1, z: ELISAR.z + 33 })?.setType('riftworld:rift_return');
-      dimension.getBlock({ x: ELISAR.x + 8, y: ELISAR.y + 1, z: ELISAR.z + 26 })?.setType('minecraft:chest');
+      dimension.getBlock({ x: site.x, y: site.y + 1, z: site.z + 33 })?.setType('riftworld:rift_return');
+      dimension.getBlock({ x: site.x + 8, y: site.y + 1, z: site.z + 26 })?.setType('minecraft:chest');
     } catch { /* ignore */ }
-    supplies(dimension);
-    spawnCitizens(dimension);
-    world.setDynamicProperty(CITY_KEY, true);
+    supplies(dimension, site);
+    spawnCitizens(dimension, site);
+    world.setDynamicProperty(key, true);
     command(dimension, 'tickingarea remove ' + TICKING_AREA);
   });
   for (const [dx, dz] of LANTERNS) {
     pending.push(() => {
       try {
-        dimension.getBlock({ x: ELISAR.x + dx, y: ELISAR.y + 1, z: ELISAR.z + dz })?.setType('riftworld:ivory_marble');
-        dimension.getBlock({ x: ELISAR.x + dx, y: ELISAR.y + 2, z: ELISAR.z + dz })?.setType('riftworld:ivory_marble');
-        dimension.getBlock({ x: ELISAR.x + dx, y: ELISAR.y + 3, z: ELISAR.z + dz })?.setType('riftworld:elisar_lantern');
+        dimension.getBlock({ x: site.x + dx, y: site.y + 1, z: site.z + dz })?.setType('riftworld:ivory_marble');
+        dimension.getBlock({ x: site.x + dx, y: site.y + 2, z: site.z + dz })?.setType('riftworld:ivory_marble');
+        dimension.getBlock({ x: site.x + dx, y: site.y + 3, z: site.z + dz })?.setType('riftworld:elisar_lantern');
       } catch { /* ignore */ }
     });
   }
@@ -201,17 +237,19 @@ export function popFog(player) {
 }
 
 export function travelToElisar(player) {
-  const dimension = endDimension();
+  const dimension = elisarDimension();
   if (!dimension) {
     actionBarKey(player, 'rw.msg.no_dimension');
     return false;
   }
+  const site = siteFor(dimension) || ELISAR;
+  const spawn = arrival(site);
   try {
     player.setDynamicProperty(RETURN_KEY, player.location);
     player.setDynamicProperty(RETURN_DIM_KEY, player.dimension.id);
   } catch { /* properties unavailable */ }
   try {
-    player.teleport({ x: ARRIVAL.x, y: ELISAR.y + 16, z: ARRIVAL.z }, { dimension, checkForBlocks: false });
+    player.teleport({ x: spawn.x, y: site.y + 16, z: spawn.z }, { dimension, checkForBlocks: false });
     player.addEffect('slow_falling', 600);
   } catch (error) {
     msg(player, '§cRiftworld: ' + error);
@@ -219,10 +257,10 @@ export function travelToElisar(player) {
   }
   actionBarKey(player, 'rw.msg.travelling');
   // Load the whole site while it is being built, then release the chunks again.
-  command(dimension, `tickingarea add circle ${ELISAR.x} ${ELISAR.y} ${ELISAR.z} 3 ${TICKING_AREA}`);
+  command(dimension, `tickingarea add circle ${site.x} ${site.y} ${site.z} 3 ${TICKING_AREA}`);
   const finish = () => {
     try {
-      player.teleport(ARRIVAL, { dimension, checkForBlocks: false });
+      player.teleport(spawn, { dimension, checkForBlocks: false });
       player.addEffect('slow_falling', 1);
       pushFog(player);
       player.onScreenDisplay.setTitle({ translate: 'rw.title.elisar' });
@@ -231,7 +269,7 @@ export function travelToElisar(player) {
     } catch { /* player left */ }
   };
   system.runTimeout(() => {
-    if (world.getDynamicProperty(CITY_KEY) === true) {
+    if (world.getDynamicProperty(cityKey(dimension)) === true) {
       finish();
     } else {
       buildCity(dimension, finish);
@@ -240,9 +278,9 @@ export function travelToElisar(player) {
   // Safety net: if the city could not be built, the player is sent home instead
   // of dropping into the void.
   system.runTimeout(() => {
-    if (world.getDynamicProperty(CITY_KEY) === true) return;
+    if (world.getDynamicProperty(cityKey(dimension)) === true) return;
     try {
-      if (player.dimension.id !== 'minecraft:the_end') return;
+      if (player.dimension.id !== dimension.id) return;
       popFog(player);
       const stored = player.getDynamicProperty(RETURN_KEY);
       if (stored && typeof stored === 'object') player.teleport(stored);
@@ -254,15 +292,32 @@ export function travelToElisar(player) {
 
 function fogTick() {
   for (const player of world.getAllPlayers()) {
-    if (inElisar(player)) pushFog(player);
-    else popFog(player);
+    const site = siteFor(player.dimension);
+    if (!site) {
+      popFog(player);
+      continue;
+    }
+    const horizontal = Math.hypot(player.location.x - site.x, player.location.z - site.z);
+    if (horizontal < SITE_RADIUS) {
+      // The void dimension has no floor: never let a visitor fall out of it.
+      if (player.location.y < site.y - 80) {
+        try {
+          player.teleport(arrival(site), { dimension: player.dimension, checkForBlocks: false });
+          player.addEffect('slow_falling', 400);
+        } catch { /* ignore */ }
+      }
+      pushFog(player);
+    } else {
+      popFog(player);
+    }
   }
 }
 
 export function registerDimension() {
   system.runInterval(safe('fog', fogTick), 40);
   // The End spawns endermen on any dark surface. The White City is lit and
-  // warded: any that appear inside the city are quietly removed.
+  // warded: any that appear inside the city are quietly removed. The custom
+  // dimension has no natural spawns, so the ward is a no-op there.
   system.runInterval(safe('ward', () => {
     const dimension = endDimension();
     if (!dimension || world.getDynamicProperty(CITY_KEY) !== true) return;
