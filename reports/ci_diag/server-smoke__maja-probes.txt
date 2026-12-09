@@ -36,9 +36,9 @@ Allowing AI: the anchor must actually move while the area is clear.
 Modified entity data of El Gran Maja
 
 Before motion: El Gran Maja has the following entity data: [0.5d, 200.0d, 0.5d]
-After motion: El Gran Maja has the following entity data: [-3.336292694759675d, 172.80000000000058d, 49.07709924157141d]
-Breach before: El Gran Maja has the following entity data: [0.5005539297050823d, 60.32d, 1.0836873287081992d]
-Breach after: El Gran Maja has the following entity data: [0.5631700289745415d, 76.67451200767732d, 54.39828888656994d]
+After motion: El Gran Maja has the following entity data: [6.888469455822015d, 173.76000000000056d, 42.530902537999005d]
+Breach before: El Gran Maja has the following entity data: [0.5023687532003012d, 60.32d, 1.0219946283202384d]
+Breach after: El Gran Maja has the following entity data: [2.287648588013381d, 76.87234321748252d, 54.31772254838516d]
 Modified entity data of El Gran Maja
 
 Teleported El Gran Maja to 0.500000, 200.000000, 0.500000
