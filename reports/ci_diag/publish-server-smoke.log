@@ -1,18 +1,18 @@
-run 48328718109 / job server-smoke / ветвь arena/bb840fa6-riftworld
+run 48297804535 / job server-smoke / ветвь arena/bb840fa6-riftworld
 == содержимое ci-out ==
 total 1352
-drwxr-xr-x  2 runner runner    4096 Dec  9 14:55 .
-drwxr-xr-x 15 runner runner    4096 Dec  9 14:53 ..
--rw-r--r--  1 runner runner    2421 Dec  9 14:55 deep-ocean.txt
--rw-r--r--  1 runner runner     134 Dec  9 14:54 done.txt
--rw-r--r--  1 runner runner       0 Dec  9 14:54 errors.txt
--rw-r--r--  1 runner runner    2751 Dec  9 14:54 fauna-server-probes.txt
--rw-r--r--  1 runner runner 1194931 Dec  9 14:53 installer.log
--rw-r--r--  1 runner runner   11340 Dec  9 14:54 latest.log
--rw-r--r--  1 runner runner    1577 Dec  9 14:54 maja-probes.txt
--rw-r--r--  1 runner runner     222 Dec  9 14:54 mods.txt
--rw-r--r--  1 runner runner     210 Dec  9 14:54 ocean-wreck.txt
--rw-r--r--  1 runner runner    1343 Dec  9 14:54 report_server.md
--rw-r--r--  1 runner runner   43595 Dec  9 14:55 server-smoke-console-tail.log
--rw-r--r--  1 runner runner   87029 Dec  9 14:55 server-smoke-server-tail.log
--rw-r--r--  1 runner runner     491 Dec  9 14:54 tps.txt
+drwxr-xr-x  2 runner runner    4096 Dec  9 12:09 .
+drwxr-xr-x 15 runner runner    4096 Dec  9 12:07 ..
+-rw-r--r--  1 runner runner    2427 Dec  9 12:09 deep-ocean.txt
+-rw-r--r--  1 runner runner     134 Dec  9 12:07 done.txt
+-rw-r--r--  1 runner runner       0 Dec  9 12:07 errors.txt
+-rw-r--r--  1 runner runner    2752 Dec  9 12:08 fauna-server-probes.txt
+-rw-r--r--  1 runner runner 1194777 Dec  9 12:07 installer.log
+-rw-r--r--  1 runner runner   11480 Dec  9 12:07 latest.log
+-rw-r--r--  1 runner runner    1623 Dec  9 12:07 maja-probes.txt
+-rw-r--r--  1 runner runner     222 Dec  9 12:07 mods.txt
+-rw-r--r--  1 runner runner     210 Dec  9 12:08 ocean-wreck.txt
+-rw-r--r--  1 runner runner    1343 Dec  9 12:07 report_server.md
+-rw-r--r--  1 runner runner   43600 Dec  9 12:09 server-smoke-console-tail.log
+-rw-r--r--  1 runner runner   87173 Dec  9 12:09 server-smoke-server-tail.log
+-rw-r--r--  1 runner runner     491 Dec  9 12:07 tps.txt
