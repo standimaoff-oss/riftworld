@@ -137,6 +137,11 @@ function spawnCitizens(dimension) {
 export function buildCity(dimension, done) {
   // Arrival pad first: the player may already be descending above the site.
   platformLayer(dimension, 6, ELISAR.y, 'riftworld:temple_floor');
+  // A tapered root makes the plate read as a floating island, not a slab.
+  platformLayer(dimension, 44, ELISAR.y - 4, 'riftworld:gilded_ivory_marble');
+  platformLayer(dimension, 33, ELISAR.y - 6, 'riftworld:gilded_ivory_marble');
+  platformLayer(dimension, 22, ELISAR.y - 8, 'riftworld:elisar_bricks');
+  platformLayer(dimension, 11, ELISAR.y - 10, 'riftworld:elisar_bricks');
   platformLayer(dimension, 48, ELISAR.y - 2, 'riftworld:gilded_ivory_marble');
   platformLayer(dimension, 45, ELISAR.y - 1, 'riftworld:ivory_marble');
   platformLayer(dimension, 40, ELISAR.y, 'riftworld:temple_floor');
@@ -256,6 +261,24 @@ function fogTick() {
 
 export function registerDimension() {
   system.runInterval(safe('fog', fogTick), 40);
+  // The End spawns endermen on any dark surface. The White City is lit and
+  // warded: any that appear inside the city are quietly removed.
+  system.runInterval(safe('ward', () => {
+    const dimension = endDimension();
+    if (!dimension || world.getDynamicProperty(CITY_KEY) !== true) return;
+    let intruders = [];
+    try {
+      intruders = dimension.getEntities({
+        location: { x: ELISAR.x, y: ELISAR.y, z: ELISAR.z }, maxDistance: 130, type: 'minecraft:enderman',
+      });
+    } catch { return; }
+    for (const enderman of intruders) {
+      try {
+        dimension.spawnParticle('minecraft:endrod', enderman.location);
+        enderman.remove();
+      } catch { /* already gone */ }
+    }
+  }), 100);
   system.runInterval(safe('city-ambience', () => {
     for (const player of world.getAllPlayers()) {
       if (!inElisar(player)) continue;

@@ -100,6 +100,12 @@ def manifest(bp, rp):
 
 def sounds(rp):
     entries = {}
+    ambient = ASSETS_PORT / 'elisar_ambient.ogg'
+    if ambient.is_file():
+        copy(ambient, rp / 'sounds/riftworld/elisar_ambient.ogg')
+        entries['riftworld.elisar_ambient'] = {'category': 'ambient',
+                                               'sounds': [{'name': 'sounds/riftworld/elisar_ambient', 'volume': 0.65,
+                                                           'stream': True, 'load_on_low_memory': False}]}
     for key, source in SOUNDS.items():
         src = ASSETS / 'sounds' / (source + '.ogg')
         if not src.is_file():
@@ -109,6 +115,46 @@ def sounds(rp):
                                        'sounds': [{'name': 'sounds/riftworld/' + key, 'volume': 0.9, 'stream': False}]}
     write(rp / 'texts/languages.json', ['en_US', 'ru_RU'])
     write(rp / 'sounds/sound_definitions.json', {'format_version': '1.14.0', 'sound_definitions': entries})
+
+
+ASSETS_PORT = Path(__file__).parent / 'assets'
+
+
+def sky(rp):
+    """Elisar sky for the carrier dimension.
+
+    Bedrock add-ons cannot add dimensions, but a resource pack can override the
+    client biome of an existing dimension. The End therefore gets the pale,
+    warm Elisar sky, our fog, our ambient bed and no End music.
+    """
+    write(rp / 'atmospherics/elisar_atmospherics.json', {
+        'format_version': '1.21.40',
+        'minecraft:atmosphere_settings': {
+            'description': {'identifier': 'riftworld:elisar_atmospherics'},
+            'sky_zenith_color': {'0.0': [240, 230, 212], '1.0': [240, 230, 212]},
+            'sky_horizon_color': {'0.0': [255, 249, 238], '1.0': [255, 249, 238]},
+            'horizon_blend_stops': {'min': 0.0, 'start': 1.0, 'mie_start': 0.5, 'max': 0.25},
+            'rayleigh_strength': {'0.0': 20.0, '1.0': 20.0},
+            'sun_mie_strength': {'0.0': 12.0, '1.0': 12.0},
+            'moon_mie_strength': {'0.0': 4.0, '1.0': 4.0},
+            'sun_glare_shape': {'0.0': 0.6, '1.0': 0.6},
+        },
+    })
+    write(rp / 'biomes/the_end.client_biome.json', {
+        'format_version': '1.21.40',
+        'minecraft:client_biome': {
+            'description': {'identifier': 'minecraft:the_end'},
+            'components': {
+                'minecraft:sky_color': {'sky_color': '#f4ecdf'},
+                'minecraft:fog_appearance': {'fog_identifier': 'riftworld:elisar'},
+                'minecraft:atmosphere_identifier': {'atmosphere_identifier': 'riftworld:elisar_atmospherics'},
+                'minecraft:lighting_identifier': {'lighting_identifier': 'minecraft:default_lighting'},
+                'minecraft:water_appearance': {'surface_color': '#cfe3e6'},
+                'minecraft:ambient_sounds': {'loop': 'riftworld.elisar_ambient'},
+                'minecraft:biome_music': {'music_definition': ''},
+            },
+        },
+    })
 
 
 def fog(rp):
@@ -308,6 +354,7 @@ def package(bp, rp):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--big-structures', action='store_true', help='include every Java structure (large pack)')
+    parser.add_argument('--no-end-sky', action='store_true', help='keep the vanilla End sky (skip the client biome override)')
     args = parser.parse_args()
     clean(BUILD)
     bp, rp = BUILD / 'riftworld_BP', BUILD / 'riftworld_RP'
@@ -324,6 +371,8 @@ def main():
     copy_scripts(bp)
     sounds(rp)
     fog(rp)
+    if not args.no_end_sky:
+        sky(rp)
     texts(bp, rp, catalog, items, entities, eggs)
     icons(bp, rp)
     report = validate(bp, rp, catalog, catalog, items, entities, eggs, structures, skipped)

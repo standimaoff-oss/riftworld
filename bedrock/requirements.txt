@@ -1,2 +1,5 @@
 Pillow==11.3.0
 nbtlib==2.0.4
+# только для повторной генерации фонового эмбиента (bedrock/ambient.py)
+numpy==2.4.6
+soundfile==0.14.0

@@ -155,6 +155,33 @@ def check_fog():
     info['fogs'] = len(definitions)
 
 
+def check_sky():
+    ends = RP / 'biomes/the_end.client_biome.json'
+    if not ends.is_file():
+        info['end_sky'] = 'disabled'
+        return
+    desc = read(ends)['minecraft:client_biome']
+    components = desc['components']
+    fog_id = components['minecraft:fog_appearance']['fog_identifier']
+    atmosphere_id = components['minecraft:atmosphere_identifier']['atmosphere_identifier']
+    fogs = {read(p)['minecraft:fog_settings']['description']['identifier'] for p in (RP / 'fogs').glob('*.json')}
+    atmospheres = {read(p)['minecraft:atmosphere_settings']['description']['identifier'] for p in (RP / 'atmospherics').glob('*.json')}
+    if fog_id not in fogs:
+        problems.append('Elisar sky references missing fog ' + fog_id)
+    if atmosphere_id not in atmospheres:
+        problems.append('Elisar sky references missing atmosphere ' + atmosphere_id)
+    loop = components.get('minecraft:ambient_sounds', {}).get('loop')
+    if loop:
+        definitions = read(RP / 'sounds/sound_definitions.json')['sound_definitions']
+        if loop not in definitions:
+            problems.append('Elisar sky references missing ambient sound ' + loop)
+        else:
+            for sound in definitions[loop]['sounds']:
+                if not (RP / (sound['name'] + '.ogg')).is_file():
+                    problems.append('missing ambient file ' + sound['name'])
+    info['end_sky'] = 'on'
+
+
 def check_sounds():
     definitions = read(RP / 'sounds/sound_definitions.json')['sound_definitions']
     for key, body in definitions.items():
@@ -173,6 +200,7 @@ def main():
     check_texts()
     check_sounds()
     check_fog()
+    check_sky()
     print(json.dumps(info, ensure_ascii=False))
     if problems:
         print('PROBLEMS %d' % len(problems))
