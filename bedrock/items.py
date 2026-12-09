@@ -16,9 +16,20 @@ VANILLA_TAGS = {'minecraft:planks': ['minecraft:' + w + '_planks' for w in
                 'minecraft:wool': ['minecraft:' + x + '_wool' for x in ('white', 'orange', 'magenta', 'light_blue', 'yellow',
                        'lime','pink','gray','light_gray','cyan','purple','blue','brown','green','red','black')]}
 ALIASES = {'minecraft:quartz_block': 'minecraft:quartz_block', 'minecraft:golden_horse_armor': 'minecraft:golden_horse_armor',
-           'minecraft:stone_bricks': 'minecraft:stonebrick', 'minecraft:mossy_stone_bricks': 'minecraft:mossy_stonebrick',
            'minecraft:glow_ink_sac': 'minecraft:glow_ink_sac', 'minecraft:dried_kelp_block': 'minecraft:dried_kelp_block',
            'minecraft:melon_slice': 'minecraft:melon_slice', 'minecraft:slime_ball': 'minecraft:slime_ball'}
+# Bedrock renamed vanilla ids over time; each build targets its own window.
+# chain -> iron_chain (1.26.10+), map -> empty_map (Bedrock never had "map").
+PROFILE_RENAMES = {
+    'modern': {'minecraft:chain': 'minecraft:iron_chain', 'minecraft:map': 'minecraft:empty_map'},
+    'legacy': {'minecraft:map': 'minecraft:empty_map'},
+}
+PROFILE = 'modern'
+
+
+def set_profile(profile):
+    global PROFILE
+    PROFILE = profile
 HAND_ITEMS = {'rift_atlas', 'resonance_stone', 'dragon_whistle', 'astral_prism', 'crystal_barrage',
               'crystal_aegis', 'elisar_shield', 'elisar_guard_shield', 'castle_compass'}
 EXTRA = {'rift_atlas': 'item/resonance_stone', 'rift_bow_ammo': 'item/porcelain_feather'}
@@ -129,6 +140,7 @@ def build_items(bp, rp, blocks, eggs):
 
 def clean_item(s, available):
     item = ALIASES.get(s, s)
+    item = PROFILE_RENAMES[PROFILE].get(item, item)
     if not item.startswith(NS) or item in available:
         return item
     return None

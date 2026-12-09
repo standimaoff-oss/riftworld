@@ -88,7 +88,7 @@ function placeWreck() {
         for (const player of world.getAllPlayers()) {
           if (distance(player.location, { x: site.x, y: site.floor, z: site.z }) < 160) {
             actionBarKey(player, 'rw.msg.wreck');
-            try { player.playSound('riftworld.elisar_smelting', { volume: 0.4, pitch: 0.6 }); } catch { /* ignore */ }
+            try { player.playSound('riftworld.smelting', { volume: 0.4, pitch: 0.6 }); } catch { /* ignore */ }
           }
         }
       }

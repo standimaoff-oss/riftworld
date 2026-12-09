@@ -144,7 +144,7 @@ const handlers = {
   morgrath_scythe(player) {
     if (!once(player, 'rw:cd_scythe', 40)) return;
     sweep(player, 5, 13);
-    try { player.playSound('riftworld.elisar_hammer', { volume: 0.7, pitch: 0.7 }); } catch { /* ignore */ }
+    try { player.playSound('riftworld.hammer', { volume: 0.7, pitch: 0.7 }); } catch { /* ignore */ }
   },
   crystal_katar(player) {
     sweep(player, 3.4, 7);

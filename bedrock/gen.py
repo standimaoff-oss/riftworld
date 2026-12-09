@@ -15,6 +15,9 @@ from pathlib import Path
 from blocks import build_blocks
 from common import ASSETS, DATA, ENGINE, NS, ROOT, VERSION, BP_UUID, RP_UUID, copy, read, write
 from entities import build_entities
+import items as items_module
+import ships as ships_module
+import structures as structures_module
 from items import build_items, build_loot, build_recipes
 from ships import build_ships
 from structures import build_structures
@@ -449,6 +452,9 @@ def build(profile, args):
     bp, rp = BUILD / ('riftworld_BP' + suffix), BUILD / ('riftworld_RP' + suffix)
     bp.mkdir(parents=True); rp.mkdir(parents=True)
     manifest(bp, rp, profile)
+    items_module.set_profile(profile)
+    structures_module.set_profile(profile)
+    ships_module.set_profile(profile)
     catalog, block_stats = build_blocks(bp, rp)
     entities, eggs = build_entities(bp, rp)
     items = build_items(bp, rp, catalog, eggs)

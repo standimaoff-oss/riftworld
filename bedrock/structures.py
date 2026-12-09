@@ -48,7 +48,7 @@ VANILLA = {
                                                             'extinguished': str(p.get('lit', 'true')) == 'false'}),
     'minecraft:lantern': ('minecraft:lantern', lambda p: {'hanging': bool(p.get('hanging', False))}),
     'minecraft:lectern': ('minecraft:lectern', lambda p: {CARD: str(p.get('facing', 'north'))}),
-    'minecraft:chain': ('minecraft:chain', lambda p: {AXIS: str(p.get('axis', 'y'))}),
+    # chain was renamed to iron_chain in 1.26.10; handled per build in vanilla_map.
     'minecraft:vine': ('minecraft:vine', lambda p: {'vine_direction_bits': sum(v for k, v in WALL_BITS.items() if p.get(k) == 'true')}),
     'minecraft:oak_leaves': ('minecraft:oak_leaves', lambda p: {'persistent_bit': str(p.get('persistent', 'false')) == 'true', 'update_bit': False}),
     'minecraft:light_blue_stained_glass': ('minecraft:light_blue_stained_glass', None),
@@ -78,7 +78,18 @@ VANILLA = {
 }
 
 
+PROFILE = 'modern'
+CHAIN = {'modern': 'minecraft:iron_chain', 'legacy': 'minecraft:chain'}
+
+
+def set_profile(profile):
+    global PROFILE
+    PROFILE = profile
+
+
 def vanilla_map(name, p):
+    if name == 'minecraft:chain':
+        return CHAIN[PROFILE], {AXIS: str(p.get('axis', 'y'))}
     if name in VANILLA:
         entry = VANILLA[name]
         if entry is None:

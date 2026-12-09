@@ -384,7 +384,7 @@ def mob_components(name, stats, bp, fish):
                                                {'test':'has_equipment','domain':'hand','subject':'other','value':NS+'dragon_saddle'}]},
                            'event':NS+'saddle','target':'self'}}]}}
         groups['saddled']={'minecraft:rideable':{'seat_count':1,'family_types':['player'],'interact_text':'action.interact.ride.horse',
-                                               'seats':{'position':[0,2.8,.6]}},'minecraft:is_saddled':{},
+                                               'seats':[{'position':[0,2.8,.6]}]},'minecraft:is_saddled':{},
                            'minecraft:input_air_control':{'max_turn':40},
                            'minecraft:behavior.controlled_by_player':{'priority':0,'mount_speed_multiplier':1.2}}
         events[NS+'tamed']={'add':{'component_groups':['tamed']},'remove':{'component_groups':['wild']}}

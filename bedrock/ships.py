@@ -36,6 +36,15 @@ class Grid:
         return layer0, layer1
 
 
+PROFILE = 'modern'
+CHAIN = {'modern': 'minecraft:iron_chain', 'legacy': 'minecraft:chain'}
+
+
+def set_profile(profile):
+    global PROFILE
+    PROFILE = profile
+
+
 def half_width(x, broken=False):
     norm = (x - 16.2) / 16.2
     if broken and 15 <= x <= 18:
@@ -102,7 +111,7 @@ def build(variant):
                     continue
                 g.put(mast, y, z, 'riftworld:elisar_plaster' if y in (DECK + 4, yard - 1) else 'minecraft:white_wool')
         for z in (2, 12):
-            g.put(mast, DECK + 5, z, 'minecraft:chain', pillar_axis='y')
+            g.put(mast, DECK + 5, z, CHAIN[PROFILE], pillar_axis='y')
     # deck furniture and light
     g.put(3, DECK + 1, 7, 'riftworld:elisar_lantern')
     g.put(29, DECK + 2, 7, 'riftworld:elisar_lantern')
