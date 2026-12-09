@@ -1,594 +1,597 @@
-[09Dec2026 12:07:20.726] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.23, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
-[09Dec2026 12:07:20.730] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
-[09Dec2026 12:07:20.834] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/riftworld/riftworld/ci/server/config/fml.toml is not correct. Correcting
-[09Dec2026 12:07:20.836] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
-[09Dec2026 12:07:20.836] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
-[09Dec2026 12:07:20.836] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
-[09Dec2026 12:07:20.837] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
-[09Dec2026 12:07:20.876] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
-[09Dec2026 12:07:20.924] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/work/riftworld/riftworld/ci/server/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
-[09Dec2026 12:07:21.145] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/work/riftworld/riftworld/ci/server/libraries/net/minecraftforge/fmlcore/1.20.1-47.4.23/fmlcore-1.20.1-47.4.23.jar is missing mods.toml file
-[09Dec2026 12:07:21.147] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/work/riftworld/riftworld/ci/server/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.4.23/javafmllanguage-1.20.1-47.4.23.jar is missing mods.toml file
-[09Dec2026 12:07:21.148] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/work/riftworld/riftworld/ci/server/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.4.23/lowcodelanguage-1.20.1-47.4.23.jar is missing mods.toml file
-[09Dec2026 12:07:21.149] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/work/riftworld/riftworld/ci/server/libraries/net/minecraftforge/mclanguage/1.20.1-47.4.23/mclanguage-1.20.1-47.4.23.jar is missing mods.toml file
-[09Dec2026 12:07:21.192] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
-[09Dec2026 12:07:22.737] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
-[09Dec2026 12:07:29.006] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.23, for MC 1.20.1 with MCP 20230612.114412
-[09Dec2026 12:07:29.012] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.4.23 Initialized
-[09Dec2026 12:07:29.945] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/riftworld/riftworld/ci/server/config/riftworld-maja.toml is not correct. Correcting
-[09Dec2026 12:07:29.946] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key maja was corrected from null to its default, SimpleCommentedConfig:{}. 
-[09Dec2026 12:07:29.947] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key maja.allowIslandEating was corrected from null to its default, true. 
-[09Dec2026 12:07:30.345] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
-[09Dec2026 12:07:30.853] [riftworld-blacktide-warmup/INFO] [RiftWorld/Blacktide/]: Loaded blacktide.nbt (248x176x228) in 885 ms
-[09Dec2026 12:07:30.978] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.23 Target: 47.4.28
-[09Dec2026 12:07:31.697] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
-[09Dec2026 12:07:31.746] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/riftworld/riftworld/ci/server/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23103!/assets/.mcassetsroot' uses unexpected schema
-[09Dec2026 12:07:31.749] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/riftworld/riftworld/ci/server/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23103!/data/.mcassetsroot' uses unexpected schema
-[09Dec2026 12:07:33.864] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 7 recipes
-[09Dec2026 12:07:34.033] [main/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1271 advancements
-[09Dec2026 12:07:34.674] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.20.1
-[09Dec2026 12:07:34.674] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Loading properties
-[09Dec2026 12:07:34.675] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Default game type: CREATIVE
-[09Dec2026 12:07:34.675] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
-[09Dec2026 12:07:34.795] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting Minecraft server on *:25565
-[09Dec2026 12:07:34.823] [Server thread/INFO] [net.minecraft.server.network.ServerConnectionListener/]: Using epoll channel type
-[09Dec2026 12:07:34.911] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[09Dec2026 12:07:34.912] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: The server will make no attempt to authenticate usernames. Beware.
-[09Dec2026 12:07:34.912] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[09Dec2026 12:07:34.913] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: To change this, set "online-mode" to "true" in the server.properties file.
-[09Dec2026 12:07:34.936] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file ./world/serverconfig/forge-server.toml is not correct. Correcting
-[09Dec2026 12:07:34.936] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
-[09Dec2026 12:07:34.936] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
-[09Dec2026 12:07:34.937] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
-[09Dec2026 12:07:34.937] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
-[09Dec2026 12:07:34.937] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
-[09Dec2026 12:07:34.937] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
-[09Dec2026 12:07:34.938] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
-[09Dec2026 12:07:34.938] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
-[09Dec2026 12:07:34.938] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
-[09Dec2026 12:07:34.982] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Preparing level "world"
-[09Dec2026 12:07:35.756] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
-[09Dec2026 12:07:36.616] [Worker-Main-1/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
-[09Dec2026 12:07:36.619] [Worker-Main-3/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
-[09Dec2026 12:07:36.758] [Worker-Main-1/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
-[09Dec2026 12:07:37.258] [Worker-Main-3/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 19%
-[09Dec2026 12:07:37.757] [Worker-Main-1/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 47%
-[09Dec2026 12:07:38.258] [Worker-Main-2/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 86%
-[09Dec2026 12:07:38.415] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 2658 ms
-[09Dec2026 12:07:38.416] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (3.481s)! For help, type "help"
-[09Dec2026 12:07:38.416] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting remote control listener
-[09Dec2026 12:07:38.422] [Server thread/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Listener started
-[09Dec2026 12:07:38.422] [Server thread/INFO] [net.minecraft.server.rcon.thread.RconThread/]: RCON running on 0.0.0.0:25575
-[09Dec2026 12:07:38.453] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
-[09Dec2026 12:07:40.144] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:40.149] [RCON Client /127.0.0.1 #2/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:40.216] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:40.221] [RCON Client /127.0.0.1 #3/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:45.383] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:45.389] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Marked [-5, -11] chunks in minecraft:overworld from [-5, -11] to [5, 11] to be force loaded]
-[09Dec2026 12:07:45.390] [RCON Client /127.0.0.1 #4/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:45.503] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:45.571] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new El Gran Maja]
-[09Dec2026 12:07:45.613] [RCON Client /127.0.0.1 #5/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:45.729] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:45.749] [RCON Client /127.0.0.1 #6/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:45.831] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:45.842] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Changed the block at 0, 200, 155]
-[09Dec2026 12:07:45.845] [RCON Client /127.0.0.1 #7/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:45.928] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:45.932] [RCON Client /127.0.0.1 #8/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.024] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.026] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Changed the block at 0, 200, 155]
-[09Dec2026 12:07:46.027] [RCON Client /127.0.0.1 #9/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.100] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.102] [RCON Client /127.0.0.1 #10/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.168] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.171] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Changed the block at 0, 200, 155]
-[09Dec2026 12:07:46.172] [RCON Client /127.0.0.1 #11/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.231] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.232] [RCON Client /127.0.0.1 #12/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.287] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.302] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Changed the block at 0, 200, 155]
-[09Dec2026 12:07:46.305] [RCON Client /127.0.0.1 #13/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.358] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.359] [RCON Client /127.0.0.1 #14/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.421] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.423] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Changed the block at 0, 200, 155]
-[09Dec2026 12:07:46.423] [RCON Client /127.0.0.1 #15/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.478] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.481] [RCON Client /127.0.0.1 #16/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.543] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.545] [RCON Client /127.0.0.1 #17/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.598] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.599] [RCON Client /127.0.0.1 #18/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.653] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Changed the block at 0, 200, 155]
-[09Dec2026 12:07:46.661] [RCON Client /127.0.0.1 #19/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.723] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.725] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Set the world border to 300.0 block(s) wide]
-[09Dec2026 12:07:46.725] [RCON Client /127.0.0.1 #20/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.788] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.789] [RCON Client /127.0.0.1 #21/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.844] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.845] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Set the world border to 59999968.0 block(s) wide]
-[09Dec2026 12:07:46.846] [RCON Client /127.0.0.1 #22/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.912] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.913] [RCON Client /127.0.0.1 #23/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:46.981] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:46.983] [RCON Client /127.0.0.1 #24/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:47.038] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:47.040] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Modified entity data of El Gran Maja]
-[09Dec2026 12:07:47.041] [RCON Client /127.0.0.1 #25/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:52.097] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:52.098] [RCON Client /127.0.0.1 #26/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:52.179] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:52.181] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Modified entity data of El Gran Maja]
-[09Dec2026 12:07:52.181] [RCON Client /127.0.0.1 #27/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:52.228] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:52.232] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported El Gran Maja to 0.500000, 60.000000, 0.500000]
-[09Dec2026 12:07:52.233] [RCON Client /127.0.0.1 #28/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:52.287] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:52.288] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Modified entity data of El Gran Maja]
-[09Dec2026 12:07:52.289] [RCON Client /127.0.0.1 #29/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:52.345] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:52.346] [RCON Client /127.0.0.1 #30/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:57.403] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:57.406] [RCON Client /127.0.0.1 #31/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:57.492] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:57.493] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Modified entity data of El Gran Maja]
-[09Dec2026 12:07:57.494] [RCON Client /127.0.0.1 #32/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:57.545] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:57.547] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported El Gran Maja to 0.500000, 200.000000, 0.500000]
-[09Dec2026 12:07:57.547] [RCON Client /127.0.0.1 #33/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:57.609] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:57.610] [RCON Client /127.0.0.1 #34/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:57.696] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:57.697] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Gamerule doMobLoot is now set to: true]
-[09Dec2026 12:07:57.697] [RCON Client /127.0.0.1 #35/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:57.754] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:57.756] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Liopleurodon]
-[09Dec2026 12:07:57.756] [RCON Client /127.0.0.1 #36/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:57.810] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:57.821] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Liopleurodon]
-[09Dec2026 12:07:57.822] [RCON Client /127.0.0.1 #37/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:57.881] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:57.884] [RCON Client /127.0.0.1 #38/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:57.946] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:57.948] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Liopleurodon Tooth]
-[09Dec2026 12:07:57.948] [RCON Client /127.0.0.1 #39/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:58.005] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:58.007] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Silver Sea Serpent]
-[09Dec2026 12:07:58.007] [RCON Client /127.0.0.1 #40/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:58.062] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:58.063] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Silver Sea Serpent]
-[09Dec2026 12:07:58.064] [RCON Client /127.0.0.1 #41/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:58.129] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:58.131] [RCON Client /127.0.0.1 #42/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:58.195] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:58.196] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Sea Scale]
-[09Dec2026 12:07:58.197] [RCON Client /127.0.0.1 #43/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:58.246] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:58.247] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Ghost Squid]
-[09Dec2026 12:07:58.248] [RCON Client /127.0.0.1 #44/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:58.308] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:58.310] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Ghost Squid]
-[09Dec2026 12:07:58.311] [RCON Client /127.0.0.1 #45/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:58.369] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:58.370] [RCON Client /127.0.0.1 #46/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:58.429] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:58.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Abyssal Bioluminescent Ink Sac]
-[09Dec2026 12:07:58.430] [RCON Client /127.0.0.1 #47/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:58.489] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:58.492] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Porcelain Crane]
-[09Dec2026 12:07:58.492] [RCON Client /127.0.0.1 #48/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:58.854] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:58.857] [RCON Client /127.0.0.1 #49/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:58.914] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:58.916] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Porcelain Crane to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:07:58.917] [RCON Client /127.0.0.1 #50/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:58.970] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:58.971] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Porcelain Crane]
-[09Dec2026 12:07:58.971] [RCON Client /127.0.0.1 #51/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:59.026] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:59.028] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Basalt Beetle]
-[09Dec2026 12:07:59.029] [RCON Client /127.0.0.1 #52/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:59.396] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:59.397] [RCON Client /127.0.0.1 #53/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:59.456] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:59.458] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Basalt Beetle to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:07:59.458] [RCON Client /127.0.0.1 #54/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:59.512] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:59.514] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Basalt Beetle]
-[09Dec2026 12:07:59.514] [RCON Client /127.0.0.1 #55/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:59.565] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:59.568] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Ash Moth]
-[09Dec2026 12:07:59.569] [RCON Client /127.0.0.1 #56/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:59.929] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:59.930] [RCON Client /127.0.0.1 #57/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:07:59.983] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:07:59.984] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Ash Moth to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:07:59.985] [RCON Client /127.0.0.1 #58/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:00.041] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:00.042] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Ash Moth]
-[09Dec2026 12:08:00.043] [RCON Client /127.0.0.1 #59/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:00.098] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:00.101] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Amethyst Fox]
-[09Dec2026 12:08:00.102] [RCON Client /127.0.0.1 #60/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:00.464] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:00.465] [RCON Client /127.0.0.1 #61/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:00.520] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:00.521] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Amethyst Fox to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:08:00.521] [RCON Client /127.0.0.1 #62/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:00.577] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:00.578] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Amethyst Fox]
-[09Dec2026 12:08:00.578] [RCON Client /127.0.0.1 #63/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:00.638] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:00.641] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Sizo Leafwing]
-[09Dec2026 12:08:00.641] [RCON Client /127.0.0.1 #64/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:00.996] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:00.997] [RCON Client /127.0.0.1 #65/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:01.054] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:01.056] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Sizo Leafwing to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:08:01.057] [RCON Client /127.0.0.1 #66/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:01.115] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:01.116] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Sizo Leafwing]
-[09Dec2026 12:08:01.117] [RCON Client /127.0.0.1 #67/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:01.176] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:01.178] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Azure Frog]
-[09Dec2026 12:08:01.178] [RCON Client /127.0.0.1 #68/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:01.537] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:01.538] [RCON Client /127.0.0.1 #69/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:01.593] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:01.595] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Azure Frog to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:08:01.595] [RCON Client /127.0.0.1 #70/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:01.645] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:01.646] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Azure Frog]
-[09Dec2026 12:08:01.647] [RCON Client /127.0.0.1 #71/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:01.703] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:01.713] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Blossom Snail]
-[09Dec2026 12:08:01.713] [RCON Client /127.0.0.1 #72/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:02.069] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:02.070] [RCON Client /127.0.0.1 #73/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:02.126] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:02.128] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Blossom Snail to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:08:02.128] [RCON Client /127.0.0.1 #74/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:02.183] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:02.184] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Blossom Snail]
-[09Dec2026 12:08:02.184] [RCON Client /127.0.0.1 #75/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:02.242] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:02.244] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Phantom Wolf]
-[09Dec2026 12:08:02.244] [RCON Client /127.0.0.1 #76/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:02.607] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:02.608] [RCON Client /127.0.0.1 #77/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:02.666] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:02.667] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Phantom Wolf to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:08:02.667] [RCON Client /127.0.0.1 #78/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:02.726] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:02.736] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Phantom Wolf]
-[09Dec2026 12:08:02.737] [RCON Client /127.0.0.1 #79/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:02.793] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:02.794] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Crystal Gecko]
-[09Dec2026 12:08:02.795] [RCON Client /127.0.0.1 #80/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:03.158] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:03.159] [RCON Client /127.0.0.1 #81/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:03.215] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:03.217] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Crystal Gecko to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:08:03.217] [RCON Client /127.0.0.1 #82/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:03.274] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:03.275] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Crystal Gecko]
-[09Dec2026 12:08:03.275] [RCON Client /127.0.0.1 #83/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:03.331] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:03.333] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Faceted Owl]
-[09Dec2026 12:08:03.333] [RCON Client /127.0.0.1 #84/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:03.695] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:03.696] [RCON Client /127.0.0.1 #85/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:03.748] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:03.766] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Faceted Owl to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:08:03.767] [RCON Client /127.0.0.1 #86/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:03.824] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:03.825] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Faceted Owl]
-[09Dec2026 12:08:03.825] [RCON Client /127.0.0.1 #87/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:03.886] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:03.888] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Bone Raven]
-[09Dec2026 12:08:03.888] [RCON Client /127.0.0.1 #88/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:04.247] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:04.248] [RCON Client /127.0.0.1 #89/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:04.303] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:04.304] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Bone Raven to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:08:04.304] [RCON Client /127.0.0.1 #90/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:04.361] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:04.362] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Bone Raven]
-[09Dec2026 12:08:04.363] [RCON Client /127.0.0.1 #91/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:04.424] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:04.425] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Coral Hermit Crab]
-[09Dec2026 12:08:04.426] [RCON Client /127.0.0.1 #92/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:04.788] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:04.798] [RCON Client /127.0.0.1 #93/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:04.850] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:04.852] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Coral Hermit Crab to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:08:04.852] [RCON Client /127.0.0.1 #94/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:04.912] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:04.913] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Coral Hermit Crab]
-[09Dec2026 12:08:04.913] [RCON Client /127.0.0.1 #95/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:04.976] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:04.978] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Reef Seahorse]
-[09Dec2026 12:08:04.978] [RCON Client /127.0.0.1 #96/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:05.342] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:05.343] [RCON Client /127.0.0.1 #97/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:05.398] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:05.399] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Reef Seahorse to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:08:05.400] [RCON Client /127.0.0.1 #98/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:05.452] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:05.453] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Reef Seahorse]
-[09Dec2026 12:08:05.453] [RCON Client /127.0.0.1 #99/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:05.514] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:05.516] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Ghost Squid]
-[09Dec2026 12:08:05.516] [RCON Client /127.0.0.1 #100/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:05.872] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:05.873] [RCON Client /127.0.0.1 #101/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:05.936] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:05.938] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Ghost Squid to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:08:05.938] [RCON Client /127.0.0.1 #102/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:06.001] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:06.002] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Ghost Squid]
-[09Dec2026 12:08:06.004] [RCON Client /127.0.0.1 #103/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:06.062] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:06.063] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Silver Sea Serpent]
-[09Dec2026 12:08:06.063] [RCON Client /127.0.0.1 #104/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:06.422] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:06.423] [RCON Client /127.0.0.1 #105/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:06.480] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:06.482] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Silver Sea Serpent to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:08:06.482] [RCON Client /127.0.0.1 #106/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:06.545] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:06.546] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Silver Sea Serpent]
-[09Dec2026 12:08:06.546] [RCON Client /127.0.0.1 #107/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:06.600] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:06.601] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Ash Moth]
-[09Dec2026 12:08:06.601] [RCON Client /127.0.0.1 #108/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:06.658] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:06.660] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Ash Moth]
-[09Dec2026 12:08:06.660] [RCON Client /127.0.0.1 #109/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:06.716] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:06.717] [RCON Client /127.0.0.1 #110/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:06.783] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:06.784] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Ash Wing Dust]
-[09Dec2026 12:08:06.785] [RCON Client /127.0.0.1 #111/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:06.839] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:06.853] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Bone Raven]
-[09Dec2026 12:08:06.853] [RCON Client /127.0.0.1 #112/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:06.910] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:06.911] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Bone Raven]
-[09Dec2026 12:08:06.911] [RCON Client /127.0.0.1 #113/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:06.971] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:06.972] [RCON Client /127.0.0.1 #114/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:07.034] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:07.035] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Bone Pinion]
-[09Dec2026 12:08:07.036] [RCON Client /127.0.0.1 #115/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:07.087] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:07.088] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Ghost Squid]
-[09Dec2026 12:08:07.089] [RCON Client /127.0.0.1 #116/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:07.151] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:07.152] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Ghost Squid]
-[09Dec2026 12:08:07.152] [RCON Client /127.0.0.1 #117/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:07.220] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:07.221] [RCON Client /127.0.0.1 #118/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:07.280] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:07.281] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Abyssal Bioluminescent Ink Sac]
-[09Dec2026 12:08:07.281] [RCON Client /127.0.0.1 #119/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:07.335] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:07.336] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Silver Sea Serpent]
-[09Dec2026 12:08:07.336] [RCON Client /127.0.0.1 #120/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:07.391] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:07.392] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Silver Sea Serpent]
-[09Dec2026 12:08:07.393] [RCON Client /127.0.0.1 #121/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:07.449] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:07.451] [RCON Client /127.0.0.1 #122/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:07.514] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:07.515] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Sea Scale]
-[09Dec2026 12:08:07.516] [RCON Client /127.0.0.1 #123/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:07.581] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:07.677] [RCON Client /127.0.0.1 #124/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:07.744] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:07.777] [RCON Client /127.0.0.1 #125/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:07.853] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:07.859] [RCON Client /127.0.0.1 #126/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:07.919] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:07.920] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Carter]
-[09Dec2026 12:08:07.921] [RCON Client /127.0.0.1 #127/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:08.279] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:08.280] [RCON Client /127.0.0.1 #128/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:08.333] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:08.335] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Carter to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:08:08.335] [RCON Client /127.0.0.1 #129/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:08.389] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:08.390] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity ElisarVillagerEntity['Carter'/43, l='ServerLevel[world]', x=40.50, y=-200.00, z=0.50] died: Carter was killed
-[09Dec2026 12:08:08.391] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Carter]
-[09Dec2026 12:08:08.391] [RCON Client /127.0.0.1 #130/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:08.448] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:08.449] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Elisar Guard]
-[09Dec2026 12:08:08.450] [RCON Client /127.0.0.1 #131/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:08.819] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:08.820] [RCON Client /127.0.0.1 #132/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:08.876] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:08.877] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Elisar Guard to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:08:08.877] [RCON Client /127.0.0.1 #133/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:08.936] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:08.937] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Elisar Guard]
-[09Dec2026 12:08:08.938] [RCON Client /127.0.0.1 #134/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:08.997] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:08.998] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Elisar Archer]
-[09Dec2026 12:08:08.999] [RCON Client /127.0.0.1 #135/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:09.360] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:09.361] [RCON Client /127.0.0.1 #136/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:09.414] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:09.415] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Elisar Archer to 40.500000, -200.000000, 0.500000]
-[09Dec2026 12:08:09.415] [RCON Client /127.0.0.1 #137/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:09.478] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:09.479] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Elisar Archer]
-[09Dec2026 12:08:09.479] [RCON Client /127.0.0.1 #138/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:09.555] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:11.892] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Marked [143, 132] chunks in riftworld:elisar from [143, 132] to [145, 133] to be force loaded]
-[09Dec2026 12:08:11.893] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2289ms or 45 ticks behind
-[09Dec2026 12:08:11.939] [RCON Client /127.0.0.1 #139/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:12.046] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:12.052] [RCON Client /127.0.0.1 #140/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:12.167] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:12.169] [RCON Client /127.0.0.1 #141/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:12.365] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:14.696] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Marked [100, 118] chunks in riftworld:elisar from [100, 118] to [114, 132] to be force loaded]
-[09Dec2026 12:08:14.740] [RCON Client /127.0.0.1 #142/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:14.904] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:16.093] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Marked [100, 133] chunks in riftworld:elisar from [100, 132] to [114, 146] to be force loaded]
-[09Dec2026 12:08:16.135] [RCON Client /127.0.0.1 #143/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:16.295] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:16.311] [RCON Client /127.0.0.1 #144/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:16.471] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:16.481] [RCON Client /127.0.0.1 #145/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:16.592] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:16.595] [RCON Client /127.0.0.1 #146/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:16.669] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:16.678] [RCON Client /127.0.0.1 #147/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:16.747] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:16.749] [RCON Client /127.0.0.1 #148/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:16.818] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:16.825] [RCON Client /127.0.0.1 #149/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:16.921] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:16.946] [RCON Client /127.0.0.1 #150/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:17.061] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:17.074] [RCON Client /127.0.0.1 #151/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:17.140] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:17.142] [RCON Client /127.0.0.1 #152/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:17.202] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:17.204] [RCON Client /127.0.0.1 #153/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:17.265] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:17.281] [RCON Client /127.0.0.1 #154/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:17.343] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:17.345] [RCON Client /127.0.0.1 #155/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:17.402] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:17.404] [RCON Client /127.0.0.1 #156/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:17.466] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:17.468] [RCON Client /127.0.0.1 #157/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:17.530] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:17.531] [RCON Client /127.0.0.1 #158/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:17.584] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:17.585] [RCON Client /127.0.0.1 #159/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:17.648] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:17.649] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new El Gran Maja]
-[09Dec2026 12:08:17.649] [RCON Client /127.0.0.1 #160/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:17.705] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:17.708] [RCON Client /127.0.0.1 #161/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:17.767] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:17.768] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed El Gran Maja]
-[09Dec2026 12:08:17.769] [RCON Client /127.0.0.1 #162/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:17.824] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:17.826] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new El Gran Maja]
-[09Dec2026 12:08:17.826] [RCON Client /127.0.0.1 #163/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:20.886] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:20.888] [RCON Client /127.0.0.1 #164/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:22.944] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:22.945] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.607006, 2126.500000]
-[09Dec2026 12:08:22.945] [RCON Client /127.0.0.1 #165/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:25.000] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:25.001] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.810870, 2126.500000]
-[09Dec2026 12:08:25.001] [RCON Client /127.0.0.1 #166/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:27.063] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:27.064] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.937633, 2126.500000]
-[09Dec2026 12:08:27.065] [RCON Client /127.0.0.1 #167/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:29.120] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:29.121] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.991011, 2126.500000]
-[09Dec2026 12:08:29.121] [RCON Client /127.0.0.1 #168/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:31.176] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:31.177] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.975317, 2126.500000]
-[09Dec2026 12:08:31.177] [RCON Client /127.0.0.1 #169/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:33.229] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:33.230] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.890834, 2126.500000]
-[09Dec2026 12:08:33.231] [RCON Client /127.0.0.1 #170/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:35.296] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:35.297] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.738544, 2126.500000]
-[09Dec2026 12:08:35.297] [RCON Client /127.0.0.1 #171/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:37.361] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:37.362] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.514071, 2126.500000]
-[09Dec2026 12:08:37.363] [RCON Client /127.0.0.1 #172/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:39.423] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:39.424] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.230678, 2126.500000]
-[09Dec2026 12:08:39.424] [RCON Client /127.0.0.1 #173/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:39.479] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:39.480] [RCON Client /127.0.0.1 #174/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:39.541] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:39.542] [RCON Client /127.0.0.1 #175/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:39.604] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:39.606] [RCON Client /127.0.0.1 #176/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:39.662] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:39.663] [RCON Client /127.0.0.1 #177/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:39.731] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:39.733] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.184068, 2126.500000]
-[09Dec2026 12:08:39.733] [RCON Client /127.0.0.1 #178/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:39.786] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:39.788] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Modified entity data of El Gran Maja]
-[09Dec2026 12:08:39.788] [RCON Client /127.0.0.1 #179/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:41.850] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:41.851] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 25.593706, 2126.500000]
-[09Dec2026 12:08:41.854] [RCON Client /127.0.0.1 #180/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:43.915] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:43.916] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 24.196523, 2126.500000]
-[09Dec2026 12:08:43.916] [RCON Client /127.0.0.1 #181/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:45.976] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:45.978] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 24.022753, 2126.500000]
-[09Dec2026 12:08:45.978] [RCON Client /127.0.0.1 #182/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:48.033] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:48.035] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 24.023572, 2126.500000]
-[09Dec2026 12:08:48.035] [RCON Client /127.0.0.1 #183/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:50.090] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:50.091] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 24.103584, 2126.500000]
-[09Dec2026 12:08:50.091] [RCON Client /127.0.0.1 #184/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:52.158] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:52.160] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 24.256958, 2126.500000]
-[09Dec2026 12:08:52.160] [RCON Client /127.0.0.1 #185/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:54.224] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:54.225] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 24.473706, 2126.500000]
-[09Dec2026 12:08:54.225] [RCON Client /127.0.0.1 #186/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:56.286] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:56.287] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 24.754072, 2126.500000]
-[09Dec2026 12:08:56.287] [RCON Client /127.0.0.1 #187/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:08:58.347] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:08:58.348] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 25.094822, 2126.500000]
-[09Dec2026 12:08:58.348] [RCON Client /127.0.0.1 #188/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:09:00.406] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:09:00.407] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 25.502389, 2126.500000]
-[09Dec2026 12:09:00.407] [RCON Client /127.0.0.1 #189/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:09:00.464] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:09:00.465] [RCON Client /127.0.0.1 #190/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:09:00.531] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:09:00.532] [RCON Client /127.0.0.1 #191/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:09:00.598] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:09:00.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 25.544121, 2126.500000]
-[09Dec2026 12:09:00.616] [RCON Client /127.0.0.1 #192/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:09:00.671] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:09:00.672] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Modified entity data of El Gran Maja]
-[09Dec2026 12:09:00.672] [RCON Client /127.0.0.1 #193/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:09:02.727] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:09:02.729] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 38.674630, 2126.500000]
-[09Dec2026 12:09:02.729] [RCON Client /127.0.0.1 #194/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:09:04.790] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:09:04.791] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 51.794630, 2126.500000]
-[09Dec2026 12:09:04.791] [RCON Client /127.0.0.1 #195/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:09:06.858] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:09:06.859] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 59.876926, 2126.500000]
-[09Dec2026 12:09:06.859] [RCON Client /127.0.0.1 #196/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:09:08.920] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:09:08.921] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 57.860352, 2126.500000]
-[09Dec2026 12:09:08.922] [RCON Client /127.0.0.1 #197/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:09:08.976] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:09:08.982] [RCON Client /127.0.0.1 #198/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:09:09.076] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:09:09.077] [RCON Client /127.0.0.1 #199/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:09:09.146] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:09:09.147] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed El Gran Maja]
-[09Dec2026 12:09:09.148] [RCON Client /127.0.0.1 #200/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:09:09.214] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:09:09.216] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Unmarked [100, 118] chunks in riftworld:elisar from [100, 118] to [114, 132] for force loading]
-[09Dec2026 12:09:09.219] [RCON Client /127.0.0.1 #201/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
-[09Dec2026 12:09:09.298] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
-[09Dec2026 12:09:09.308] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Unmarked [100, 133] chunks in riftworld:elisar from [100, 132] to [114, 146] for force loading]
-[09Dec2026 12:09:09.313] [RCON Client /127.0.0.1 #202/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:22.721] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.23, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[09Dec2026 12:16:22.726] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[09Dec2026 12:16:22.898] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/riftworld/riftworld/ci/server/config/fml.toml is not correct. Correcting
+[09Dec2026 12:16:22.899] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[09Dec2026 12:16:22.900] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[09Dec2026 12:16:22.900] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[09Dec2026 12:16:22.901] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[09Dec2026 12:16:22.935] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[09Dec2026 12:16:22.980] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/work/riftworld/riftworld/ci/server/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[09Dec2026 12:16:23.195] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/work/riftworld/riftworld/ci/server/libraries/net/minecraftforge/fmlcore/1.20.1-47.4.23/fmlcore-1.20.1-47.4.23.jar is missing mods.toml file
+[09Dec2026 12:16:23.196] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/work/riftworld/riftworld/ci/server/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.4.23/javafmllanguage-1.20.1-47.4.23.jar is missing mods.toml file
+[09Dec2026 12:16:23.198] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/work/riftworld/riftworld/ci/server/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.4.23/lowcodelanguage-1.20.1-47.4.23.jar is missing mods.toml file
+[09Dec2026 12:16:23.199] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/work/riftworld/riftworld/ci/server/libraries/net/minecraftforge/mclanguage/1.20.1-47.4.23/mclanguage-1.20.1-47.4.23.jar is missing mods.toml file
+[09Dec2026 12:16:23.240] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[09Dec2026 12:16:24.557] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[09Dec2026 12:16:29.423] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.23, for MC 1.20.1 with MCP 20230612.114412
+[09Dec2026 12:16:29.428] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.4.23 Initialized
+[09Dec2026 12:16:30.132] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/riftworld/riftworld/ci/server/config/riftworld-maja.toml is not correct. Correcting
+[09Dec2026 12:16:30.133] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key maja was corrected from null to its default, SimpleCommentedConfig:{}. 
+[09Dec2026 12:16:30.134] [main/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key maja.allowIslandEating was corrected from null to its default, true. 
+[09Dec2026 12:16:30.553] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[09Dec2026 12:16:31.057] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.23 Target: 47.4.28
+[09Dec2026 12:16:31.241] [riftworld-blacktide-warmup/INFO] [RiftWorld/Blacktide/]: Loaded blacktide.nbt (248x176x228) in 1096 ms
+[09Dec2026 12:16:31.872] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[09Dec2026 12:16:31.922] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/riftworld/riftworld/ci/server/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23103!/assets/.mcassetsroot' uses unexpected schema
+[09Dec2026 12:16:31.923] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/riftworld/riftworld/ci/server/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23103!/data/.mcassetsroot' uses unexpected schema
+[09Dec2026 12:16:33.688] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 7 recipes
+[09Dec2026 12:16:33.797] [main/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1271 advancements
+[09Dec2026 12:16:34.360] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.20.1
+[09Dec2026 12:16:34.361] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Loading properties
+[09Dec2026 12:16:34.361] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Default game type: CREATIVE
+[09Dec2026 12:16:34.361] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[09Dec2026 12:16:34.432] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting Minecraft server on *:25565
+[09Dec2026 12:16:34.468] [Server thread/INFO] [net.minecraft.server.network.ServerConnectionListener/]: Using epoll channel type
+[09Dec2026 12:16:34.589] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[09Dec2026 12:16:34.589] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: The server will make no attempt to authenticate usernames. Beware.
+[09Dec2026 12:16:34.589] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[09Dec2026 12:16:34.589] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: To change this, set "online-mode" to "true" in the server.properties file.
+[09Dec2026 12:16:34.620] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file ./world/serverconfig/forge-server.toml is not correct. Correcting
+[09Dec2026 12:16:34.621] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[09Dec2026 12:16:34.621] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[09Dec2026 12:16:34.622] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[09Dec2026 12:16:34.622] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[09Dec2026 12:16:34.622] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[09Dec2026 12:16:34.623] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[09Dec2026 12:16:34.625] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[09Dec2026 12:16:34.627] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[09Dec2026 12:16:34.627] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
+[09Dec2026 12:16:34.666] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Preparing level "world"
+[09Dec2026 12:16:35.346] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[09Dec2026 12:16:36.352] [Worker-Main-1/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[09Dec2026 12:16:36.353] [Worker-Main-1/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[09Dec2026 12:16:36.354] [Worker-Main-1/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[09Dec2026 12:16:36.847] [Worker-Main-3/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 10%
+[09Dec2026 12:16:37.347] [Worker-Main-3/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 36%
+[09Dec2026 12:16:37.847] [Worker-Main-2/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 79%
+[09Dec2026 12:16:38.076] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 2730 ms
+[09Dec2026 12:16:38.077] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (3.460s)! For help, type "help"
+[09Dec2026 12:16:38.077] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting remote control listener
+[09Dec2026 12:16:38.081] [Server thread/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Listener started
+[09Dec2026 12:16:38.082] [Server thread/INFO] [net.minecraft.server.rcon.thread.RconThread/]: RCON running on 0.0.0.0:25575
+[09Dec2026 12:16:38.107] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[09Dec2026 12:16:38.888] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:38.894] [RCON Client /127.0.0.1 #2/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:38.959] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:38.981] [RCON Client /127.0.0.1 #3/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:44.157] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:44.163] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Marked [-5, -11] chunks in minecraft:overworld from [-5, -11] to [5, 11] to be force loaded]
+[09Dec2026 12:16:44.164] [RCON Client /127.0.0.1 #4/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:44.231] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:44.266] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new El Gran Maja]
+[09Dec2026 12:16:44.268] [RCON Client /127.0.0.1 #5/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:44.372] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:44.456] [RCON Client /127.0.0.1 #6/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:44.536] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:44.546] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Changed the block at 0, 200, 155]
+[09Dec2026 12:16:44.547] [RCON Client /127.0.0.1 #7/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:44.615] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:44.616] [RCON Client /127.0.0.1 #8/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:44.668] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:44.669] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Changed the block at 0, 200, 155]
+[09Dec2026 12:16:44.670] [RCON Client /127.0.0.1 #9/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:44.724] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:44.726] [RCON Client /127.0.0.1 #10/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:44.783] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:44.787] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Changed the block at 0, 200, 155]
+[09Dec2026 12:16:44.788] [RCON Client /127.0.0.1 #11/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:44.856] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:44.860] [RCON Client /127.0.0.1 #12/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:44.928] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:44.930] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Changed the block at 0, 200, 155]
+[09Dec2026 12:16:44.930] [RCON Client /127.0.0.1 #13/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:44.993] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:44.994] [RCON Client /127.0.0.1 #14/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:45.048] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:45.049] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Changed the block at 0, 200, 155]
+[09Dec2026 12:16:45.050] [RCON Client /127.0.0.1 #15/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:45.095] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:45.099] [RCON Client /127.0.0.1 #16/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:45.148] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:45.150] [RCON Client /127.0.0.1 #17/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:45.202] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:45.202] [RCON Client /127.0.0.1 #18/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:45.251] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:45.252] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Changed the block at 0, 200, 155]
+[09Dec2026 12:16:45.253] [RCON Client /127.0.0.1 #19/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:45.311] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:45.313] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Set the world border to 300.0 block(s) wide]
+[09Dec2026 12:16:45.313] [RCON Client /127.0.0.1 #20/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:45.365] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:45.366] [RCON Client /127.0.0.1 #21/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:45.419] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:45.425] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Set the world border to 59999968.0 block(s) wide]
+[09Dec2026 12:16:45.426] [RCON Client /127.0.0.1 #22/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:45.483] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:45.484] [RCON Client /127.0.0.1 #23/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:45.539] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:45.541] [RCON Client /127.0.0.1 #24/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:45.592] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:45.595] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Modified entity data of El Gran Maja]
+[09Dec2026 12:16:45.595] [RCON Client /127.0.0.1 #25/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:50.653] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:50.654] [RCON Client /127.0.0.1 #26/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:50.729] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:50.730] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Modified entity data of El Gran Maja]
+[09Dec2026 12:16:50.731] [RCON Client /127.0.0.1 #27/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:50.780] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:50.784] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported El Gran Maja to 0.500000, 60.000000, 0.500000]
+[09Dec2026 12:16:50.785] [RCON Client /127.0.0.1 #28/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:50.834] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:50.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Modified entity data of El Gran Maja]
+[09Dec2026 12:16:50.836] [RCON Client /127.0.0.1 #29/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:50.884] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:50.885] [RCON Client /127.0.0.1 #30/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:55.940] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:55.941] [RCON Client /127.0.0.1 #31/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.019] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.020] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Modified entity data of El Gran Maja]
+[09Dec2026 12:16:56.021] [RCON Client /127.0.0.1 #32/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.068] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.069] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported El Gran Maja to 0.500000, 200.000000, 0.500000]
+[09Dec2026 12:16:56.070] [RCON Client /127.0.0.1 #33/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.120] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.121] [RCON Client /127.0.0.1 #34/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.189] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.190] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Gamerule doMobLoot is now set to: true]
+[09Dec2026 12:16:56.190] [RCON Client /127.0.0.1 #35/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.236] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.238] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Liopleurodon]
+[09Dec2026 12:16:56.238] [RCON Client /127.0.0.1 #36/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.284] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.295] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Liopleurodon]
+[09Dec2026 12:16:56.296] [RCON Client /127.0.0.1 #37/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.356] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.357] [RCON Client /127.0.0.1 #38/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.406] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.407] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Liopleurodon Tooth]
+[09Dec2026 12:16:56.408] [RCON Client /127.0.0.1 #39/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.455] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.457] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Silver Sea Serpent]
+[09Dec2026 12:16:56.457] [RCON Client /127.0.0.1 #40/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.504] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.506] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Silver Sea Serpent]
+[09Dec2026 12:16:56.506] [RCON Client /127.0.0.1 #41/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.556] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.557] [RCON Client /127.0.0.1 #42/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.604] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.605] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Sea Scale]
+[09Dec2026 12:16:56.605] [RCON Client /127.0.0.1 #43/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.659] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Ghost Squid]
+[09Dec2026 12:16:56.661] [RCON Client /127.0.0.1 #44/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.710] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Ghost Squid]
+[09Dec2026 12:16:56.712] [RCON Client /127.0.0.1 #45/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.769] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.770] [RCON Client /127.0.0.1 #46/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.821] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.821] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Abyssal Bioluminescent Ink Sac]
+[09Dec2026 12:16:56.822] [RCON Client /127.0.0.1 #47/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:56.877] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:56.879] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Porcelain Crane]
+[09Dec2026 12:16:56.879] [RCON Client /127.0.0.1 #48/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:57.237] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:57.238] [RCON Client /127.0.0.1 #49/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:57.287] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:57.288] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Porcelain Crane to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:16:57.289] [RCON Client /127.0.0.1 #50/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:57.334] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:57.336] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Porcelain Crane]
+[09Dec2026 12:16:57.337] [RCON Client /127.0.0.1 #51/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:57.384] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:57.386] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Basalt Beetle]
+[09Dec2026 12:16:57.386] [RCON Client /127.0.0.1 #52/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:57.739] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:57.740] [RCON Client /127.0.0.1 #53/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:57.791] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:57.792] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Basalt Beetle to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:16:57.793] [RCON Client /127.0.0.1 #54/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:57.838] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:57.839] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Basalt Beetle]
+[09Dec2026 12:16:57.839] [RCON Client /127.0.0.1 #55/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:57.887] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:57.890] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Ash Moth]
+[09Dec2026 12:16:57.891] [RCON Client /127.0.0.1 #56/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:58.248] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:58.249] [RCON Client /127.0.0.1 #57/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:58.300] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:58.302] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Ash Moth to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:16:58.302] [RCON Client /127.0.0.1 #58/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:58.349] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:58.351] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Ash Moth]
+[09Dec2026 12:16:58.351] [RCON Client /127.0.0.1 #59/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:58.400] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:58.402] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Amethyst Fox]
+[09Dec2026 12:16:58.402] [RCON Client /127.0.0.1 #60/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:58.756] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:58.757] [RCON Client /127.0.0.1 #61/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:58.808] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:58.809] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Amethyst Fox to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:16:58.810] [RCON Client /127.0.0.1 #62/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:58.859] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:58.863] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Amethyst Fox]
+[09Dec2026 12:16:58.863] [RCON Client /127.0.0.1 #63/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:58.919] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:58.922] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Sizo Leafwing]
+[09Dec2026 12:16:58.922] [RCON Client /127.0.0.1 #64/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:59.281] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:59.282] [RCON Client /127.0.0.1 #65/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:59.328] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:59.329] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Sizo Leafwing to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:16:59.330] [RCON Client /127.0.0.1 #66/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:59.374] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:59.375] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Sizo Leafwing]
+[09Dec2026 12:16:59.376] [RCON Client /127.0.0.1 #67/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:59.427] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:59.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Azure Frog]
+[09Dec2026 12:16:59.429] [RCON Client /127.0.0.1 #68/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:59.784] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:59.785] [RCON Client /127.0.0.1 #69/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:59.830] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:59.839] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Azure Frog to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:16:59.840] [RCON Client /127.0.0.1 #70/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:59.888] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:59.888] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Azure Frog]
+[09Dec2026 12:16:59.889] [RCON Client /127.0.0.1 #71/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:16:59.937] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:16:59.939] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Blossom Snail]
+[09Dec2026 12:16:59.939] [RCON Client /127.0.0.1 #72/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:00.289] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:00.290] [RCON Client /127.0.0.1 #73/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:00.345] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:00.346] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Blossom Snail to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:17:00.346] [RCON Client /127.0.0.1 #74/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:00.396] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:00.397] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Blossom Snail]
+[09Dec2026 12:17:00.397] [RCON Client /127.0.0.1 #75/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:00.453] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:00.454] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Phantom Wolf]
+[09Dec2026 12:17:00.455] [RCON Client /127.0.0.1 #76/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:00.814] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:00.814] [RCON Client /127.0.0.1 #77/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:00.864] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:00.865] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Phantom Wolf to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:17:00.865] [RCON Client /127.0.0.1 #78/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:00.912] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:00.913] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Phantom Wolf]
+[09Dec2026 12:17:00.914] [RCON Client /127.0.0.1 #79/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:00.963] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:00.965] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Crystal Gecko]
+[09Dec2026 12:17:00.965] [RCON Client /127.0.0.1 #80/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:01.316] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:01.317] [RCON Client /127.0.0.1 #81/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:01.366] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:01.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Crystal Gecko to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:17:01.369] [RCON Client /127.0.0.1 #82/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:01.419] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:01.420] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Crystal Gecko]
+[09Dec2026 12:17:01.420] [RCON Client /127.0.0.1 #83/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:01.467] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:01.469] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Faceted Owl]
+[09Dec2026 12:17:01.469] [RCON Client /127.0.0.1 #84/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:01.818] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:01.819] [RCON Client /127.0.0.1 #85/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:01.869] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:01.870] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Faceted Owl to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:17:01.870] [RCON Client /127.0.0.1 #86/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:01.923] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:01.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Faceted Owl]
+[09Dec2026 12:17:01.925] [RCON Client /127.0.0.1 #87/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:01.977] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:01.978] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Bone Raven]
+[09Dec2026 12:17:01.979] [RCON Client /127.0.0.1 #88/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:02.331] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:02.332] [RCON Client /127.0.0.1 #89/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:02.388] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:02.389] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Bone Raven to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:17:02.389] [RCON Client /127.0.0.1 #90/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:02.438] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:02.439] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Bone Raven]
+[09Dec2026 12:17:02.440] [RCON Client /127.0.0.1 #91/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:02.488] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:02.489] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Coral Hermit Crab]
+[09Dec2026 12:17:02.490] [RCON Client /127.0.0.1 #92/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:02.843] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:02.844] [RCON Client /127.0.0.1 #93/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:02.891] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:02.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Coral Hermit Crab to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:17:02.893] [RCON Client /127.0.0.1 #94/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:02.940] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:02.941] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Coral Hermit Crab]
+[09Dec2026 12:17:02.941] [RCON Client /127.0.0.1 #95/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:02.989] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:02.990] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Reef Seahorse]
+[09Dec2026 12:17:02.991] [RCON Client /127.0.0.1 #96/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:03.340] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:03.341] [RCON Client /127.0.0.1 #97/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:03.389] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:03.390] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Reef Seahorse to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:17:03.390] [RCON Client /127.0.0.1 #98/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:03.438] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:03.439] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Reef Seahorse]
+[09Dec2026 12:17:03.439] [RCON Client /127.0.0.1 #99/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:03.488] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:03.489] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Ghost Squid]
+[09Dec2026 12:17:03.489] [RCON Client /127.0.0.1 #100/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:03.840] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:03.842] [RCON Client /127.0.0.1 #101/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:03.890] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:03.891] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Ghost Squid to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:17:03.892] [RCON Client /127.0.0.1 #102/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:03.942] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:03.943] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Ghost Squid]
+[09Dec2026 12:17:03.943] [RCON Client /127.0.0.1 #103/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:03.992] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:03.993] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Silver Sea Serpent]
+[09Dec2026 12:17:03.993] [RCON Client /127.0.0.1 #104/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:04.346] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:04.347] [RCON Client /127.0.0.1 #105/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:04.398] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:04.400] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Silver Sea Serpent to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:17:04.400] [RCON Client /127.0.0.1 #106/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:04.448] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:04.449] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Silver Sea Serpent]
+[09Dec2026 12:17:04.450] [RCON Client /127.0.0.1 #107/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:04.500] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:04.501] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Ash Moth]
+[09Dec2026 12:17:04.502] [RCON Client /127.0.0.1 #108/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:04.552] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:04.553] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Ash Moth]
+[09Dec2026 12:17:04.553] [RCON Client /127.0.0.1 #109/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:04.612] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:04.613] [RCON Client /127.0.0.1 #110/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:04.665] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:04.666] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Ash Wing Dust]
+[09Dec2026 12:17:04.666] [RCON Client /127.0.0.1 #111/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:04.715] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:04.716] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Bone Raven]
+[09Dec2026 12:17:04.716] [RCON Client /127.0.0.1 #112/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:04.765] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:04.766] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Bone Raven]
+[09Dec2026 12:17:04.766] [RCON Client /127.0.0.1 #113/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:04.818] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:04.819] [RCON Client /127.0.0.1 #114/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:04.874] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:04.875] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Bone Pinion]
+[09Dec2026 12:17:04.875] [RCON Client /127.0.0.1 #115/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:04.922] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:04.923] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Ghost Squid]
+[09Dec2026 12:17:04.924] [RCON Client /127.0.0.1 #116/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:04.972] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:04.974] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Ghost Squid]
+[09Dec2026 12:17:04.974] [RCON Client /127.0.0.1 #117/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:05.030] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:05.031] [RCON Client /127.0.0.1 #118/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:05.087] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:05.088] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Abyssal Bioluminescent Ink Sac]
+[09Dec2026 12:17:05.088] [RCON Client /127.0.0.1 #119/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:05.141] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:05.142] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Silver Sea Serpent]
+[09Dec2026 12:17:05.142] [RCON Client /127.0.0.1 #120/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:05.191] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:05.192] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Silver Sea Serpent]
+[09Dec2026 12:17:05.193] [RCON Client /127.0.0.1 #121/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:05.250] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:05.251] [RCON Client /127.0.0.1 #122/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:05.302] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:05.303] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Sea Scale]
+[09Dec2026 12:17:05.304] [RCON Client /127.0.0.1 #123/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:05.356] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:05.397] [RCON Client /127.0.0.1 #124/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:05.457] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:05.487] [RCON Client /127.0.0.1 #125/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:05.544] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:05.547] [RCON Client /127.0.0.1 #126/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:05.600] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:05.601] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Carter]
+[09Dec2026 12:17:05.602] [RCON Client /127.0.0.1 #127/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:05.959] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:05.960] [RCON Client /127.0.0.1 #128/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:06.015] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:06.016] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Carter to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:17:06.016] [RCON Client /127.0.0.1 #129/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:06.065] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:06.066] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity ElisarVillagerEntity['Carter'/40, l='ServerLevel[world]', x=40.50, y=-200.00, z=0.50] died: Carter was killed
+[09Dec2026 12:17:06.067] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Carter]
+[09Dec2026 12:17:06.067] [RCON Client /127.0.0.1 #130/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:06.116] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:06.118] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Elisar Guard]
+[09Dec2026 12:17:06.118] [RCON Client /127.0.0.1 #131/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:06.468] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:06.469] [RCON Client /127.0.0.1 #132/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:06.524] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:06.525] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Elisar Guard to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:17:06.525] [RCON Client /127.0.0.1 #133/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:06.572] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:06.573] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Elisar Guard]
+[09Dec2026 12:17:06.574] [RCON Client /127.0.0.1 #134/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:06.622] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:06.623] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new Elisar Archer]
+[09Dec2026 12:17:06.624] [RCON Client /127.0.0.1 #135/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:06.976] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:06.977] [RCON Client /127.0.0.1 #136/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:07.026] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:07.027] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Teleported Elisar Archer to 40.500000, -200.000000, 0.500000]
+[09Dec2026 12:17:07.027] [RCON Client /127.0.0.1 #137/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:07.077] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:07.078] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed Elisar Archer]
+[09Dec2026 12:17:07.078] [RCON Client /127.0.0.1 #138/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:07.145] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:09.132] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Marked [143, 132] chunks in riftworld:elisar from [143, 132] to [145, 133] to be force loaded]
+[09Dec2026 12:17:09.174] [RCON Client /127.0.0.1 #139/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:09.271] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:09.273] [RCON Client /127.0.0.1 #140/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:09.384] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:09.387] [RCON Client /127.0.0.1 #141/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:09.540] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:11.622] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Marked [100, 118] chunks in riftworld:elisar from [100, 118] to [114, 132] to be force loaded]
+[09Dec2026 12:17:11.622] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2065ms or 41 ticks behind
+[09Dec2026 12:17:11.665] [RCON Client /127.0.0.1 #142/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:11.806] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:12.996] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Marked [100, 133] chunks in riftworld:elisar from [100, 132] to [114, 146] to be force loaded]
+[09Dec2026 12:17:13.038] [RCON Client /127.0.0.1 #143/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:13.116] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:13.128] [RCON Client /127.0.0.1 #144/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:13.235] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:13.247] [RCON Client /127.0.0.1 #145/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:13.332] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:13.334] [RCON Client /127.0.0.1 #146/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:13.389] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:13.390] [RCON Client /127.0.0.1 #147/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:13.444] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:13.446] [RCON Client /127.0.0.1 #148/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:13.496] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:13.497] [RCON Client /127.0.0.1 #149/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:13.556] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:13.557] [RCON Client /127.0.0.1 #150/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:13.614] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:13.618] [RCON Client /127.0.0.1 #151/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:13.689] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:13.690] [RCON Client /127.0.0.1 #152/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:13.743] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:13.745] [RCON Client /127.0.0.1 #153/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:13.795] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:13.801] [RCON Client /127.0.0.1 #154/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:13.856] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:13.858] [RCON Client /127.0.0.1 #155/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:13.911] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:13.916] [RCON Client /127.0.0.1 #156/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:13.974] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:13.976] [RCON Client /127.0.0.1 #157/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:14.031] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:14.032] [RCON Client /127.0.0.1 #158/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:14.086] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:14.087] [RCON Client /127.0.0.1 #159/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:14.137] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:14.138] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new El Gran Maja]
+[09Dec2026 12:17:14.139] [RCON Client /127.0.0.1 #160/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:14.195] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:14.196] [RCON Client /127.0.0.1 #161/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:14.245] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:14.246] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed El Gran Maja]
+[09Dec2026 12:17:14.246] [RCON Client /127.0.0.1 #162/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:14.295] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:14.296] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Summoned new El Gran Maja]
+[09Dec2026 12:17:14.297] [RCON Client /127.0.0.1 #163/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:17.346] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:17.348] [RCON Client /127.0.0.1 #164/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:19.399] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:19.401] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.607006, 2126.500000]
+[09Dec2026 12:17:19.401] [RCON Client /127.0.0.1 #165/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:21.448] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:21.450] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.810870, 2126.500000]
+[09Dec2026 12:17:21.450] [RCON Client /127.0.0.1 #166/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:23.500] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:23.501] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.935469, 2126.500000]
+[09Dec2026 12:17:23.502] [RCON Client /127.0.0.1 #167/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:25.556] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:25.557] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.990531, 2126.500000]
+[09Dec2026 12:17:25.557] [RCON Client /127.0.0.1 #168/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:27.605] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:27.606] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.976521, 2126.500000]
+[09Dec2026 12:17:27.606] [RCON Client /127.0.0.1 #169/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:29.664] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:29.665] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.890834, 2126.500000]
+[09Dec2026 12:17:29.666] [RCON Client /127.0.0.1 #170/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:31.718] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:31.719] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.738544, 2126.500000]
+[09Dec2026 12:17:31.719] [RCON Client /127.0.0.1 #171/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:33.774] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:33.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.520202, 2126.500000]
+[09Dec2026 12:17:33.776] [RCON Client /127.0.0.1 #172/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:35.829] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:35.830] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 35.238321, 2126.500000]
+[09Dec2026 12:17:35.831] [RCON Client /127.0.0.1 #173/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:37.880] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:37.881] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 34.896144, 2126.500000]
+[09Dec2026 12:17:37.881] [RCON Client /127.0.0.1 #174/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:37.932] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:37.933] [RCON Client /127.0.0.1 #175/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:37.995] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:37.996] [RCON Client /127.0.0.1 #176/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:38.045] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:38.046] [RCON Client /127.0.0.1 #177/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:38.097] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:38.099] [RCON Client /127.0.0.1 #178/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:38.161] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:38.162] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 34.841240, 2126.500000]
+[09Dec2026 12:17:38.162] [RCON Client /127.0.0.1 #179/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:38.211] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:38.213] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Modified entity data of El Gran Maja]
+[09Dec2026 12:17:38.213] [RCON Client /127.0.0.1 #180/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:40.266] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:40.267] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 25.509825, 2126.500000]
+[09Dec2026 12:17:40.267] [RCON Client /127.0.0.1 #181/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:42.325] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:42.326] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 24.198075, 2126.500000]
+[09Dec2026 12:17:42.327] [RCON Client /127.0.0.1 #182/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:44.376] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:44.377] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 24.023247, 2126.500000]
+[09Dec2026 12:17:44.377] [RCON Client /127.0.0.1 #183/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:46.431] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:46.432] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 24.022443, 2126.500000]
+[09Dec2026 12:17:46.433] [RCON Client /127.0.0.1 #184/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:48.487] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:48.488] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 24.100791, 2126.500000]
+[09Dec2026 12:17:48.489] [RCON Client /127.0.0.1 #185/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:50.542] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:50.543] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 24.248059, 2126.500000]
+[09Dec2026 12:17:50.543] [RCON Client /127.0.0.1 #186/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:52.595] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:52.596] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 24.461633, 2126.500000]
+[09Dec2026 12:17:52.596] [RCON Client /127.0.0.1 #187/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:54.645] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:54.646] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 24.738966, 2126.500000]
+[09Dec2026 12:17:54.647] [RCON Client /127.0.0.1 #188/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:56.697] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:56.698] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 25.076856, 2126.500000]
+[09Dec2026 12:17:56.699] [RCON Client /127.0.0.1 #189/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:58.748] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:58.749] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 25.471413, 2126.500000]
+[09Dec2026 12:17:58.749] [RCON Client /127.0.0.1 #190/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:58.800] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:58.801] [RCON Client /127.0.0.1 #191/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:58.863] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:58.863] [RCON Client /127.0.0.1 #192/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:58.927] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:58.928] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 25.512776, 2126.500000]
+[09Dec2026 12:17:58.928] [RCON Client /127.0.0.1 #193/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:17:58.985] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:17:58.986] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Modified entity data of El Gran Maja]
+[09Dec2026 12:17:58.986] [RCON Client /127.0.0.1 #194/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:18:01.038] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:18:01.039] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 38.643193, 2126.500000]
+[09Dec2026 12:18:01.039] [RCON Client /127.0.0.1 #195/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:18:03.093] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:18:03.094] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 51.763193, 2126.500000]
+[09Dec2026 12:18:03.094] [RCON Client /127.0.0.1 #196/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:18:05.146] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:18:05.147] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 59.843675, 2126.500000]
+[09Dec2026 12:18:05.148] [RCON Client /127.0.0.1 #197/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:18:07.203] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:18:07.205] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [El Gran Maja: Teleported El Gran Maja to 1715.500000, 57.963667, 2126.500000]
+[09Dec2026 12:18:07.205] [RCON Client /127.0.0.1 #198/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:18:07.253] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:18:07.261] [RCON Client /127.0.0.1 #199/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:18:07.350] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:18:07.350] [RCON Client /127.0.0.1 #200/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:18:07.404] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:18:07.405] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Killed El Gran Maja]
+[09Dec2026 12:18:07.405] [RCON Client /127.0.0.1 #201/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:18:07.462] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:18:07.463] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Unmarked [100, 118] chunks in riftworld:elisar from [100, 118] to [114, 132] for force loading]
+[09Dec2026 12:18:07.465] [RCON Client /127.0.0.1 #202/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[09Dec2026 12:18:07.527] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[09Dec2026 12:18:07.559] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Unmarked [100, 133] chunks in riftworld:elisar from [100, 132] to [114, 146] for force loading]
+[09Dec2026 12:18:07.559] [RCON Client /127.0.0.1 #203/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
