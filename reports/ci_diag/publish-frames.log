@@ -1,17 +1,17 @@
-run 44932699895 / job frames / ветвь arena/037a840e-riftworld
+run 48296415836 / job frames / ветвь arena/bb840fa6-riftworld
 == содержимое ci-out ==
-total 1824
-drwxr-xr-x  3 runner runner    4096 Nov 21 18:19 .
-drwxr-xr-x 13 runner runner    4096 Nov 21 18:18 ..
--rw-r--r--  1 runner runner     134 Nov 21 18:18 done.txt
--rw-r--r--  1 runner runner       0 Nov 21 18:18 errors.txt
-drwxr-xr-x  2 runner runner    4096 Nov 21 19:02 frames
--rw-r--r--  1 runner runner   21479 Nov 21 19:02 frames-capture.log
--rw-r--r--  1 runner runner  597695 Nov 21 18:55 frames-client.log
--rw-r--r--  1 runner runner      85 Nov 21 18:19 frames-openbox.log
--rw-r--r--  1 runner runner       0 Nov 21 18:19 frames-xvfb.log
--rw-r--r--  1 runner runner 1194772 Nov 21 18:18 installer.log
--rw-r--r--  1 runner runner   11479 Nov 21 18:18 latest.log
--rw-r--r--  1 runner runner     222 Nov 21 18:18 mods.txt
--rw-r--r--  1 runner runner    1343 Nov 21 18:18 report_server.md
--rw-r--r--  1 runner runner     491 Nov 21 18:18 tps.txt
+total 1820
+drwxr-xr-x  3 runner runner    4096 Dec  9 11:59 .
+drwxr-xr-x 14 runner runner    4096 Dec  9 11:58 ..
+-rw-r--r--  1 runner runner     134 Dec  9 11:59 done.txt
+-rw-r--r--  1 runner runner       0 Dec  9 11:59 errors.txt
+drwxr-xr-x  2 runner runner    4096 Dec  9 12:42 frames
+-rw-r--r--  1 runner runner   21730 Dec  9 12:43 frames-capture.log
+-rw-r--r--  1 runner runner  592997 Dec  9 12:35 frames-client.log
+-rw-r--r--  1 runner runner      83 Dec  9 11:59 frames-openbox.log
+-rw-r--r--  1 runner runner       0 Dec  9 11:59 frames-xvfb.log
+-rw-r--r--  1 runner runner 1194776 Dec  9 11:58 installer.log
+-rw-r--r--  1 runner runner   11340 Dec  9 11:59 latest.log
+-rw-r--r--  1 runner runner     222 Dec  9 11:59 mods.txt
+-rw-r--r--  1 runner runner    1343 Dec  9 11:59 report_server.md
+-rw-r--r--  1 runner runner     491 Dec  9 11:59 tps.txt
