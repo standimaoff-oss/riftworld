@@ -6,3 +6,6 @@
 
 .cache/
 __pycache__/
+# сгенерированные Bedrock-пакеты (собираются bedrock/gen.py)
+build/
+dist/
