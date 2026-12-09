@@ -1,7 +1,8 @@
 import { system, world, ItemStack } from '@minecraft/server';
-import { FISH_VARIANTS, HUB, HUB_KEY } from './const.js';
+import { FISH_VARIANTS } from './const.js';
 import { actionBarKey, chance, distance, idOf, msg, once, pick, safe, shortId } from './util.js';
-import { beginRitual, ensureHub, returnHome } from './portal.js';
+import { travelToElisar } from './dimension.js';
+import { beginRitual, returnHome } from './portal.js';
 
 function monsters(player, radius, forward) {
   let list = [];
@@ -62,15 +63,7 @@ const handlers = {
   },
   castle_compass(player) {
     if (!once(player, 'rw:cd_compass', 200)) return;
-    if (world.getDynamicProperty(HUB_KEY) !== true) {
-      ensureHub(player.dimension, () => actionBarKey(player, 'rw.msg.compass_ready'));
-      actionBarKey(player, 'rw.msg.compass_anchoring');
-      return;
-    }
-    try {
-      player.teleport({ x: HUB.x + 0.5, y: HUB.y + 1, z: HUB.z + 4.5 });
-      player.playSound('riftworld.market_bell', { volume: 0.5, pitch: 1.1 });
-    } catch { /* dimension unavailable */ }
+    if (travelToElisar(player)) actionBarKey(player, 'rw.msg.compass_ready');
   },
   dragon_whistle(player) {
     if (!once(player, 'rw:cd_whistle', 100)) return;

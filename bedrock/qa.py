@@ -143,6 +143,18 @@ def check_texts():
     info['lang_keys'] = len(keys)
 
 
+def check_fog():
+    definitions = {read(p)['minecraft:fog_settings']['description']['identifier']
+                   for p in (RP / 'fogs').glob('*.json')}
+    for path in (BP / 'scripts').glob('*.js'):
+        for fog_id in set(re.findall(r"fog_world|riftworld:elisar", path.read_text())):
+            pass
+    for identifier in ('riftworld:elisar',):
+        if identifier not in definitions:
+            problems.append('missing fog definition ' + identifier)
+    info['fogs'] = len(definitions)
+
+
 def check_sounds():
     definitions = read(RP / 'sounds/sound_definitions.json')['sound_definitions']
     for key, body in definitions.items():
@@ -160,6 +172,7 @@ def main():
     check_structures()
     check_texts()
     check_sounds()
+    check_fog()
     print(json.dumps(info, ensure_ascii=False))
     if problems:
         print('PROBLEMS %d' % len(problems))

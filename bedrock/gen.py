@@ -43,6 +43,8 @@ MESSAGES = {
     'rw.msg.seal_broken': ('§cПечать возврата разрушена.', '§cThe return seal is broken.'),
     'rw.msg.market': ('§eКолокол рынка: Элисар торгует.', '§eMarket bell: Elisar is trading.'),
     'rw.msg.compass_ready': ('§7Компас настроен на Белый Город.', '§7The compass is tuned to the White City.'),
+    'rw.msg.travelling': ('§7Разлом несёт тебя в Элисар…', '§7The rift carries you to Elisar…'),
+    'rw.msg.no_dimension': ('§cНе удалось открыть измерение Элисара.', '§cCould not open the Elisar dimension.'),
     'rw.msg.compass_anchoring': ('§7Компас ищет Белый Город…', '§7The compass is seeking the White City…'),
     'rw.msg.no_target': ('§7Нет цели.', '§7No target.'),
     'rw.msg.dragon_called': ('§7Бумажный дракон откликнулся.', '§7The paper dragon answered.'),
@@ -107,6 +109,20 @@ def sounds(rp):
                                        'sounds': [{'name': 'sounds/riftworld/' + key, 'volume': 0.9, 'stream': False}]}
     write(rp / 'texts/languages.json', ['en_US', 'ru_RU'])
     write(rp / 'sounds/sound_definitions.json', {'format_version': '1.14.0', 'sound_definitions': entries})
+
+
+def fog(rp):
+    write(rp / 'fogs/elisar_fog.json', {
+        'format_version': '1.16.100',
+        'minecraft:fog_settings': {
+            'description': {'identifier': 'riftworld:elisar'},
+            'distance': {
+                'air': {'fog_start': 28.0, 'fog_end': 165.0, 'fog_color': '#f4ecdf', 'render_distance_type': 'fixed'},
+                'water': {'fog_start': 0.0, 'fog_end': 28.0, 'fog_color': '#cfe3e6', 'render_distance_type': 'fixed'},
+                'weather': {'fog_start': 28.0, 'fog_end': 120.0, 'fog_color': '#efe3cd', 'render_distance_type': 'fixed'},
+            },
+        },
+    })
 
 
 def texts(bp, rp, blocks, items, entities, eggs):
@@ -307,6 +323,7 @@ def main():
     GALLEON = build_ships(bp)
     copy_scripts(bp)
     sounds(rp)
+    fog(rp)
     texts(bp, rp, catalog, items, entities, eggs)
     icons(bp, rp)
     report = validate(bp, rp, catalog, catalog, items, entities, eggs, structures, skipped)
